@@ -69,5 +69,106 @@ h2{color:#073D32}
 <p>MISHKAT AL-THAQALAYN ACADEMY<br>مشكاة الثقلين<br>Hausa da Larabci</p>
 </section>
 <footer>© 2026 Mishkat Al-Thaqalayn Academy</footer>
+  
+<section id="registration" style="background:#f5f7f6;padding:25px;border-radius:12px;margin:20px auto;max-width:650px;">
+  <h2 style="color:#073D32;">Student Registration</h2>
+  <p>Registration is free at Mishkat Al-Thaqalayn Academy.</p>
+
+  <form id="studentForm">
+    <label>Full Name</label><br>
+    <input name="full_name" required style="width:100%;padding:10px;margin:6px 0 14px;"><br>
+
+    <label>Email (optional)</label><br>
+    <input name="email" type="email" style="width:100%;padding:10px;margin:6px 0 14px;"><br>
+
+    <label>Phone Number</label><br>
+    <input name="phone" required style="width:100%;padding:10px;margin:6px 0 14px;"><br>
+
+    <label>Country</label><br>
+    <input name="country" style="width:100%;padding:10px;margin:6px 0 14px;"><br>
+
+    <label>Age Group</label><br>
+    <select name="age_group" required style="width:100%;padding:10px;margin:6px 0 14px;">
+      <option value="">Choose</option>
+      <option value="under_18">Under 18</option>
+      <option value="18_plus">18 and above</option>
+    </select><br>
+
+    <div id="guardianFields" style="display:none;">
+      <label>Guardian's Full Name</label><br>
+      <input name="guardian_name" style="width:100%;padding:10px;margin:6px 0 14px;"><br>
+      <label>Guardian's Phone</label><br>
+      <input name="guardian_phone" style="width:100%;padding:10px;margin:6px 0 14px;"><br>
+      <label><input type="checkbox" name="guardian_consent"> Guardian consent obtained</label><br><br>
+    </div>
+
+    <label>Course</label><br>
+    <input name="course" required style="width:100%;padding:10px;margin:6px 0 14px;"><br>
+
+    <label>Preferred Language</label><br>
+    <select name="language" required style="width:100%;padding:10px;margin:6px 0 14px;">
+      <option value="">Choose</option>
+      <option>Hausa</option>
+      <option>Arabic</option>
+      <option>Both</option>
+    </select><br>
+
+    <label>Message (optional)</label><br>
+    <textarea name="message" style="width:100%;padding:10px;margin:6px 0 14px;"></textarea><br>
+
+    <button type="submit" style="background:#073D32;color:white;padding:12px 25px;border:0;border-radius:6px;">Submit Application</button>
+    <p id="formMessage"></p>
+  </form>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const db = window.supabase.createClient(
+  "https://dlvhspanfabpwmkcghuw.supabase.co",
+  "sb_publishable_zGQf8ziyKBrwVNmB8ekUPQ_g0LbZfrE"
+);
+
+const form = document.getElementById("studentForm");
+const age = form.elements.age_group;
+const guardian = document.getElementById("guardianFields");
+
+age.addEventListener("change", () => {
+  guardian.style.display = age.value === "under_18" ? "block" : "none";
+});
+
+form.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const f = new FormData(form);
+  const minor = f.get("age_group") === "under_18";
+
+  const payload = {
+    full_name: f.get("full_name"),
+    email: f.get("email") || null,
+    phone: f.get("phone"),
+    country: f.get("country") || null,
+    age_group: f.get("age_group"),
+    course: f.get("course"),
+    language: f.get("language"),
+    guardian_name: minor ? f.get("guardian_name") : null,
+    guardian_phone: minor ? f.get("guardian_phone") : null,
+    guardian_consent: minor && f.get("guardian_consent") === "on",
+    message: f.get("message") || null
+  };
+
+  const msg = document.getElementById("formMessage");
+  msg.textContent = "Submitting...";
+
+  const { error } = await db.from("student_applications").insert([payload]);
+
+  if (error) {
+    msg.textContent = "Submission failed. Please check your details and try again.";
+  } else {
+    msg.textContent = "Application submitted successfully!";
+    form.reset();
+    guardian.style.display = "none";
+  }
+});
+</script>
+
 </body>
 </html>
