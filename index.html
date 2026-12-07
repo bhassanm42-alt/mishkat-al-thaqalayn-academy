@@ -258,6 +258,20 @@ async function loadApplications() {
     list.textContent = error.message;
     return;
   }
+  const { data: staffDirectory, error: staffError } =
+  await db.rpc('get_staff_directory');
+
+if (staffError) {
+  list.textContent = staffError.message;
+  return;
+}
+
+const staffNames = Object.fromEntries(
+  (staffDirectory || []).map(staff => [
+    staff.user_id,
+    staff.display_name || staff.role
+  ])
+);
 
   if (!data.length) {
     list.textContent = 'No applications found.';
@@ -288,21 +302,20 @@ approvals.innerHTML = '';
 const history = document.createElement('p');
 history.textContent =
   'Admin: ' + (app.admin_approved_by
-    ? app.admin_approved_by + ' | ' + new Date(app.admin_approved_at).toLocaleString()
+    ? (staffNames[app.admin_approved_by] || 'Staff') + ' | ' + new Date(app.admin_approved_at).toLocaleString()
     : 'Pending');
 
 const officerHistory = document.createElement('p');
 officerHistory.textContent =
   'Officer: ' + (app.officer_approved_by
-    ? app.officer_approved_by + ' | ' + new Date(app.officer_approved_at).toLocaleString()
+    ? (staffNames[app.officer_approved_by] || 'Staff') + ' | ' + new Date(app.officer_approved_at).toLocaleString()
     : 'Pending');
 
 const founderHistory = document.createElement('p');
 founderHistory.textContent =
   'Founder: ' + (app.founder_approved_by
-    ? 'MB HASSAN | ' + new Date(app.founder_approved_at).toLocaleString()
+    ? (staffNames[app.founder_approved_by] || 'MB HASSAN') + ' | ' + new Date(app.founder_approved_at).toLocaleString()
     : 'Not approved');
-
 approvals.append(history, officerHistory, founderHistory);
 
     item.append(title, details, approvals);
