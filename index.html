@@ -249,8 +249,8 @@ currentStaffRole = roleData.role;
     'Your role: ' + roleData.role;
 
   loadApplications();
+loadStudents();
 }
-
 async function loadApplications() {
   const list = document.getElementById('application-list');
   list.textContent = 'Loading applications...';
@@ -346,7 +346,93 @@ approvals.append(history, officerHistory, founderHistory);
     list.appendChild(item);
   });
 }
+async function loadStudents() {
+  const list = document.getElementById('student-list');
+  list.textContent = 'Loading students...';
 
+  const { data, error } = await db
+    .from('students')
+    .select('student_id, full_name, email, phone, country, course, admitted_at, status')
+    .order('admitted_at', { ascending: false });
+
+  if (error) {
+    list.textContent = error.message;
+    return;
+  }
+
+  list.innerHTML = '';
+
+  if (!data || data.length === 0) {
+    list.textContent = 'No registered students yet.';
+    return;
+  }
+
+  data.forEach(student => {
+    const item = document.createElement('div');
+    item.style.border = '1px solid #ccc';
+    item.style.padding = '12px';
+    item.style.marginBottom = '10px';
+
+    item.innerHTML = `
+      <h4>${student.full_name}</h4>
+      <p>Student ID: ${student.student_id}</p>
+      <p>Course: ${student.course || 'Not specified'}</p>
+      <p>Email: ${student.email || 'Not provided'}</p>
+      <p>Country: ${student.country || 'Not specified'}</p>
+      <p>Status: ${student.status}</p>
+      <p>Admission Date: ${new Date(student.admitted_at).toLocaleDateString()}</p>
+    `;
+
+    list.appendChild(item);
+  });
+}
+  async function loadStudents() {
+  const list = document.getElementById('student-list');
+  list.textContent = 'Loading students...';
+
+  const { data, error } = await db
+    .from('students')
+    .select('student_id, full_name, email, phone, country, course, admitted_at, status')
+    .order('admitted_at', { ascending: false });
+
+  if (error) {
+    list.textContent = error.message;
+    return;
+  }
+
+  list.innerHTML = '';
+
+  if (!data || data.length === 0) {
+    list.textContent = 'No registered students yet.';
+    return;
+  }
+
+  data.forEach(student => {
+    const item = document.createElement('div');
+    item.style.border = '1px solid #ccc';
+    item.style.padding = '12px';
+    item.style.marginBottom = '10px';
+
+    const fields = [
+      ['Name', student.full_name],
+      ['Student ID', student.student_id],
+      ['Course', student.course],
+      ['Email', student.email],
+      ['Phone', student.phone],
+      ['Country', student.country],
+      ['Status', student.status],
+      ['Admission Date', new Date(student.admitted_at).toLocaleDateString()]
+    ];
+
+    fields.forEach(([label, value]) => {
+      const p = document.createElement('p');
+      p.textContent = label + ': ' + (value || 'Not provided');
+      item.appendChild(p);
+    });
+
+    list.appendChild(item);
+  });
+  }
 async function approveApplication(id) {
   if (!['founder', 'admin'].includes(currentStaffRole)) {
   alert('Access denied.');
