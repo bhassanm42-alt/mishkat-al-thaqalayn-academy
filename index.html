@@ -170,5 +170,156 @@ form.addEventListener("submit", async (event) => {
 });
 </script>
 
+<!-- MISHKAT AL-THAQALAYN ACADEMY: STAFF DASHBOARD -->
+
+<section id="staff-panel" style="max-width:700px;margin:40px auto;padding:20px;border:1px solid #ccc;border-radius:12px;">
+  <h2>Staff Login</h2>
+
+  <div id="staff-login">
+    <input id="staff-email" type="email" placeholder="Staff email" style="display:block;width:100%;padding:12px;margin:10px 0;">
+    <input id="staff-password" type="password" placeholder="Password" style="display:block;width:100%;padding:12px;margin:10px 0;">
+    <button onclick="staffLogin()" style="padding:12px 20px;">Login</button>
+  </div>
+
+  <div id="staff-dashboard" style="display:none;">
+    <p id="staff-role"></p>
+    <button onclick="staffLogout()">Logout</button>
+    <h3>Student Applications</h3>
+    <div id="application-list">Loading...</div>
+  </div>
+
+  <p id="staff-message"></p>
+</section>
+
+<script>
+async function staffLogin() {
+  const email = document.getElementById('staff-email').value;
+  const password = document.getElementById('staff-password').value;
+  const msg = document.getElementById('staff-message');
+
+  msg.textContent = 'Signing in...';
+
+  const { error } = await db.auth.signInWithPassword({
+    email, password
+  });
+
+  if (error) {
+    msg.textContent = error.message;
+    return;
+  }
+
+  await loadStaffDashboard();
+}
+
+async function staffLogout() {
+  await db.auth.signOut();
+  document.getElementById('staff-dashboard').style.display = 'none';
+  document.getElementById('staff-login').style.display = 'block';
+  document.getElementById('staff-message').textContent = 'Logged out.';
+}
+
+async function loadStaffDashboard() {
+  const { data: userData } = await db.auth.getUser();
+
+  if (!userData.user) return;
+
+  const { data: roleData, error: roleError } = await db
+    .from('user_roles')
+    .select('role')
+    .eq('user_id', userData.user.id)
+    .single();
+
+  if (roleError || !roleData ||
+      !['founder', 'admin', 'officer'].includes(roleData.role)) {
+    document.getElementById('staff-message').textContent =
+      'Access denied: Staff account only.';
+    await db.auth.signOut();
+    return;
+  }
+
+  document.getElementById('staff-login').style.display = 'none';
+  document.getElementById('staff-dashboard').style.display = 'block';
+  document.getElementById('staff-role').textContent =
+    'Your role: ' + roleData.role;
+
+  loadApplications();
+}
+
+async function loadApplications() {
+  const list = document.getElementById('application-list');
+  list.textContent = 'Loading applications...';
+
+  const { data, error } = await db
+    .from('student_applications')
+    .select('id, full_name, email, course, country, status, admin_approved_by, officer_approved_by')
+    .order('created_at', { ascending: false });
+
+  if (error) {
+    list.textContent = error.message;
+    return;
+  }
+
+  if (!data.length) {
+    list.textContent = 'No applications found.';
+    return;
+  }
+
+  list.innerHTML = '';
+
+  data.forEach(app => {
+    const item = document.createElement('div');
+    item.style.cssText =
+      'padding:14px;margin:12px 0;border:1px solid #ddd;border-radius:8px;';
+
+    const title = document.createElement('h3');
+    title.textContent = app.full_name || 'Unnamed applicant';
+
+    const details = document.createElement('p');
+    details.textContent =
+      'Email: ' + (app.email || '-') +
+      ' | Course: ' + (app.course || '-') +
+      ' | Country: ' + (app.country || '-') +
+      ' | Status: ' + app.status;
+
+    const approvals = document.createElement('p');
+    approvals.textContent =
+      'Admin approval: ' + (app.admin_approved_by ? 'Yes' : 'Pending') +
+      ' | Officer approval: ' + (app.officer_approved_by ? 'Yes' : 'Pending');
+
+    item.append(title, details, approvals);
+
+    if (app.status === 'pending') {
+      const button = document.createElement('button');
+      button.textContent = 'Approve';
+      button.style.padding = '10px';
+      button.onclick = () => approveApplication(app.id);
+      item.appendChild(button);
+    }
+
+    list.appendChild(item);
+  });
+}
+
+async function approveApplication(id) {
+  if (!confirm('Are you sure you want to approve this application?')) return;
+
+  const { data, error } = await db.rpc(
+    'approve_student_application',
+    { p_application_id: id }
+  );
+
+  document.getElementById('staff-message').textContent =
+    error ? error.message : data;
+
+  await loadApplications();
+}
+
+db.auth.getSession().then(({ data }) => {
+  if (data.session) loadStaffDashboard();
+});
+</script>
+<!-- END STAFF DASHBOARD -->
+
 </body>
 </html>
+
