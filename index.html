@@ -294,6 +294,12 @@ async function loadApplications() {
       button.style.padding = '10px';
       button.onclick = () => approveApplication(app.id);
       item.appendChild(button);
+            const rejectButton = document.createElement('button');
+      rejectButton.textContent = 'Reject';
+      rejectButton.style.padding = '10px';
+      rejectButton.style.marginLeft = '10px';
+      rejectButton.onclick = () => rejectApplication(app.id);
+      item.appendChild(rejectButton);
     }
 
     list.appendChild(item);
@@ -313,6 +319,19 @@ async function approveApplication(id) {
 
   await loadApplications();
 }
+ async function rejectApplication(id) {
+  if (!confirm('Are you sure you want to reject this application?')) return;
+
+  const { data, error } = await db.rpc(
+    'reject_student_application',
+    { p_application_id: id }
+  );
+
+  document.getElementById('staff-message').textContent =
+    error ? error.message : data;
+
+  await loadApplications();
+ } 
 
 db.auth.getSession().then(({ data }) => {
   if (data.session) loadStaffDashboard();
