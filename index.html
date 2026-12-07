@@ -300,7 +300,7 @@ officerHistory.textContent =
 const founderHistory = document.createElement('p');
 founderHistory.textContent =
   'Founder: ' + (app.founder_approved_by
-    ? app.founder_approved_by + ' | ' + new Date(app.founder_approved_at).toLocaleString()
+    ? 'MB HASSAN | ' + new Date(app.founder_approved_at).toLocaleString()
     : 'Not approved');
 
 approvals.append(history, officerHistory, founderHistory);
