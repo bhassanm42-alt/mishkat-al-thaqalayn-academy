@@ -184,7 +184,7 @@ h2{color:#073D32}
   </div>
 </section>
 
-<!-- 2. DEDICATED TEACHER LOGIN & PORTAL -->
+<!-- 2. DEDICATED TEACHER LOGIN & DASHBOARD PORTAL -->
 <section id="teacher-panel" class="portal-box portal-teacher" style="display:none;">
   <div class="dash-lang-bar">
     <span data-i18n="lang_short">Yare:</span>
@@ -206,6 +206,52 @@ h2{color:#073D32}
     <button type="button" onclick="teacherPortalSignup()" style="padding:10px 16px;border-radius:6px;cursor:pointer;margin-inline-start:8px;" data-i18n="btn_teacher_signup">Buɗe Asusun Mallami</button>
   </div>
   <p id="teacher-portal-message"></p>
+
+  <!-- DEDICATED TEACHER WORKSPACE INSIDE TEACHER PORTAL -->
+  <div id="teacher-dashboard-area" style="display:none;text-align:start;margin-top:16px;">
+    <div class="dash-brand" style="background:#1b4f72;border-bottom-color:#D4AF37;">
+      <div>
+        <p class="dash-brand-title" data-i18n="teacher_title">Teacher (Mallami) Dashboard — Darussa &amp; Online Class</p>
+        <p class="dash-brand-sub" id="teacher-session-meta"></p>
+      </div>
+    </div>
+
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:10px;">
+      <span class="role-badge" style="background:#1b4f72;color:#fff;">TEACHER</span>
+      <button type="button" onclick="staffLogout()" data-i18n="btn_logout">Fita (Logout)</button>
+    </div>
+
+    <div id="teacher-portal-status-note" class="supervision-note"></div>
+
+    <hr>
+    <h3 id="teacher-lesson-heading" data-i18n="lesson_form_new">Saka Sabon Darasi / Link na Online Class</h3>
+    <form id="teacherLessonForm">
+      <input type="hidden" id="t-lesson-edit-id">
+
+      <label data-i18n="lbl_lesson_title">Taken Darasi / Maudu'i</label><br>
+      <input id="t-lesson-title" required placeholder="Misali: Darasi na 1 - Tauhidi" style="width:100%;padding:10px;margin:6px 0 12px;"><br>
+
+      <label data-i18n="lbl_lesson_course">Kwas</label><br>
+      <input id="t-lesson-course" required placeholder="Misali: Ilimin Musulunci" style="width:100%;padding:10px;margin:6px 0 12px;"><br>
+
+      <label data-i18n="lbl_lesson_link">Link ɗin Online Class (Google Meet, Zoom, YouTube, ko PDF)</label><br>
+      <input id="t-lesson-link" type="url" placeholder="https://..." style="width:100%;padding:10px;margin:6px 0 12px;"><br>
+
+      <label data-i18n="lbl_lesson_note">Bayani ko Lokacin Karatu (ba dole ba)</label><br>
+      <input id="t-lesson-note" placeholder="Misali: Lahadi 8:00 na dare" style="width:100%;padding:10px;margin:6px 0 12px;"><br>
+
+      <button type="submit" id="t-lesson-submit-btn" class="action-btn" style="background:#1b4f72;" data-i18n="btn_send_lesson">Aika Darasi</button>
+      <button type="button" id="t-lesson-cancel-edit" onclick="cancelTeacherLessonEdit()" style="display:none;margin-inline-start:8px;padding:10px 14px;border-radius:6px;cursor:pointer;" data-i18n="btn_cancel_edit">Soke Gyara</button>
+      <p id="t-lesson-message"></p>
+    </form>
+
+    <h4>Darussana Da Na Wallafa</h4>
+    <div id="teacher-own-lessons-list">Ana ɗora darussa...</div>
+
+    <hr>
+    <h3 data-i18n="announcements_heading">Sanarwar Makaranta</h3>
+    <div id="teacher-announcements-list">Ana ɗora sanarwa...</div>
+  </div>
 </section>
 
 <!-- 3. STAFF / MALLAMI / ADMIN / FOUNDER DASHBOARD -->
@@ -933,6 +979,7 @@ let currentLang = localStorage.getItem('mishkat_lang') || 'ha';
 let currentPortalView = localStorage.getItem('mishkat_portal_view') || 'student';
 let currentStaffRole = null;
 let currentTeacherStatus = 'active';
+let currentTeacherCourse = '';
 let currentUserId = null;
 let knownPendingApplicationIds = null;
 let applicationRefreshTimer = null;
@@ -967,6 +1014,7 @@ function formatDate(value, withTime = false) {
 function hideStaffSessionView() {
   currentStaffRole = null;
   currentTeacherStatus = 'active';
+  currentTeacherCourse = '';
   currentUserId = null;
   knownPendingApplicationIds = null;
   loadedTeachers = [];
@@ -977,6 +1025,7 @@ function hideStaffSessionView() {
   }
   document.getElementById('staff-dashboard').style.display = 'none';
   document.getElementById('staff-login').style.display = 'block';
+  document.getElementById('teacher-dashboard-area').style.display = 'none';
   document.getElementById('teacher-login').style.display = 'block';
 }
 
@@ -1031,12 +1080,17 @@ function setLanguage(lang) {
   document.getElementById('lesson-form-heading').textContent = isEditing ? t('lesson_form_edit') : t('lesson_form_new');
   document.getElementById('lesson-submit-btn').textContent = isEditing ? t('btn_update_lesson') : t('btn_send_lesson');
 
+  const isTeacherEditing = Boolean(document.getElementById('t-lesson-edit-id').value.trim());
+  document.getElementById('teacher-lesson-heading').textContent = isTeacherEditing ? t('lesson_form_edit') : t('lesson_form_new');
+  document.getElementById('t-lesson-submit-btn').textContent = isTeacherEditing ? t('btn_update_lesson') : t('btn_send_lesson');
+
   if (currentStaffRole) {
     configureDashboardByRole(currentStaffRole);
     renderTeachers();
     renderStudents();
     loadStaffLessons();
     loadAnnouncements('staff-announcements-list', true);
+    loadAnnouncements('teacher-announcements-list', false);
     if (['founder', 'admin'].includes(currentStaffRole)) {
       loadApplications();
     }
@@ -1070,6 +1124,7 @@ document.getElementById('announcementForm').addEventListener('submit', async (e)
   e.target.reset();
   msg.textContent = t('ann_posted');
   await loadAnnouncements('staff-announcements-list', true);
+  await loadAnnouncements('teacher-announcements-list', false);
 });
 
 async function loadAnnouncements(targetId, canDelete) {
@@ -1500,11 +1555,14 @@ async function staffLogout() {
   await db.auth.signOut();
   hideStaffSessionView();
   cancelLessonEdit();
+  cancelTeacherLessonEdit();
   document.getElementById('teacher-search').value = '';
   document.getElementById('student-search').value = '';
   document.getElementById('staff-announcement-form-wrap').style.display = 'none';
   document.getElementById('staff-announcements-list').textContent = '';
+  document.getElementById('teacher-announcements-list').textContent = '';
   document.getElementById('staff-lessons-list').textContent = '';
+  document.getElementById('teacher-own-lessons-list').textContent = '';
   document.getElementById('application-list').textContent = '';
   document.getElementById('student-list').textContent = '';
   document.getElementById('teachers-list').textContent = '';
@@ -1515,6 +1573,7 @@ async function staffLogout() {
   document.getElementById('supervision-banner').style.display = 'none';
   document.getElementById('teacher-status-note').style.display = 'none';
   document.getElementById('lesson-submit-btn').disabled = false;
+  document.getElementById('t-lesson-submit-btn').disabled = false;
   document.getElementById('staff-message').textContent = t('staff_logged_out');
   document.getElementById('teacher-portal-message').textContent = t('staff_logged_out');
 }
@@ -1538,6 +1597,55 @@ function cancelLessonEdit() {
   document.getElementById('lesson-form-heading').textContent = t('lesson_form_new');
   document.getElementById('lesson-submit-btn').textContent = t('btn_send_lesson');
   document.getElementById('lesson-cancel-edit').style.display = 'none';
+}
+
+function startTeacherLessonEdit(lesson) {
+  document.getElementById('t-lesson-edit-id').value = lesson.id;
+  document.getElementById('t-lesson-title').value = lesson.title || '';
+  document.getElementById('t-lesson-course').value = lesson.course || '';
+  document.getElementById('t-lesson-link').value = lesson.class_link || '';
+  document.getElementById('t-lesson-note').value = lesson.schedule_note || '';
+  document.getElementById('teacher-lesson-heading').textContent = t('lesson_form_edit');
+  document.getElementById('t-lesson-submit-btn').textContent = t('btn_update_lesson');
+  document.getElementById('t-lesson-cancel-edit').style.display = 'inline-block';
+  document.getElementById('t-lesson-message').textContent = '';
+  document.getElementById('t-lesson-title').focus();
+}
+
+function cancelTeacherLessonEdit() {
+  document.getElementById('t-lesson-edit-id').value = '';
+  document.getElementById('teacherLessonForm').reset();
+  if (currentTeacherCourse) {
+    document.getElementById('t-lesson-course').value = currentTeacherCourse;
+  }
+  document.getElementById('teacher-lesson-heading').textContent = t('lesson_form_new');
+  document.getElementById('t-lesson-submit-btn').textContent = t('btn_send_lesson');
+  document.getElementById('t-lesson-cancel-edit').style.display = 'none';
+}
+
+function configureTeacherPortalWorkspace(user) {
+  const area = document.getElementById('teacher-dashboard-area');
+  const meta = document.getElementById('teacher-session-meta');
+  const note = document.getElementById('teacher-portal-status-note');
+  const submitBtn = document.getElementById('t-lesson-submit-btn');
+
+  area.style.display = 'block';
+  const emailStr = user && user.email ? user.email : '';
+  const courseStr = currentTeacherCourse ? (' | Kwas: ' + currentTeacherCourse) : '';
+  meta.textContent = emailStr + courseStr + ' | Status: ' + currentTeacherStatus.toUpperCase();
+
+  if (currentTeacherStatus === 'suspended') {
+    note.textContent = t('teacher_suspended_note');
+    submitBtn.disabled = true;
+  } else {
+    note.textContent = t('teacher_active_note');
+    submitBtn.disabled = false;
+  }
+
+  const courseInput = document.getElementById('t-lesson-course');
+  if (currentTeacherCourse && !courseInput.value.trim()) {
+    courseInput.value = currentTeacherCourse;
+  }
 }
 
 function configureDashboardByRole(role) {
@@ -1587,17 +1695,19 @@ function configureDashboardByRole(role) {
   }
 }
 
-async function fetchCurrentTeacherStatus(user) {
+async function fetchCurrentTeacherInfo(user) {
   currentTeacherStatus = 'active';
-  if (currentStaffRole !== 'teacher' || !user) return;
+  currentTeacherCourse = '';
+  if (!user) return;
 
-  let query = db.from('teachers').select('status').limit(1);
+  let query = db.from('teachers').select('status, course').limit(1);
   if (user.email) {
-    query = db.from('teachers').select('status').ilike('email', user.email).limit(1);
+    query = db.from('teachers').select('status, course').ilike('email', user.email).limit(1);
   }
   const { data } = await query.maybeSingle();
-  if (data && data.status) {
-    currentTeacherStatus = data.status.trim().toLowerCase();
+  if (data) {
+    if (data.status) currentTeacherStatus = data.status.trim().toLowerCase();
+    if (data.course) currentTeacherCourse = data.course.trim();
   }
 }
 
@@ -1638,20 +1748,27 @@ async function loadStaffDashboard(preferredTab = 'admin') {
   }
 
   currentStaffRole = normalizedRole;
-  await fetchCurrentTeacherStatus(userData.user);
+  await fetchCurrentTeacherInfo(userData.user);
 
   const targetView = normalizedRole === 'teacher' ? 'teacher' : (preferredTab === 'teacher' ? 'teacher' : 'admin');
   switchPortalView(targetView);
 
-  document.getElementById('staff-login').style.display = 'none';
-  document.getElementById('teacher-login').style.display = 'none';
-  document.getElementById('staff-dashboard').style.display = 'block';
   document.getElementById('staff-message').textContent = '';
   document.getElementById('teacher-portal-message').textContent = '';
 
-  configureDashboardByRole(currentStaffRole);
+  if (targetView === 'teacher' || normalizedRole === 'teacher') {
+    document.getElementById('teacher-login').style.display = 'none';
+    configureTeacherPortalWorkspace(userData.user);
+    await loadAnnouncements('teacher-announcements-list', false);
+  }
 
-  await loadAnnouncements('staff-announcements-list', true);
+  if (targetView === 'admin' || normalizedRole !== 'teacher') {
+    document.getElementById('staff-login').style.display = 'none';
+    document.getElementById('staff-dashboard').style.display = 'block';
+    configureDashboardByRole(currentStaffRole);
+    await loadAnnouncements('staff-announcements-list', true);
+  }
+
   await loadStaffLessons();
 
   if (canManageTeachers()) {
@@ -1782,6 +1899,50 @@ async function changeTeacherStatus(teacherId, newStatus) {
   }
 }
 
+document.getElementById('teacherLessonForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  if (!canPublishLessons()) {
+    document.getElementById('t-lesson-message').textContent = t('teacher_suspended_note');
+    return;
+  }
+
+  const msg = document.getElementById('t-lesson-message');
+  const editId = document.getElementById('t-lesson-edit-id').value.trim();
+
+  const payload = {
+    title: document.getElementById('t-lesson-title').value.trim(),
+    course: document.getElementById('t-lesson-course').value.trim(),
+    class_link: document.getElementById('t-lesson-link').value.trim() || null,
+    schedule_note: document.getElementById('t-lesson-note').value.trim() || null
+  };
+
+  msg.textContent = editId ? t('lesson_updating') : t('lesson_publishing');
+
+  const result = editId
+    ? await db.rpc('update_lesson', {
+        p_lesson_id: editId,
+        p_title: payload.title,
+        p_course: payload.course,
+        p_class_link: payload.class_link,
+        p_schedule_note: payload.schedule_note
+      })
+    : await db.rpc('add_lesson', {
+        p_title: payload.title,
+        p_course: payload.course,
+        p_class_link: payload.class_link,
+        p_schedule_note: payload.schedule_note
+      });
+
+  if (result.error) {
+    msg.textContent = 'Error: ' + result.error.message;
+  } else {
+    const doneText = editId ? t('lesson_updated') : t('lesson_published');
+    cancelTeacherLessonEdit();
+    msg.textContent = doneText;
+    await loadStaffLessons();
+  }
+});
+
 document.getElementById('lessonForm').addEventListener('submit', async (e) => {
   e.preventDefault();
   if (!canPublishLessons()) {
@@ -1828,6 +1989,7 @@ document.getElementById('lessonForm').addEventListener('submit', async (e) => {
 
 async function loadStaffLessons() {
   const box = document.getElementById('staff-lessons-list');
+  const tBox = document.getElementById('teacher-own-lessons-list');
   const { data, error } = await db
     .from('lessons')
     .select('*')
@@ -1835,70 +1997,108 @@ async function loadStaffLessons() {
 
   if (error) {
     box.textContent = error.message;
+    tBox.textContent = error.message;
     return;
   }
 
-  const visibleLessons = currentStaffRole === 'teacher'
-    ? (data || []).filter(l => l.created_by === currentUserId)
-    : (data || []);
+  const ownLessons = (data || []).filter(l => l.created_by === currentUserId);
+  const visibleLessons = currentStaffRole === 'teacher' ? ownLessons : (data || []);
 
   if (!visibleLessons.length) {
     box.textContent = t('lessons_empty');
-    return;
+  } else {
+    box.innerHTML = '';
+    visibleLessons.forEach(lesson => {
+      const row = document.createElement('div');
+      row.className = 'lesson-box';
+
+      const info = document.createElement('p');
+      info.style.margin = '0 0 6px 0';
+      info.textContent =
+        lesson.title +
+        ' (' + lesson.course + ')' +
+        (lesson.teacher_name ? ' — ' + lesson.teacher_name : '') +
+        (lesson.schedule_note ? ' — ' + lesson.schedule_note : '');
+
+      row.appendChild(info);
+
+      if (lesson.class_link) {
+        const link = document.createElement('a');
+        link.href = lesson.class_link;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        link.textContent = lesson.class_link;
+        link.style.display = 'block';
+        link.style.marginBottom = '8px';
+        row.appendChild(link);
+      }
+
+      const editBtn = document.createElement('button');
+      editBtn.type = 'button';
+      editBtn.textContent = t('edit_btn');
+      editBtn.disabled = !canPublishLessons();
+      editBtn.onclick = () => startLessonEdit(lesson);
+      row.appendChild(editBtn);
+
+      if (['founder', 'admin'].includes(currentStaffRole)) {
+        const delBtn = document.createElement('button');
+        delBtn.type = 'button';
+        delBtn.textContent = t('delete_btn');
+        delBtn.style.marginInlineStart = '10px';
+        delBtn.onclick = async () => {
+          if (!confirm(t('confirm_delete_lesson'))) return;
+          const { error: delErr } = await db.from('lessons').delete().eq('id', lesson.id);
+          if (delErr) {
+            document.getElementById('lesson-message').textContent = 'Error: ' + delErr.message;
+            return;
+          }
+          await loadStaffLessons();
+        };
+        row.appendChild(delBtn);
+      }
+
+      box.appendChild(row);
+    });
   }
 
-  box.innerHTML = '';
-  visibleLessons.forEach(lesson => {
-    const row = document.createElement('div');
-    row.className = 'lesson-box';
+  if (!ownLessons.length) {
+    tBox.textContent = t('lessons_empty');
+  } else {
+    tBox.innerHTML = '';
+    ownLessons.forEach(lesson => {
+      const row = document.createElement('div');
+      row.className = 'lesson-box';
 
-    const info = document.createElement('p');
-    info.style.margin = '0 0 6px 0';
-    info.textContent =
-      lesson.title +
-      ' (' + lesson.course + ')' +
-      (lesson.teacher_name ? ' — ' + lesson.teacher_name : '') +
-      (lesson.schedule_note ? ' — ' + lesson.schedule_note : '');
+      const info = document.createElement('p');
+      info.style.margin = '0 0 6px 0';
+      info.textContent =
+        lesson.title +
+        ' (' + lesson.course + ')' +
+        (lesson.schedule_note ? ' — ' + lesson.schedule_note : '');
 
-    row.appendChild(info);
+      row.appendChild(info);
 
-    if (lesson.class_link) {
-      const link = document.createElement('a');
-      link.href = lesson.class_link;
-      link.target = '_blank';
-      link.rel = 'noopener noreferrer';
-      link.textContent = lesson.class_link;
-      link.style.display = 'block';
-      link.style.marginBottom = '8px';
-      row.appendChild(link);
-    }
+      if (lesson.class_link) {
+        const link = document.createElement('a');
+        link.href = lesson.class_link;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        link.textContent = lesson.class_link;
+        link.style.display = 'block';
+        link.style.marginBottom = '8px';
+        row.appendChild(link);
+      }
 
-    const editBtn = document.createElement('button');
-    editBtn.type = 'button';
-    editBtn.textContent = t('edit_btn');
-    editBtn.disabled = !canPublishLessons();
-    editBtn.onclick = () => startLessonEdit(lesson);
-    row.appendChild(editBtn);
+      const editBtn = document.createElement('button');
+      editBtn.type = 'button';
+      editBtn.textContent = t('edit_btn');
+      editBtn.disabled = !canPublishLessons();
+      editBtn.onclick = () => startTeacherLessonEdit(lesson);
+      row.appendChild(editBtn);
 
-    if (['founder', 'admin'].includes(currentStaffRole)) {
-      const delBtn = document.createElement('button');
-      delBtn.type = 'button';
-      delBtn.textContent = t('delete_btn');
-      delBtn.style.marginInlineStart = '10px';
-      delBtn.onclick = async () => {
-        if (!confirm(t('confirm_delete_lesson'))) return;
-        const { error: delErr } = await db.from('lessons').delete().eq('id', lesson.id);
-        if (delErr) {
-          document.getElementById('lesson-message').textContent = 'Error: ' + delErr.message;
-          return;
-        }
-        await loadStaffLessons();
-      };
-      row.appendChild(delBtn);
-    }
-
-    box.appendChild(row);
-  });
+      tBox.appendChild(row);
+    });
+  }
 }
 
 async function loadApplications() {
