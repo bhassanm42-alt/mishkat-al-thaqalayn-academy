@@ -86,15 +86,18 @@ h2{color:#073D32}
 <a href="#contact" data-i18n="nav_contact">Tuntuɓe mu</a>
 </nav>
 </header>
+
 <div class="hero" id="home">
 <h1><span style="color:#fff" data-i18n="hero_title_1">Haske na ilimi,</span><br><span data-i18n="hero_title_2">Jagora zuwa ga fahimta.</span></h1>
 <p data-i18n="hero_desc">Makarantar ilimin Musulunci bisa koyarwar Ahlulbayt (A.S.) ga manya ('Yan shekara 18 da sama), cikin Hausa da Larabci.</p>
 <a class="btn" href="#admission" data-i18n="hero_btn">Yi rajista kyauta</a>
 </div>
+
 <section id="about">
 <h2 data-i18n="about_title">Game da Makaranta</h2>
 <p data-i18n="about_desc">Manufarmu ita ce sauƙaƙa samun ilimin Musulunci ga maza da mata manya ('Yan shekara 18 da sama). Karatu kyauta ne.</p>
 </section>
+
 <section id="courses">
 <h2 data-i18n="courses_title">Darussan Makaranta (Manya 18+)</h2>
 <div class="cards">
@@ -102,6 +105,7 @@ h2{color:#073D32}
 <div class="card"><h3 data-i18n="course_2_title">Harshen Larabci</h3><p data-i18n="course_2_desc">Koyon Larabci da fahimtar rubuce-rubucensa ga manya.</p></div>
 </div>
 </section>
+
 <section class="dark" id="admission">
 <h2 data-i18n="adm_title">Shiga Makaranta</h2>
 <p data-i18n="adm_desc">Rajista kyauta ce ga 'yan shekara 18 da sama. Cike fom ɗin rajista a ƙasa domin neman shiga.</p>
@@ -136,17 +140,2018 @@ h2{color:#073D32}
 
   <div id="student-login">
     <input id="student-email" type="email" placeholder="Student email" style="display:block;width:100%;padding:12px;margin:10px 0;">
-
     <input id="student-password" type="password" placeholder="Password" style="display:block;width:100%;padding:12px;margin:10px 0;">
-
     <button type="button" class="action-btn" onclick="studentLogin()" data-i18n="btn_login">Login</button>
-
     <button type="button" onclick="studentSignup()" style="padding:10px 16px;border-radius:6px;cursor:pointer;" data-i18n="btn_signup">Create Account</button>
   </div>
 
   <p id="student-message"></p>
 
   <div id="student-dashboard" style="display:none;text-align:start;">
+    <div class="dash-brand">
+      <svg width="44" height="44" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mishkat Logo">
+        <circle cx="32" cy="32" r="29" fill="#0b5243" stroke="#D4AF37" stroke-width="2.5"/>
+        <path d="M26 14H38L36 18H28L26 14Z" fill="#D4AF37"/>
+        <path d="M23 22C23 19.5 27 18 32 18C37 18 41 19.5 41 22L44 40C44 42.5 39 44 32 44C25 44 20 42.5 20 40L23 22Z" fill="#073D32" stroke="#D4AF37" stroke-width="2"/>
+        <circle cx="32" cy="31" r="5" fill="#D4AF37"/>
+        <path d="M24 45H40L42 49H22L24 45Z" fill="#D4AF37"/>
+      </svg>
+      <div>
+        <p class="dash-brand-title">MISHKAT AL-THAQALAYN ACADEMY</p>
+        <p class="dash-brand-sub" data-i18n="stu_portal_sub">مشكاة الثقلين — Student Portal</p>
+      </div>
+    </div>
+    <span class="role-badge" data-i18n="stu_badge">Student Dashboard</span>
+    <h3 data-i18n="stu_profile_heading">My Student Profile</h3>
+    <img id="my-student-photo" class="student-avatar" alt="My Student Photo" style="display:none;margin-bottom:10px;">
+    <p><b data-i18n="stu_num_lbl">Student Number:</b> <span id="my-student-number"></span></p>
+    <p><b data-i18n="stu_name_lbl">Full Name:</b> <span id="my-student-name"></span></p>
+    <p><b data-i18n="stu_email_lbl">Email:</b> <span id="my-student-email"></span></p>
+    <p><b data-i18n="stu_course_lbl">Course:</b> <span id="my-student-course"></span></p>
+    <p><b data-i18n="stu_country_lbl">Country:</b> <span id="my-student-country"></span></p>
+    <p><b data-i18n="stu_status_lbl">Status:</b> <span id="my-student-status"></span></p>
+
+    <hr>
+    <h3 data-i18n="announcements_heading">Sanarwar Makaranta (Announcements)</h3>
+    <div id="student-announcements">Ana ɗora sanarwa...</div>
+
+    <hr>
+    <h3 data-i18n="stu_lessons_heading">Darussana da Online Class</h3>
+    <div id="student-lessons">Ana ɗora darussa...</div>
+
+    <br>
+    <button type="button" class="action-btn" onclick="studentLogout()" data-i18n="btn_logout">Logout</button>
+  </div>
+</section>
+
+<!-- 2. DEDICATED TEACHER LOGIN & PORTAL -->
+<section id="teacher-panel" class="portal-box portal-teacher" style="display:none;">
+  <div class="dash-lang-bar">
+    <span data-i18n="lang_short">Yare:</span>
+    <select class="lang-switcher" aria-label="Teacher Panel Language" onchange="setLanguage(this.value)">
+      <option value="ha">Hausa</option>
+      <option value="en">English</option>
+      <option value="ar">العربية</option>
+    </select>
+  </div>
+
+  <span class="portal-tag tag-teacher" data-i18n="tag_teacher">TEACHER PORTAL (MALLAMAI)</span>
+  <h2 style="margin-top:4px;color:#1b4f72;" data-i18n="teacher_panel_title">Shiga &amp; Dashboard na Mallami</h2>
+  <p data-i18n="teacher_panel_sub">Shiga ko buɗe asusun Mallami don saka da gyara darussa da link ɗin Online Class.</p>
+
+  <div id="teacher-login">
+    <input id="teacher-login-email" type="email" placeholder="Teacher email" style="display:block;width:100%;padding:12px;margin:10px 0;">
+    <input id="teacher-login-password" type="password" placeholder="Password" style="display:block;width:100%;padding:12px;margin:10px 0;">
+    <button type="button" class="action-btn" style="background:#1b4f72;" onclick="teacherPortalLogin()" data-i18n="btn_login">Login</button>
+    <button type="button" onclick="teacherPortalSignup()" style="padding:10px 16px;border-radius:6px;cursor:pointer;margin-inline-start:8px;" data-i18n="btn_teacher_signup">Buɗe Asusun Mallami</button>
+  </div>
+  <p id="teacher-portal-message"></p>
+</section>
+
+<!-- 3. STAFF / MALLAMI / ADMIN / FOUNDER DASHBOARD -->
+<section id="staff-panel" class="portal-box portal-admin" style="display:none;">
+  <div class="dash-lang-bar">
+    <span data-i18n="lang_short">Yare:</span>
+    <select class="lang-switcher" aria-label="Staff Dashboard Language" onchange="setLanguage(this.value)">
+      <option value="ha">Hausa</option>
+      <option value="en">English</option>
+      <option value="ar">العربية</option>
+    </select>
+  </div>
+
+  <span class="portal-tag tag-admin" data-i18n="tag_admin">ADMIN &amp; FOUNDER CONTROL</span>
+  <h2 style="margin-top:4px;" data-i18n="staff_login_title">Mallami / Admin / Founder Login</h2>
+  <p data-i18n="staff_login_sub">Shiga da asusun ma'aikaci (Mallami, Admin, ko Founder).</p>
+
+  <div id="staff-login">
+    <input id="staff-email" type="email" placeholder="Staff / Mallami email" style="display:block;width:100%;padding:12px;margin:10px 0;">
+    <input id="staff-password" type="password" placeholder="Password" style="display:block;width:100%;padding:12px;margin:10px 0;">
+    <button type="button" onclick="staffLogin()" class="action-btn" style="padding:12px 20px;" data-i18n="btn_login">Login</button>
+  </div>
+
+  <p id="staff-message"></p>
+
+  <div id="staff-dashboard" style="display:none;text-align:start;">
+    <div class="dash-brand">
+      <svg width="44" height="44" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mishkat Logo">
+        <circle cx="32" cy="32" r="29" fill="#0b5243" stroke="#D4AF37" stroke-width="2.5"/>
+        <path d="M26 14H38L36 18H28L26 14Z" fill="#D4AF37"/>
+        <path d="M23 22C23 19.5 27 18 32 18C37 18 41 19.5 41 22L44 40C44 42.5 39 44 32 44C25 44 20 42.5 20 40L23 22Z" fill="#073D32" stroke="#D4AF37" stroke-width="2"/>
+        <circle cx="32" cy="31" r="5" fill="#D4AF37"/>
+        <path d="M24 45H40L42 49H22L24 45Z" fill="#D4AF37"/>
+      </svg>
+      <div>
+        <p class="dash-brand-title">MISHKAT AL-THAQALAYN ACADEMY</p>
+        <p class="dash-brand-sub" data-i18n="staff_portal_sub">مشكاة الثقلين — Academy Dashboard</p>
+      </div>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+      <div>
+        <span id="dashboard-role-badge" class="role-badge"></span>
+        <h3 id="dashboard-title" style="margin:8px 0 4px 0;"></h3>
+        <p id="staff-role" style="margin:0;"></p>
+      </div>
+      <button type="button" onclick="staffLogout()" data-i18n="btn_logout">Logout</button>
+    </div>
+
+    <div id="supervision-banner" class="supervision-note" style="display:none;"></div>
+
+    <!-- ANNOUNCEMENTS SECTION -->
+    <hr>
+    <h3 data-i18n="announcements_heading">Sanarwar Makaranta (Announcements)</h3>
+    <div id="staff-announcement-form-wrap" style="display:none;background:#f5f7f6;padding:14px;border-radius:10px;margin-bottom:12px;">
+      <form id="announcementForm">
+        <label data-i18n="lbl_ann_title">Taken Sanarwa</label><br>
+        <input id="ann-title" required placeholder="Misali: Canjin lokacin Live Class" style="width:100%;padding:10px;margin:6px 0 10px;"><br>
+
+        <label data-i18n="lbl_ann_body">Saƙon Sanarwa</label><br>
+        <textarea id="ann-body" required style="width:100%;padding:10px;margin:6px 0 10px;"></textarea><br>
+
+        <button type="submit" class="action-btn" data-i18n="btn_post_ann">Aika Sanarwa</button>
+        <p id="ann-message"></p>
+      </form>
+    </div>
+    <div id="staff-announcements-list">Ana ɗora sanarwa...</div>
+
+    <!-- 1. FOUNDER & ADMIN: DAUKAR SABON MALLAMI -->
+    <div id="staff-hire-section" style="display:none;background:#f5f7f6;padding:16px;border-radius:10px;margin-top:16px;border:1px solid #D4AF37;">
+      <h3 style="margin-top:0;" data-i18n="hire_heading">Ɗaukar Sabon Mallami (Founder &amp; Admin Control)</h3>
+      <p style="font-size:14px;" data-i18n="hire_desc">Saka bayanan sabon Mallami domin ba shi matsayin teacher kai tsaye (Founder da Admin na da wannan dama).</p>
+      <form id="hireTeacherForm">
+        <label data-i18n="lbl_teacher_name">Sunan Mallami (Full Name)</label><br>
+        <input id="teacher-name" required placeholder="Misali: Malam Yusuf Hassan" style="width:100%;padding:10px;margin:6px 0 12px;"><br>
+
+        <label data-i18n="lbl_teacher_email">Imel ɗin Mallami (Email)</label><br>
+        <input id="teacher-email" type="email" required placeholder="mallami@example.com" style="width:100%;padding:10px;margin:6px 0 12px;"><br>
+
+        <label data-i18n="lbl_teacher_phone">Lambar Waya (Phone - optional)</label><br>
+        <input id="teacher-phone" placeholder="080..." style="width:100%;padding:10px;margin:6px 0 12px;"><br>
+
+        <label data-i18n="lbl_teacher_course">Kwas / Darasin da Zai Koyar</label><br>
+        <input id="teacher-course" required placeholder="Misali: Harshen Larabci" style="width:100%;padding:10px;margin:6px 0 12px;"><br>
+
+        <button type="submit" class="action-btn" data-i18n="btn_hire_teacher">Ɗauki Mallami</button>
+        <p id="hire-teacher-message"></p>
+      </form>
+
+      <h4 data-i18n="teachers_list_heading">Jerin Malamai (Teachers)</h4>
+      <input id="teacher-search" type="search" class="search-input" placeholder="Binciki mallami ta suna, kwas, imel, ko matsayi..." oninput="renderTeachers()">
+      <div id="teachers-list">Ana ɗora malamai...</div>
+    </div>
+
+    <!-- 2. ACTIVE MALLAMI / ADMIN / FOUNDER: SAKA & GYARA DARASSA / ONLINE CLASS -->
+    <hr>
+    <h3 id="lesson-form-heading" data-i18n="lesson_form_new">Saka Sabon Darasi / Link na Online Class</h3>
+    <div id="teacher-status-note" class="supervision-note" style="display:none;"></div>
+    <form id="lessonForm">
+      <input type="hidden" id="lesson-edit-id">
+
+      <label data-i18n="lbl_lesson_title">Taken Darasi / Maudu'i</label><br>
+      <input id="lesson-title" required placeholder="Misali: Darasi na 1 - Tauhidi" style="width:100%;padding:10px;margin:6px 0 12px;"><br>
+
+      <label data-i18n="lbl_lesson_course">Kwas (Course)</label><br>
+      <input id="lesson-course" required placeholder="Misali: Ilimin Musulunci" style="width:100%;padding:10px;margin:6px 0 12px;"><br>
+
+      <label data-i18n="lbl_lesson_link">Link ɗin Online Class (Google Meet, Zoom, YouTube, ko PDF)</label><br>
+      <input id="lesson-link" type="url" placeholder="https://..." style="width:100%;padding:10px;margin:6px 0 12px;"><br>
+
+      <label data-i18n="lbl_lesson_note">Bayani ko Lokacin Karatu (optional)</label><br>
+      <input id="lesson-note" placeholder="Misali: Lahadi 8:00 na dare" style="width:100%;padding:10px;margin:6px 0 12px;"><br>
+
+      <button type="submit" id="lesson-submit-btn" class="action-btn" data-i18n="btn_send_lesson">Aika Darasi</button>
+      <button type="button" id="lesson-cancel-edit" onclick="cancelLessonEdit()" style="display:none;margin-inline-start:8px;padding:10px 14px;border-radius:6px;cursor:pointer;" data-i18n="btn_cancel_edit">Soke Gyara</button>
+      <p id="lesson-message"></p>
+    </form>
+
+    <div id="staff-lessons-list"></div>
+
+    <!-- 3. ADMIN & FOUNDER ONLY: RAJISTAR DALIBAI DA DALIBAN DA AKA YI WA RAJISTA -->
+    <div id="admin-management-section" style="display:none;">
+      <hr>
+      <h3 data-i18n="apps_heading">Student Applications (Kula da Rajista)</h3>
+
+      <p style="background:#e8f5e9;padding:12px;border-radius:8px;">
+        <span data-i18n="new_apps_lbl">New Applications:</span>
+        <strong id="pending-count">0</strong>
+      </p>
+
+      <p id="application-notice" style="color:#087443;"></p>
+
+      <div id="application-list">Loading...</div>
+
+      <hr>
+      <h3 data-i18n="reg_students_heading">Registered Students</h3>
+      <input id="student-search" type="search" class="search-input" placeholder="Binciki ɗalibi ta suna, Student ID, kwas, ko ƙasa..." oninput="renderStudents()">
+      <div id="student-list">Loading...</div>
+    </div>
+  </div>
+</section>
+
+<section id="registration" style="background:#f5f7f6;padding:25px;border-radius:12px;margin:20px auto;max-width:650px;">
+  <h2 style="color:#073D32;" data-i18n="reg_title">Student Registration (18 and above)</h2>
+  <p data-i18n="reg_desc">Registration is free for adults (18 and above) at Mishkat Al-Thaqalayn Academy.</p>
+
+  <form id="studentForm">
+    <label data-i18n="lbl_student_photo">Ƙaramin Hoton Ɗalibi (Passport Photo - Max 2MB)</label><br>
+    <div class="photo-upload-box">
+      <img id="photo-preview" class="student-avatar" alt="Student Photo Preview" style="display:none;margin:0 auto 8px;">
+      <input id="student-photo-input" name="photo" type="file" accept="image/jpeg,image/png,image/webp" style="max-width:100%;">
+      <p style="margin:6px 0 0;font-size:12px;color:#555;" data-i18n="photo_hint">Zaɓi ƙaramin hoto mai haske (JPG ko PNG, bai wuce 2MB ba).</p>
+    </div>
+
+    <label data-i18n="lbl_full_name">Full Name</label><br>
+    <input name="full_name" required style="width:100%;padding:10px;margin:6px 0 14px;"><br>
+
+    <label data-i18n="lbl_email_opt">Email (optional)</label><br>
+    <input name="email" type="email" style="width:100%;padding:10px;margin:6px 0 14px;"><br>
+
+    <label data-i18n="lbl_phone">Phone Number</label><br>
+    <input name="phone" required style="width:100%;padding:10px;margin:6px 0 14px;"><br>
+
+    <label data-i18n="lbl_country">Country</label><br>
+    <input name="country" style="width:100%;padding:10px;margin:6px 0 14px;"><br>
+
+    <label data-i18n="lbl_age_group">Age Group</label><br>
+    <select name="age_group" required style="width:100%;padding:10px;margin:6px 0 14px;">
+      <option value="18_plus" selected data-i18n="opt_18_plus">18 and above</option>
+    </select><br>
+
+    <label data-i18n="lbl_course">Course</label><br>
+    <input name="course" required style="width:100%;padding:10px;margin:6px 0 14px;"><br>
+
+    <label data-i18n="lbl_pref_lang">Yaren Karatu (Study Language)</label><br>
+    <select name="language" required style="width:100%;padding:10px;margin:6px 0 14px;">
+      <option value="" data-i18n="opt_choose">Zaɓi / Choose</option>
+      <option value="Hausa" data-i18n="opt_lang_ha">Hausa</option>
+      <option value="Arabic" data-i18n="opt_lang_ar">العربية (Arabic)</option>
+    </select><br>
+
+    <label data-i18n="lbl_msg_opt">Message (optional)</label><br>
+    <textarea name="message" style="width:100%;padding:10px;margin:6px 0 14px;"></textarea><br>
+
+    <button type="submit" style="background:#073D32;color:white;padding:12px 25px;border:0;border-radius:6px;" data-i18n="btn_submit_app">Submit Application</button>
+    <p id="formMessage"></p>
+  </form>
+</section>
+
+<section id="contact">
+<h2 data-i18n="contact_title">Tuntuɓe Mu</h2>
+<p>MISHKAT AL-THAQALAYN ACADEMY<br>مشكاة الثقلين<br>Hausa • English • العربية</p>
+<p data-i18n="contact_sub">Don tuntuɓar makaranta kan rajista ko tallafin ɗalibai (18+):</p>
+<div class="contact-grid">
+  <div class="contact-card">
+    <span class="contact-num">+2347030103716</span>
+    <div class="contact-actions">
+      <a class="contact-btn" href="tel:+2347030103716" data-i18n="btn_call">Kira</a>
+      <a class="contact-btn contact-btn-gold" href="https://wa.me/2347030103716" target="_blank" rel="noopener noreferrer" data-i18n="btn_whatsapp">WhatsApp</a>
+    </div>
+  </div>
+  <div class="contact-card">
+    <span class="contact-num">+2347049471392</span>
+    <div class="contact-actions">
+      <a class="contact-btn" href="tel:+2347049471392" data-i18n="btn_call">Kira</a>
+      <a class="contact-btn contact-btn-gold" href="https://wa.me/2347049471392" target="_blank" rel="noopener noreferrer" data-i18n="btn_whatsapp">WhatsApp</a>
+    </div>
+  </div>
+</div>
+</section>
+
+<footer>© 2026 Mishkat Al-Thaqalayn Academy</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const db = window.supabase.createClient(
+  "https://dlvhspanfabpwmkcghuw.supabase.co",
+  "sb_publishable_zGQf8ziyKBrwVNmB8ekUPQ_g0LbZfrE"
+);
+
+const I18N = {
+  ha: {
+    lang_label: "Zaɓi Yare / Language / اللغة:",
+    lang_short: "Yare:",
+    nav_home: "Gida",
+    nav_about: "Game da mu",
+    nav_courses: "Darussa",
+    nav_admission: "Rajista",
+    nav_portals: "Dashboards",
+    nav_contact: "Tuntuɓe mu",
+    hero_title_1: "Haske na ilimi,",
+    hero_title_2: "Jagora zuwa ga fahimta.",
+    hero_desc: "Makarantar ilimin Musulunci bisa koyarwar Ahlulbayt (A.S.) ga manya ('Yan shekara 18 da sama), cikin Hausa da Larabci.",
+    hero_btn: "Yi rajista kyauta",
+    about_title: "Game da Makaranta",
+    about_desc: "Manufarmu ita ce sauƙaƙa samun ilimin Musulunci ga maza da mata manya ('Yan shekara 18 da sama). Karatu kyauta ne.",
+    courses_title: "Darussan Makaranta (Manya 18+)",
+    course_1_title: "Ilimin Musulunci",
+    course_1_desc: "Darussan addini bisa koyarwar Ahlulbayt (A.S.) ga manya.",
+    course_2_title: "Harshen Larabci",
+    course_2_desc: "Koyon Larabci da fahimtar rubuce-rubucensa ga manya.",
+    adm_title: "Shiga Makaranta",
+    adm_desc: "Rajista kyauta ce ga 'yan shekara 18 da sama. Cike fom ɗin rajista a ƙasa domin neman shiga.",
+    portals_hub_title: "Zaɓi Dashboard ɗin Da Kake Buƙata",
+    portals_hub_desc: "Kowane ɓangare yana da dashboard ɗinsa daban: Ɗalibi, Mallami, ko Admin & Founder.",
+    tab_student: "🎓 Student Portal (Ɗalibi)",
+    tab_teacher: "📚 Teacher Portal (Mallami)",
+    tab_admin: "🛡️ Admin & Founder",
+    tab_all: "Nuna Duka (All)",
+    tag_student: "18+ STUDENT PORTAL",
+    tag_teacher: "TEACHER PORTAL (MALLAMAI)",
+    tag_admin: "ADMIN & FOUNDER CONTROL",
+    teacher_panel_title: "Shiga & Dashboard na Mallami",
+    teacher_panel_sub: "Shiga ko buɗe asusun Mallami don saka da gyara darussa da link ɗin Online Class.",
+    btn_teacher_signup: "Buɗe Asusun Mallami",
+    teacher_signup_done: "An buɗe asusun Mallami. Duba imel ɗinka don tabbatarwa, sannan ka danna Login.",
+    contact_title: "Tuntuɓe Mu",
+    contact_sub: "Don tuntuɓar makaranta kan rajista ko tallafin ɗalibai (18+):",
+    btn_call: "Kira",
+    btn_whatsapp: "WhatsApp",
+    reg_title: "Rajistar Ɗalibai (18 da sama)",
+    reg_desc: "Rajista kyauta ce ga manya ('yan shekara 18 da sama) a Mishkat Al-Thaqalayn Academy.",
+    lbl_student_photo: "Ƙaramin Hoton Ɗalibi (Passport Photo - Max 2MB)",
+    photo_hint: "Zaɓi ƙaramin hoto mai haske (JPG ko PNG, bai wuce 2MB ba).",
+    photo_too_large: "Girman hoton ya wuce 2MB. Zaɓi ƙaramin hoto.",
+    photo_upload_err: "Ba a iya ɗora hoton ba: ",
+    lbl_full_name: "Cikakken Suna (Full Name)",
+    lbl_email_opt: "Imel (Email - ba dole ba)",
+    lbl_phone: "Lambar Waya (Phone Number)",
+    lbl_country: "Ƙasa (Country)",
+    lbl_age_group: "Shekaru (Age Group)",
+    opt_18_plus: "'Yan shekara 18 da sama (18 and above)",
+    lbl_course: "Kwas (Course)",
+    lbl_pref_lang: "Yaren Karatu (Study Language)",
+    opt_choose: "Zaɓi",
+    opt_lang_ha: "Hausa",
+    opt_lang_ar: "العربية (Arabic)",
+    lbl_msg_opt: "Saƙo (Message - ba dole ba)",
+    btn_submit_app: "Aika Rajista",
+    submitting_app: "Ana aikawa...",
+    app_failed: "Aika rajista bai yi nasara ba. Duba bayananka sannan ka sake gwadawa.",
+    app_success: "An aika rajista cikin nasara!",
+    stu_panel_title: "Shiga & Dashboard na Ɗalibi",
+    stu_panel_sub: "Shiga ko ka buɗe sabon asusun ɗalibi.",
+    btn_login: "Shiga (Login)",
+    btn_signup: "Buɗe Asusu",
+    btn_logout: "Fita (Logout)",
+    stu_portal_sub: "مشكاة الثقلين — Dashboard na Ɗalibi",
+    stu_badge: "Dashboard na Ɗalibi",
+    stu_profile_heading: "Bayanaina na Ɗalibi",
+    stu_num_lbl: "Lambar Ɗalibi:",
+    stu_name_lbl: "Cikakken Suna:",
+    stu_email_lbl: "Imel:",
+    stu_course_lbl: "Kwas:",
+    stu_country_lbl: "Ƙasa:",
+    stu_status_lbl: "Matsayi:",
+    stu_not_assigned: "Ba a ba da ita ba tukuna",
+    stu_invalid_creds: "Shigar da sahihin imel da kalmar sirri (akalla haruffa 6).",
+    stu_signup_done: "An buɗe asusu. Duba imel ɗinka don tabbatar da asusun.",
+    stu_login_first: "Da fatan za a fara shiga.",
+    stu_not_found: "Ba a sami bayanan ɗalibi ba.",
+    stu_welcome: "Barka da zuwa dashboard ɗin ɗalibi.",
+    stu_logged_out: "Ka fita daga asusun.",
+    stu_lessons_loading: "Ana ɗora darussa...",
+    stu_lessons_load_err: "Ba a iya ɗora darussa ba: ",
+    stu_lessons_empty: "Babu darussa da aka ɗora a yanzu.",
+    announcements_heading: "Sanarwar Makaranta (Announcements)",
+    lbl_ann_title: "Taken Sanarwa",
+    lbl_ann_body: "Saƙon Sanarwa",
+    btn_post_ann: "Aika Sanarwa",
+    ann_loading: "Ana ɗora sanarwa...",
+    ann_empty: "Babu sanarwa a yanzu.",
+    ann_posting: "Ana aika sanarwa...",
+    ann_posted: "An wallafa sanarwa cikin nasara!",
+    confirm_delete_ann: "A goge wannan sanarwa?",
+    stu_lessons_heading: "Darussana da Online Class",
+    staff_login_title: "Shiga na Admin / Founder",
+    staff_login_sub: "Shiga da asusun Admin ko Founder.",
+    staff_portal_sub: "مشكاة الثقلين — Dashboard na Gudanarwa",
+    staff_signing_in: "Ana shiga...",
+    staff_access_denied: "Ba a ba da dama ba: sai Founder, Admin, ko Mallami.",
+    staff_logged_out: "An fita daga dashboard.",
+    hire_heading: "Ɗaukar Sabon Mallami (Founder & Admin)",
+    hire_desc: "Saka bayanan sabon Mallami domin ba shi matsayin teacher kai tsaye (Founder da Admin na da wannan dama).",
+    lbl_teacher_name: "Sunan Mallami (Full Name)",
+    lbl_teacher_email: "Imel ɗin Mallami (Email)",
+    lbl_teacher_phone: "Lambar Waya (Phone - ba dole ba)",
+    lbl_teacher_course: "Kwas / Darasin da Zai Koyar",
+    btn_hire_teacher: "Ɗauki Mallami",
+    hiring_teacher: "Ana ɗaukar mallami...",
+    hired_teacher_ok: "An ɗauki mallami cikin nasara!",
+    teachers_list_heading: "Jerin Malamai (Teachers)",
+    teachers_no_match: "Ba a sami mallamin da ya dace da binciken ba.",
+    teachers_empty: "Ba a ɗauki kowane mallami ba tukuna.",
+    teacher_status_updated: "An sabunta matsayin mallami zuwa: ",
+    lesson_form_new: "Saka Sabon Darasi / Link na Online Class",
+    lesson_form_edit: "Gyara Darasi",
+    lbl_lesson_title: "Taken Darasi / Maudu'i",
+    lbl_lesson_course: "Kwas (Course)",
+    lbl_lesson_link: "Link ɗin Online Class (Google Meet, Zoom, YouTube, ko PDF)",
+    lbl_lesson_note: "Bayani ko Lokacin Karatu (ba dole ba)",
+    btn_send_lesson: "Aika Darasi",
+    btn_update_lesson: "Sabunta Darasi",
+    btn_cancel_edit: "Soke Gyara",
+    lesson_updating: "Ana sabuntawa...",
+    lesson_publishing: "Ana wallafawa...",
+    lesson_updated: "An sabunta darasi!",
+    lesson_published: "An wallafa darasi!",
+    lessons_empty: "Babu darussa da aka wallafa tukuna.",
+    confirm_delete_lesson: "A goge wannan darasi?",
+    teacher_active_note: "Matsayinka ACTIVE ne: kana iya saka darasi kai tsaye ba tare da jira ba.",
+    teacher_suspended_note: "An dakatar da asusun Mallami (SUSPENDED). Ba za ka iya saka sabon darasi ba har sai an maido da shi active.",
+    apps_heading: "Rajistar Ɗalibai (Student Applications)",
+    apps_loading: "Ana ɗora rajista...",
+    apps_empty: "Babu rajista da aka samu.",
+    new_apps_lbl: "Sabbin Rajista:",
+    new_apps_alert_pre: "🔔 Kuna da sabbin rajistar ɗalibai ",
+    new_apps_alert_post: "!",
+    unnamed_applicant: "Mai nema ba tare da suna ba",
+    approval_pending: "Amincewa: Ana jira",
+    confirm_approve: "Shin ka tabbata kana son amincewa da wannan rajista?",
+    confirm_reject: "Shin ka tabbata kana son ƙin wannan rajista?",
+    reg_students_heading: "Ɗaliban da Aka Yi Wa Rajista (Registered Students)",
+    students_loading: "Ana ɗora ɗalibai...",
+    students_no_match: "Ba a sami ɗalibin da ya dace da binciken ba.",
+    students_empty: "Babu ɗaliban da aka yi wa rajista tukuna.",
+    not_provided: "Ba a bayar ba",
+    ph_stu_email: "Imel ɗin ɗalibi",
+    ph_password: "Kalmar sirri (Password)",
+    ph_teacher_email: "Imel ɗin Mallami",
+    ph_staff_email: "Imel ɗin Admin ko Founder",
+    ph_teacher_search: "Binciki mallami ta suna, kwas, imel, ko matsayi...",
+    ph_student_search: "Binciki ɗalibi ta suna, Student ID, kwas, ko ƙasa...",
+    role_prefix: "Matsayinka (Role): ",
+    founder_title: "Founder Dashboard — Cikakken Kulawa & Ɗaukar Malamai",
+    founder_banner: "Kana da cikakken ikon gudanarwa: ɗaukar sabbin malamai, sarrafa matsayinsu, amincewa/ƙin ɗalibai, da kula da dukkan darussa.",
+    admin_title: "Admin Dashboard — Ɗaukar Malamai, Rajista & Darussa",
+    admin_banner: "Kana da damar ɗaukar sabbin malamai, kula da rajistar ɗalibai, ɗaliban da aka yi wa rajista, da darussa.",
+    teacher_title: "Teacher (Mallami) Dashboard — Darussa & Online Class",
+    teacher_banner: "Wannan shi ne dashboard ɗin Mallami. Matuƙar kana active, kana iya saka darasi kai tsaye.",
+    join_class_btn: "Shiga Online Class / Buɗe Darasi",
+    edit_btn: "Gyara",
+    delete_btn: "Goge",
+    approve_btn: "Amince (Approve)",
+    reject_btn: "Ƙi (Reject)",
+    suspend_btn: "Dakatar (Suspend)",
+    activate_btn: "Maido Da Shi (Active)"
+  },
+  en: {
+    lang_label: "Choose Language / Zaɓi Yare / اللغة:",
+    lang_short: "Language:",
+    nav_home: "Home",
+    nav_about: "About Us",
+    nav_courses: "Courses",
+    nav_admission: "Admission",
+    nav_portals: "Dashboards",
+    nav_contact: "Contact Us",
+    hero_title_1: "Light of Knowledge,",
+    hero_title_2: "A Guide to Understanding.",
+    hero_desc: "An Islamic academy following the teachings of Ahlulbayt (A.S.) for adults (18 and above), in Hausa and Arabic.",
+    hero_btn: "Register for Free",
+    about_title: "About the Academy",
+    about_desc: "Our mission is to make Islamic education accessible for adult men and women (18 and above). Tuition is completely free.",
+    courses_title: "Academy Courses (Adults 18+)",
+    course_1_title: "Islamic Studies",
+    course_1_desc: "Religious studies according to the teachings of Ahlulbayt (A.S.) for adults.",
+    course_2_title: "Arabic Language",
+    course_2_desc: "Learning Arabic and understanding classical and modern texts for adults.",
+    adm_title: "Join the Academy",
+    adm_desc: "Registration is free for adults aged 18 and above. Fill out the application form below to apply.",
+    portals_hub_title: "Select the Dashboard You Need",
+    portals_hub_desc: "Each role has its own distinct dashboard: Student, Teacher, or Admin & Founder.",
+    tab_student: "🎓 Student Portal",
+    tab_teacher: "📚 Teacher Portal",
+    tab_admin: "🛡️ Admin & Founder",
+    tab_all: "Show All",
+    tag_student: "18+ STUDENT PORTAL",
+    tag_teacher: "TEACHER PORTAL",
+    tag_admin: "ADMIN & FOUNDER CONTROL",
+    teacher_panel_title: "Teacher Login & Dashboard",
+    teacher_panel_sub: "Sign in or create your Teacher account to publish and edit lessons and Online Class links.",
+    btn_teacher_signup: "Create Teacher Account",
+    teacher_signup_done: "Teacher account created. Check your email to confirm, then click Login.",
+    contact_title: "Contact Us",
+    contact_sub: "Contact the academy for admission inquiries or student support (18+):",
+    btn_call: "Call",
+    btn_whatsapp: "WhatsApp",
+    reg_title: "Student Registration (18 and above)",
+    reg_desc: "Registration is free for adults (18 and above) at Mishkat Al-Thaqalayn Academy.",
+    lbl_student_photo: "Student Passport Photo (Max 2MB)",
+    photo_hint: "Select a clear small photo (JPG or PNG, max 2MB).",
+    photo_too_large: "Photo size exceeds 2MB. Please choose a smaller image.",
+    photo_upload_err: "Failed to upload photo: ",
+    lbl_full_name: "Full Name",
+    lbl_email_opt: "Email (optional)",
+    lbl_phone: "Phone Number",
+    lbl_country: "Country",
+    lbl_age_group: "Age Group",
+    opt_18_plus: "18 and above",
+    lbl_course: "Course",
+    lbl_pref_lang: "Study Language",
+    opt_choose: "Choose",
+    opt_lang_ha: "Hausa",
+    opt_lang_ar: "العربية (Arabic)",
+    lbl_msg_opt: "Message (optional)",
+    btn_submit_app: "Submit Application",
+    submitting_app: "Submitting...",
+    app_failed: "Submission failed. Please check your details and try again.",
+    app_success: "Application submitted successfully!",
+    stu_panel_title: "Student Login & Dashboard",
+    stu_panel_sub: "Login or create your student account.",
+    btn_login: "Login",
+    btn_signup: "Create Account",
+    btn_logout: "Logout",
+    stu_portal_sub: "مشكاة الثقلين — Student Portal",
+    stu_badge: "Student Dashboard",
+    stu_profile_heading: "My Student Profile",
+    stu_num_lbl: "Student Number:",
+    stu_name_lbl: "Full Name:",
+    stu_email_lbl: "Email:",
+    stu_course_lbl: "Course:",
+    stu_country_lbl: "Country:",
+    stu_status_lbl: "Status:",
+    stu_not_assigned: "Not assigned",
+    stu_invalid_creds: "Enter a valid email and password (at least 6 characters).",
+    stu_signup_done: "Account created. Please check your email and confirm your account.",
+    stu_login_first: "Please login first.",
+    stu_not_found: "Student record not found.",
+    stu_welcome: "Welcome to your student dashboard.",
+    stu_logged_out: "You have logged out.",
+    stu_lessons_loading: "Loading lessons...",
+    stu_lessons_load_err: "Failed to load lessons: ",
+    stu_lessons_empty: "No lessons available yet.",
+    announcements_heading: "Academy Announcements",
+    lbl_ann_title: "Announcement Title",
+    lbl_ann_body: "Announcement Message",
+    btn_post_ann: "Post Announcement",
+    ann_loading: "Loading announcements...",
+    ann_empty: "No announcements yet.",
+    ann_posting: "Posting announcement...",
+    ann_posted: "Announcement published!",
+    confirm_delete_ann: "Delete this announcement?",
+    stu_lessons_heading: "My Lessons & Online Class",
+    staff_login_title: "Admin / Founder Login",
+    staff_login_sub: "Sign in with your Admin or Founder account.",
+    staff_portal_sub: "مشكاة الثقلين — Management Dashboard",
+    staff_signing_in: "Signing in...",
+    staff_access_denied: "Access denied: Founder, Admin, or Teacher only.",
+    staff_logged_out: "Logged out.",
+    hire_heading: "Hire New Teacher (Founder & Admin)",
+    hire_desc: "Enter the new teacher's details to assign the teacher role directly (available to both Founder and Admin).",
+    lbl_teacher_name: "Teacher Full Name",
+    lbl_teacher_email: "Teacher Email",
+    lbl_teacher_phone: "Phone Number (optional)",
+    lbl_teacher_course: "Course / Subject to Teach",
+    btn_hire_teacher: "Hire Teacher",
+    hiring_teacher: "Hiring teacher...",
+    hired_teacher_ok: "Teacher hired successfully!",
+    teachers_list_heading: "Teachers Directory",
+    teachers_no_match: "No matching teachers found.",
+    teachers_empty: "No teachers hired yet.",
+    teacher_status_updated: "Teacher status updated to: ",
+    lesson_form_new: "Add New Lesson / Online Class Link",
+    lesson_form_edit: "Edit Lesson",
+    lbl_lesson_title: "Lesson Title / Topic",
+    lbl_lesson_course: "Course",
+    lbl_lesson_link: "Online Class Link (Google Meet, Zoom, YouTube, or PDF)",
+    lbl_lesson_note: "Schedule or Description (optional)",
+    btn_send_lesson: "Publish Lesson",
+    btn_update_lesson: "Update Lesson",
+    btn_cancel_edit: "Cancel Edit",
+    lesson_updating: "Updating...",
+    lesson_publishing: "Publishing...",
+    lesson_updated: "Lesson updated!",
+    lesson_published: "Lesson published!",
+    lessons_empty: "No lessons published yet.",
+    confirm_delete_lesson: "Delete this lesson?",
+    teacher_active_note: "Your status is ACTIVE: you can publish lessons directly.",
+    teacher_suspended_note: "Your teacher account is SUSPENDED. You cannot publish new lessons until reactivated.",
+    apps_heading: "Student Applications",
+    apps_loading: "Loading applications...",
+    apps_empty: "No applications found.",
+    new_apps_lbl: "New Applications:",
+    new_apps_alert_pre: "🔔 You have ",
+    new_apps_alert_post: " new student application(s)!",
+    unnamed_applicant: "Unnamed applicant",
+    approval_pending: "Approval: Pending",
+    confirm_approve: "Are you sure you want to approve this application?",
+    confirm_reject: "Are you sure you want to reject this application?",
+    reg_students_heading: "Registered Students",
+    students_loading: "Loading students...",
+    students_no_match: "No matching students found.",
+    students_empty: "No registered students yet.",
+    not_provided: "Not provided",
+    ph_stu_email: "Student email",
+    ph_password: "Password",
+    ph_teacher_email: "Teacher email",
+    ph_staff_email: "Admin or Founder email",
+    ph_teacher_search: "Search teacher by name, course, email, or status...",
+    ph_student_search: "Search student by name, Student ID, course, or country...",
+    role_prefix: "Your Role: ",
+    founder_title: "Founder Dashboard — Full Control & Teacher Recruitment",
+    founder_banner: "You have full authority: hire and manage teachers, approve or reject student applications, and oversee all lessons.",
+    admin_title: "Admin Dashboard — Hire Teachers, Admissions & Lessons",
+    admin_banner: "You can hire teachers, manage student applications, view registered students, and manage lessons.",
+    teacher_title: "Teacher Dashboard — Lessons & Online Classes",
+    teacher_banner: "This is the Teacher dashboard. As long as your account is active, you can publish lessons directly.",
+    join_class_btn: "Join Online Class / Open Lesson",
+    edit_btn: "Edit",
+    delete_btn: "Delete",
+    approve_btn: "Approve",
+    reject_btn: "Reject",
+    suspend_btn: "Suspend",
+    activate_btn: "Activate"
+  },
+  ar: {
+    lang_label: "اختر اللغة / Zaɓi Yare / Language:",
+    lang_short: "اللغة:",
+    nav_home: "الرئيسية",
+    nav_about: "عن الأكاديمية",
+    nav_courses: "الدروس",
+    nav_admission: "التسجيل",
+    nav_portals: "اللوحات",
+    nav_contact: "تواصل معنا",
+    hero_title_1: "نور العلم،",
+    hero_title_2: "ودليل إلى الفهم والبصيرة.",
+    hero_desc: "أكاديمية للعلوم الإسلامية وفق مدرسة أهل البيت (عليهم السلام) للكبار (18 سنة فما فوق)، باللغتين الهوسا والعربية.",
+    hero_btn: "سجّل مجاناً",
+    about_title: "عن الأكاديمية",
+    about_desc: "رسالتنا تيسير طلب العلم الشرعي للرجال والنساء الكبار (18 سنة فما فوق). الدراسة مجانية بالكامل.",
+    courses_title: "مقررات الأكاديمية (للكبار 18+)",
+    course_1_title: "العلوم الإسلامية",
+    course_1_desc: "دروس دينية وفق منهج أهل البيت (عليهم السلام) للكبار.",
+    course_2_title: "اللغة العربية",
+    course_2_desc: "تعليم اللغة العربية وفهم نصوصها للكبار.",
+    adm_title: "الالتحاق بالأكاديمية",
+    adm_desc: "التسجيل مجاني لمن أعمارهم 18 سنة فما فوق. يرجى تعبئة استمارة التسجيل أدناه.",
+    portals_hub_title: "اختر لوحة التحكم المطلوبة",
+    portals_hub_desc: "لكل دور لوحة مستقلة: الطالب، الأستاذ، أو الإدارة والمؤسس.",
+    tab_student: "🎓 بوابة الطالب",
+    tab_teacher: "📚 بوابة الأستاذ",
+    tab_admin: "🛡️ الإدارة والمؤسس",
+    tab_all: "عرض الكل",
+    tag_student: "بوابة الطالب (18+)",
+    tag_teacher: "بوابة الأستاذ",
+    tag_admin: "إدارة المؤسس والإدارة",
+    teacher_panel_title: "دخول ولوحة تحكم الأستاذ",
+    teacher_panel_sub: "سجّل الدخول أو أنشئ حساب الأستاذ لنشر وتعديل الدروس وروابط الفصول المباشرة.",
+    btn_teacher_signup: "إنشاء حساب أستاذ",
+    teacher_signup_done: "تم إنشاء حساب الأستاذ. راجع بريدك للتأكيد ثم اضغط تسجيل الدخول.",
+    contact_title: "تواصل معنا",
+    contact_sub: "للتواصل مع الأكاديمية بشأن التسجيل أو دعم الطلاب (18+):",
+    btn_call: "اتصال",
+    btn_whatsapp: "واتساب",
+    reg_title: "تسجيل الطلاب (18 سنة فما فوق)",
+    reg_desc: "التسجيل مجاني للكبار (18 سنة فما فوق) في أكاديمية مشكاة الثقلين.",
+    lbl_student_photo: "صورة شخصية صغيرة للطالب (بحد أقصى 2MB)",
+    photo_hint: "اختر صورة شخصية واضحة (JPG أو PNG، لا تتجاوز 2MB).",
+    photo_too_large: "حجم الصورة يتجاوز 2MB. يرجى اختيار صورة أصغر.",
+    photo_upload_err: "تعذر رفع الصورة: ",
+    lbl_full_name: "الاسم الكامل",
+    lbl_email_opt: "البريد الإلكتروني (اختياري)",
+    lbl_phone: "رقم الهاتف",
+    lbl_country: "الدولة",
+    lbl_age_group: "الفئة العمرية",
+    opt_18_plus: "18 سنة فما فوق",
+    lbl_course: "المقرر الدراسي",
+    lbl_pref_lang: "لغة الدراسة",
+    opt_choose: "اختر",
+    opt_lang_ha: "Hausa",
+    opt_lang_ar: "العربية (Arabic)",
+    lbl_msg_opt: "رسالة إضافية (اختياري)",
+    btn_submit_app: "إرسال طلب التسجيل",
+    submitting_app: "جاري الإرسال...",
+    app_failed: "فشل إرسال الطلب. يرجى التحقق من البيانات والمحاولة مرة أخرى.",
+    app_success: "تم إرسال طلب التسجيل بنجاح!",
+    stu_panel_title: "دخول ولوحة تحكم الطالب",
+    stu_panel_sub: "سجّل الدخول أو أنشئ حساب الطالب الخاص بك.",
+    btn_login: "تسجيل الدخول",
+    btn_signup: "إنشاء حساب",
+    btn_logout: "تسجيل الخروج",
+    stu_portal_sub: "مشكاة الثقلين — بوابة الطالب",
+    stu_badge: "لوحة تحكم الطالب",
+    stu_profile_heading: "ملفي الدراسي",
+    stu_num_lbl: "الرقم الجامعي / الطلابي:",
+    stu_name_lbl: "الاسم الكامل:",
+    stu_email_lbl: "البريد الإلكتروني:",
+    stu_course_lbl: "المقرر:",
+    stu_country_lbl: "الدولة:",
+    stu_status_lbl: "الحالة:",
+    stu_not_assigned: "غير محدد بعد",
+    stu_invalid_creds: "أدخل بريداً إلكترونياً صحيحاً وكلمة مرور (6 أحرف على الأقل).",
+    stu_signup_done: "تم إنشاء الحساب. يرجى مراجعة بريدك الإلكتروني لتأكيد الحساب.",
+    stu_login_first: "يرجى تسجيل الدخول أولاً.",
+    stu_not_found: "لم يتم العثور على سجل الطالب.",
+    stu_welcome: "مرحباً بك في لوحة تحكم الطالب.",
+    stu_logged_out: "تم تسجيل الخروج.",
+    stu_lessons_loading: "جاري تحميل الدروس...",
+    stu_lessons_load_err: "تعذر تحميل الدروس: ",
+    stu_lessons_empty: "لا توجد دروس متاحة حالياً.",
+    announcements_heading: "إعلانات الأكاديمية (Announcements)",
+    lbl_ann_title: "عنوان الإعلان",
+    lbl_ann_body: "نص الإعلان",
+    btn_post_ann: "نشر الإعلان",
+    ann_loading: "جاري تحميل الإعلانات...",
+    ann_empty: "لا توجد إعلانات حالياً.",
+    ann_posting: "جاري نشر الإعلان...",
+    ann_posted: "تم نشر الإعلان بنجاح!",
+    confirm_delete_ann: "هل تريد حذف هذا الإعلان؟",
+    stu_lessons_heading: "دروسي والفصول المباشرة",
+    staff_login_title: "دخول الإدارة / المؤسس",
+    staff_login_sub: "سجّل الدخول بحساب الإدارة أو المؤسس.",
+    staff_portal_sub: "مشكاة الثقلين — لوحة الإدارة",
+    staff_signing_in: "جاري تسجيل الدخول...",
+    staff_access_denied: "تم رفض الوصول: للمؤسس أو الإدارة أو الأستاذ فقط.",
+    staff_logged_out: "تم تسجيل الخروج.",
+    hire_heading: "تعيين أستاذ جديد (المؤسس والإدارة)",
+    hire_desc: "أدخل بيانات الأستاذ الجديد لمنحه صلاحية التدريس مباشرة (متاح للمؤسس والإدارة).",
+    lbl_teacher_name: "اسم الأستاذ الكامل",
+    lbl_teacher_email: "البريد الإلكتروني للأستاذ",
+    lbl_teacher_phone: "رقم الهاتف (اختياري)",
+    lbl_teacher_course: "المقرر الذي يدرّسه",
+    btn_hire_teacher: "تعيين الأستاذ",
+    hiring_teacher: "جاري تعيين الأستاذ...",
+    hired_teacher_ok: "تم تعيين الأستاذ بنجاح!",
+    teachers_list_heading: "قائمة الأساتذة",
+    teachers_no_match: "لا يوجد أساتذة مطابقون للبحث.",
+    teachers_empty: "لم يتم تعيين أي أستاذ بعد.",
+    teacher_status_updated: "تم تحديث حالة الأستاذ إلى: ",
+    lesson_form_new: "إضافة درس جديد / رابط الفصل المباشر",
+    lesson_form_edit: "تعديل الدرس",
+    lbl_lesson_title: "عنوان الدرس / الموضوع",
+    lbl_lesson_course: "المقرر الدراسي",
+    lbl_lesson_link: "رابط الدرس المباشر (Google Meet أو Zoom أو YouTube أو PDF)",
+    lbl_lesson_note: "موعد الدرس أو ملاحظة (اختياري)",
+    btn_send_lesson: "نشر الدرس",
+    btn_update_lesson: "تحديث الدرس",
+    btn_cancel_edit: "إلغاء التعديل",
+    lesson_updating: "جاري التحديث...",
+    lesson_publishing: "جاري النشر...",
+    lesson_updated: "تم تحديث الدرس!",
+    lesson_published: "تم نشر الدرس!",
+    lessons_empty: "لم يتم نشر أي دروس بعد.",
+    confirm_delete_lesson: "هل تريد حذف هذا الدرس؟",
+    teacher_active_note: "حالتك نشطة (ACTIVE): يمكنك نشر الدروس مباشرة.",
+    teacher_suspended_note: "حساب الأستاذ موقوف (SUSPENDED). لا يمكنك نشر دروس جديدة حتى يتم تفعيله.",
+    apps_heading: "طلبات تسجيل الطلاب",
+    apps_loading: "جاري تحميل الطلبات...",
+    apps_empty: "لا توجد طلبات.",
+    new_apps_lbl: "الطلبات الجديدة:",
+    new_apps_alert_pre: "🔔 لديك ",
+    new_apps_alert_post: " طلب تسجيل جديد!",
+    unnamed_applicant: "متقدم بدون اسم",
+    approval_pending: "الموافقة: قيد الانتظار",
+    confirm_approve: "هل أنت متأكد من قبول هذا الطلب؟",
+    confirm_reject: "هل أنت متأكد من رفض هذا الطلب؟",
+    reg_students_heading: "الطلاب المقبولون والمسجلون",
+    students_loading: "جاري تحميل الطلاب...",
+    students_no_match: "لا يوجد طلاب مطابقون للبحث.",
+    students_empty: "لا يوجد طلاب مسجلون بعد.",
+    not_provided: "غير متوفر",
+    ph_stu_email: "البريد الإلكتروني للطالب",
+    ph_password: "كلمة المرور",
+    ph_teacher_email: "البريد الإلكتروني للأستاذ",
+    ph_staff_email: "البريد الإلكتروني للإدارة أو المؤسس",
+    ph_teacher_search: "ابحث عن أستاذ بالاسم أو المقرر أو البريد أو الحالة...",
+    ph_student_search: "ابحث عن طالب بالاسم أو الرقم الطلابي أو المقرر أو الدولة...",
+    role_prefix: "الصلاحية: ",
+    founder_title: "لوحة تحكم المؤسس — الإدارة الكاملة وتعيين الأساتذة",
+    founder_banner: "لديك الصلاحية الكاملة: تعيين وإدارة الأساتذة، قبول أو رفض طلبات الطلاب، والإشراف على جميع الدروس.",
+    admin_title: "لوحة تحكم الإدارة — تعيين الأساتذة والقبول والدروس",
+    admin_banner: "يمكنك تعيين الأساتذة، وإدارة طلبات التسجيل، وعرض الطلاب المسجلين، ومتابعة الدروس.",
+    teacher_title: "لوحة تحكم الأستاذ — الدروس والفصول المباشرة",
+    teacher_banner: "هذه لوحة تحكم الأستاذ. طالما حسابك نشط يمكنك نشر الدروس مباشرة.",
+    join_class_btn: "دخول الفصل المباشر / فتح الدرس",
+    edit_btn: "تعديل",
+    delete_btn: "حذف",
+    approve_btn: "قبول",
+    reject_btn: "رفض",
+    suspend_btn: "إيقاف",
+    activate_btn: "تفعيل"
+  }
+};
+
+let currentLang = localStorage.getItem('mishkat_lang') || 'ha';
+let currentPortalView = localStorage.getItem('mishkat_portal_view') || 'student';
+let currentStaffRole = null;
+let currentTeacherStatus = 'active';
+let currentUserId = null;
+let knownPendingApplicationIds = null;
+let applicationRefreshTimer = null;
+let loadedTeachers = [];
+let loadedStudents = [];
+
+function switchPortalView(view) {
+  const validViews = ['student', 'teacher', 'admin', 'all'];
+  currentPortalView = validViews.includes(view) ? view : 'student';
+  localStorage.setItem('mishkat_portal_view', currentPortalView);
+
+  document.querySelectorAll('.portal-tab').forEach(btn => btn.classList.remove('active'));
+  const activeTab = document.getElementById('tab-' + currentPortalView);
+  if (activeTab) activeTab.classList.add('active');
+
+  const studentSec = document.getElementById('student-panel');
+  const teacherSec = document.getElementById('teacher-panel');
+  const staffSec = document.getElementById('staff-panel');
+
+  studentSec.style.display = (currentPortalView === 'student' || currentPortalView === 'all') ? 'block' : 'none';
+  teacherSec.style.display = (currentPortalView === 'teacher' || currentPortalView === 'all') ? 'block' : 'none';
+  staffSec.style.display = (currentPortalView === 'admin' || currentPortalView === 'all') ? 'block' : 'none';
+}
+
+function formatDate(value, withTime = false) {
+  if (!value) return '';
+  const d = new Date(value);
+  if (Number.isNaN(d.getTime())) return '';
+  return withTime ? d.toLocaleString() : d.toLocaleDateString();
+}
+
+function hideStaffSessionView() {
+  currentStaffRole = null;
+  currentTeacherStatus = 'active';
+  currentUserId = null;
+  knownPendingApplicationIds = null;
+  loadedTeachers = [];
+  loadedStudents = [];
+  if (applicationRefreshTimer) {
+    clearInterval(applicationRefreshTimer);
+    applicationRefreshTimer = null;
+  }
+  document.getElementById('staff-dashboard').style.display = 'none';
+  document.getElementById('staff-login').style.display = 'block';
+  document.getElementById('teacher-login').style.display = 'block';
+}
+
+function hideStudentSessionView() {
+  document.getElementById('student-dashboard').style.display = 'none';
+  document.getElementById('student-login').style.display = 'block';
+}
+
+function canManageTeachers() {
+  return ['founder', 'admin'].includes(currentStaffRole);
+}
+
+function canPublishLessons() {
+  if (['founder', 'admin'].includes(currentStaffRole)) return true;
+  if (currentStaffRole === 'teacher') return currentTeacherStatus !== 'suspended';
+  return false;
+}
+
+function t(key) {
+  return (I18N[currentLang] && I18N[currentLang][key]) || I18N.ha[key] || key;
+}
+
+function setLanguage(lang) {
+  if (!I18N[lang]) lang = 'ha';
+  currentLang = lang;
+  localStorage.setItem('mishkat_lang', lang);
+
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+
+  document.querySelectorAll('.lang-switcher').forEach(sel => {
+    sel.value = lang;
+  });
+
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    if (I18N[lang][key]) {
+      el.textContent = I18N[lang][key];
+    }
+  });
+
+  document.getElementById('student-email').placeholder = t('ph_stu_email');
+  document.getElementById('student-password').placeholder = t('ph_password');
+  document.getElementById('teacher-login-email').placeholder = t('ph_teacher_email');
+  document.getElementById('teacher-login-password').placeholder = t('ph_password');
+  document.getElementById('staff-email').placeholder = t('ph_staff_email');
+  document.getElementById('staff-password').placeholder = t('ph_password');
+  document.getElementById('teacher-search').placeholder = t('ph_teacher_search');
+  document.getElementById('student-search').placeholder = t('ph_student_search');
+
+  const isEditing = Boolean(document.getElementById('lesson-edit-id').value.trim());
+  document.getElementById('lesson-form-heading').textContent = isEditing ? t('lesson_form_edit') : t('lesson_form_new');
+  document.getElementById('lesson-submit-btn').textContent = isEditing ? t('btn_update_lesson') : t('btn_send_lesson');
+
+  if (currentStaffRole) {
+    configureDashboardByRole(currentStaffRole);
+    renderTeachers();
+    renderStudents();
+    loadStaffLessons();
+    loadAnnouncements('staff-announcements-list', true);
+    if (['founder', 'admin'].includes(currentStaffRole)) {
+      loadApplications();
+    }
+  } else if (document.getElementById('student-dashboard').style.display === 'block') {
+    loadAnnouncements('student-announcements', false);
+  }
+}
+
+document.getElementById('announcementForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  if (!['founder', 'admin'].includes(currentStaffRole)) return;
+
+  const msg = document.getElementById('ann-message');
+  const title = document.getElementById('ann-title').value.trim();
+  const body = document.getElementById('ann-body').value.trim();
+  if (!title || !body) return;
+
+  msg.textContent = t('ann_posting');
+
+  const { error } = await db.from('announcements').insert([{
+    title,
+    body,
+    created_by: currentUserId
+  }]);
+
+  if (error) {
+    msg.textContent = 'Error: ' + error.message;
+    return;
+  }
+
+  e.target.reset();
+  msg.textContent = t('ann_posted');
+  await loadAnnouncements('staff-announcements-list', true);
+});
+
+async function loadAnnouncements(targetId, canDelete) {
+  const box = document.getElementById(targetId);
+  if (!box) return;
+  box.textContent = t('ann_loading');
+
+  const { data, error } = await db
+    .from('announcements')
+    .select('*')
+    .order('created_at', { ascending: false });
+
+  if (error) {
+    box.textContent = 'Error: ' + error.message;
+    return;
+  }
+
+  if (!data || !data.length) {
+    box.textContent = t('ann_empty');
+    return;
+  }
+
+  box.innerHTML = '';
+  data.forEach(ann => {
+    const card = document.createElement('div');
+    card.className = 'announcement-box';
+
+    const h4 = document.createElement('h4');
+    h4.style.margin = '0 0 6px 0';
+    h4.style.color = '#073D32';
+    h4.textContent = ann.title || '';
+
+    const p = document.createElement('p');
+    p.style.margin = '0 0 6px 0';
+    p.textContent = ann.body || '';
+
+    const meta = document.createElement('small');
+    meta.style.color = '#555';
+    meta.textContent = formatDate(ann.created_at, true);
+
+    card.append(h4, p, meta);
+
+    if (canDelete && ['founder', 'admin'].includes(currentStaffRole)) {
+      const delBtn = document.createElement('button');
+      delBtn.type = 'button';
+      delBtn.textContent = t('delete_btn');
+      delBtn.style.marginInlineStart = '12px';
+      delBtn.onclick = async () => {
+        if (!confirm(t('confirm_delete_ann'))) return;
+        const { error: delErr } = await db.from('announcements').delete().eq('id', ann.id);
+        if (delErr) {
+          document.getElementById('ann-message').textContent = 'Error: ' + delErr.message;
+          return;
+        }
+        await loadAnnouncements(targetId, canDelete);
+      };
+      card.appendChild(delBtn);
+    }
+
+    box.appendChild(card);
+  });
+}
+
+const form = document.getElementById("studentForm");
+const photoInput = document.getElementById("student-photo-input");
+const photoPreview = document.getElementById("photo-preview");
+
+photoInput.addEventListener("change", () => {
+  const file = photoInput.files && photoInput.files[0];
+  const msg = document.getElementById("formMessage");
+  if (!file) {
+    photoPreview.style.display = "none";
+    photoPreview.removeAttribute("src");
+    return;
+  }
+  if (file.size > 2 * 1024 * 1024) {
+    msg.textContent = t("photo_too_large");
+    photoInput.value = "";
+    photoPreview.style.display = "none";
+    return;
+  }
+  msg.textContent = "";
+  const reader = new FileReader();
+  reader.onload = (ev) => {
+    photoPreview.src = ev.target.result;
+    photoPreview.style.display = "block";
+  };
+  reader.readAsDataURL(file);
+});
+
+form.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const f = new FormData(form);
+  const msg = document.getElementById("formMessage");
+  msg.textContent = t('submitting_app');
+
+  let photoUrl = null;
+  const photoFile = photoInput.files && photoInput.files[0];
+
+  if (photoFile) {
+    if (photoFile.size > 2 * 1024 * 1024) {
+      msg.textContent = t("photo_too_large");
+      return;
+    }
+    const ext = (photoFile.name.split('.').pop() || 'jpg').toLowerCase();
+    const filePath = `applications/${Date.now()}_${Math.random().toString(36).slice(2, 8)}.${ext}`;
+
+    const { error: uploadErr } = await db.storage
+      .from('student-photos')
+      .upload(filePath, photoFile, { contentType: photoFile.type, upsert: false });
+
+    if (uploadErr) {
+      msg.textContent = t('photo_upload_err') + uploadErr.message;
+      return;
+    }
+
+    const { data: pubData } = db.storage
+      .from('student-photos')
+      .getPublicUrl(filePath);
+
+    photoUrl = pubData ? pubData.publicUrl : null;
+  }
+
+  const payload = {
+    full_name: f.get("full_name"),
+    email: f.get("email") || null,
+    phone: f.get("phone"),
+    country: f.get("country") || null,
+    age_group: "18_plus",
+    course: f.get("course"),
+    language: f.get("language"),
+    guardian_name: null,
+    guardian_phone: null,
+    guardian_consent: false,
+    message: f.get("message") || null,
+    photo_url: photoUrl
+  };
+
+  const { error } = await db.from("student_applications").insert([payload]);
+
+  if (error) {
+    msg.textContent = t('app_failed');
+  } else {
+    msg.textContent = t('app_success');
+    form.reset();
+    photoPreview.style.display = "none";
+    photoPreview.removeAttribute("src");
+  }
+});
+
+async function studentSignup() {
+  switchPortalView('student');
+  const email = document.getElementById('student-email').value.trim();
+  const password = document.getElementById('student-password').value;
+  const msg = document.getElementById('student-message');
+
+  if (!email || password.length < 6) {
+    msg.textContent = t('stu_invalid_creds');
+    return;
+  }
+
+  const { error } = await db.auth.signUp({
+    email,
+    password,
+    options: {
+      emailRedirectTo: 'https://bhassanm42-alt.github.io/mishkat-al-thaqalayn-academy/'
+    }
+  });
+
+  msg.textContent = error
+    ? error.message
+    : t('stu_signup_done');
+}
+
+async function studentLogin() {
+  switchPortalView('student');
+  const email = document.getElementById('student-email').value.trim();
+  const password = document.getElementById('student-password').value;
+  const msg = document.getElementById('student-message');
+
+  const { error } = await db.auth.signInWithPassword({ email, password });
+
+  if (error) {
+    msg.textContent = error.message;
+    return;
+  }
+
+  hideStaffSessionView();
+  document.getElementById('staff-message').textContent = '';
+  document.getElementById('teacher-portal-message').textContent = '';
+  await loadStudentDashboard();
+}
+
+async function loadStudentDashboard() {
+  const msg = document.getElementById('student-message');
+  const { data: { user } } = await db.auth.getUser();
+
+  if (!user) {
+    msg.textContent = t('stu_login_first');
+    return;
+  }
+
+  const { error: linkError } = await db.rpc('link_student_account');
+
+  if (linkError) {
+    msg.textContent = linkError.message;
+    await db.auth.signOut();
+    return;
+  }
+
+  const { data: student, error } = await db
+    .from('students')
+    .select('*')
+    .eq('user_id', user.id)
+    .maybeSingle();
+
+  if (error || !student) {
+    msg.textContent = error ? error.message : t('stu_not_found');
+    await db.auth.signOut();
+    return;
+  }
+
+  switchPortalView('student');
+  document.getElementById('student-login').style.display = 'none';
+  document.getElementById('student-dashboard').style.display = 'block';
+
+  const stuPhotoEl = document.getElementById('my-student-photo');
+  if (student.photo_url) {
+    stuPhotoEl.src = student.photo_url;
+    stuPhotoEl.style.display = 'block';
+  } else {
+    stuPhotoEl.style.display = 'none';
+  }
+
+  document.getElementById('my-student-number').textContent =
+    student.student_number || student.student_id || t('stu_not_assigned');
+
+  document.getElementById('my-student-name').textContent = student.full_name || '';
+  document.getElementById('my-student-email').textContent = student.email || '';
+  document.getElementById('my-student-course').textContent = student.course || '';
+  document.getElementById('my-student-country').textContent = student.country || '';
+  document.getElementById('my-student-status').textContent = student.status || '';
+
+  msg.textContent = t('stu_welcome');
+  await loadAnnouncements('student-announcements', false);
+  await loadStudentLessons(student.course);
+}
+
+async function loadStudentLessons(studentCourse) {
+  const container = document.getElementById('student-lessons');
+  container.textContent = t('stu_lessons_loading');
+
+  const { data, error } = await db
+    .from('lessons')
+    .select('*')
+    .order('created_at', { ascending: false });
+
+  if (error) {
+    container.textContent = t('stu_lessons_load_err') + error.message;
+    return;
+  }
+
+  const normalizedCourse = (studentCourse || '').trim().toLowerCase();
+  const matched = (data || []).filter(l =>
+    !normalizedCourse ||
+    !l.course ||
+    l.course.trim().toLowerCase().includes(normalizedCourse) ||
+    normalizedCourse.includes(l.course.trim().toLowerCase())
+  );
+
+  const listToShow = matched.length > 0 ? matched : (data || []);
+
+  if (!listToShow.length) {
+    container.textContent = t('stu_lessons_empty');
+    return;
+  }
+
+  container.innerHTML = '';
+  listToShow.forEach(lesson => {
+    const box = document.createElement('div');
+    box.className = 'lesson-box';
+
+    const title = document.createElement('h4');
+    title.style.margin = '0 0 6px 0';
+    title.textContent = lesson.title;
+
+    const meta = document.createElement('p');
+    meta.style.margin = '0 0 6px 0';
+    meta.textContent =
+      'Course: ' + lesson.course +
+      (lesson.teacher_name ? ' | Teacher: ' + lesson.teacher_name : '') +
+      (lesson.schedule_note ? ' | ' + lesson.schedule_note : '');
+
+    box.append(title, meta);
+
+    if (lesson.class_link) {
+      const link = document.createElement('a');
+      link.href = lesson.class_link;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.className = 'gold-link';
+      link.textContent = t('join_class_btn');
+      box.appendChild(link);
+    }
+
+    container.appendChild(box);
+  });
+}
+
+async function studentLogout() {
+  await db.auth.signOut();
+  hideStudentSessionView();
+  document.getElementById('student-message').textContent = t('stu_logged_out');
+}
+
+async function teacherPortalSignup() {
+  switchPortalView('teacher');
+  const email = document.getElementById('teacher-login-email').value.trim();
+  const password = document.getElementById('teacher-login-password').value;
+  const msg = document.getElementById('teacher-portal-message');
+
+  if (!email || password.length < 6) {
+    msg.textContent = t('stu_invalid_creds');
+    return;
+  }
+
+  msg.textContent = t('staff_signing_in');
+
+  const { data, error } = await db.auth.signUp({
+    email,
+    password,
+    options: {
+      emailRedirectTo: 'https://bhassanm42-alt.github.io/mishkat-al-thaqalayn-academy/'
+    }
+  });
+
+  if (error) {
+    msg.textContent = error.message;
+    return;
+  }
+
+  if (data && data.session) {
+    const { error: claimErr } = await db.rpc('claim_teacher_account');
+    if (claimErr) {
+      msg.textContent = claimErr.message;
+      await db.auth.signOut();
+      return;
+    }
+    hideStudentSessionView();
+    await loadStaffDashboard('teacher');
+    return;
+  }
+
+  msg.textContent = t('teacher_signup_done');
+}
+
+async function teacherPortalLogin() {
+  switchPortalView('teacher');
+  const email = document.getElementById('teacher-login-email').value.trim();
+  const password = document.getElementById('teacher-login-password').value;
+  const msg = document.getElementById('teacher-portal-message');
+
+  msg.textContent = t('staff_signing_in');
+
+  const { error } = await db.auth.signInWithPassword({ email, password });
+  if (error) {
+    msg.textContent = error.message;
+    return;
+  }
+
+  hideStudentSessionView();
+  document.getElementById('student-message').textContent = '';
+  document.getElementById('staff-message').textContent = '';
+  await loadStaffDashboard('teacher');
+}
+
+async function staffLogin() {
+  const email = document.getElementById('staff-email').value.trim();
+  const password = document.getElementById('staff-password').value;
+  const msg = document.getElementById('staff-message');
+
+  msg.textContent = t('staff_signing_in');
+
+  const { error } = await db.auth.signInWithPassword({ email, password });
+
+  if (error) {
+    msg.textContent = error.message;
+    return;
+  }
+
+  hideStudentSessionView();
+  document.getElementById('student-message').textContent = '';
+  document.getElementById('teacher-portal-message').textContent = '';
+  await loadStaffDashboard('admin');
+}
+
+async function staffLogout() {
+  await db.auth.signOut();
+  hideStaffSessionView();
+  cancelLessonEdit();
+  document.getElementById('teacher-search').value = '';
+  document.getElementById('student-search').value = '';
+  document.getElementById('staff-announcement-form-wrap').style.display = 'none';
+  document.getElementById('staff-announcements-list').textContent = '';
+  document.getElementById('staff-lessons-list').textContent = '';
+  document.getElementById('application-list').textContent = '';
+  document.getElementById('student-list').textContent = '';
+  document.getElementById('teachers-list').textContent = '';
+  document.getElementById('application-notice').textContent = '';
+  document.getElementById('pending-count').textContent = '0';
+  document.getElementById('staff-hire-section').style.display = 'none';
+  document.getElementById('admin-management-section').style.display = 'none';
+  document.getElementById('supervision-banner').style.display = 'none';
+  document.getElementById('teacher-status-note').style.display = 'none';
+  document.getElementById('lesson-submit-btn').disabled = false;
+  document.getElementById('staff-message').textContent = t('staff_logged_out');
+  document.getElementById('teacher-portal-message').textContent = t('staff_logged_out');
+}
+
+function startLessonEdit(lesson) {
+  document.getElementById('lesson-edit-id').value = lesson.id;
+  document.getElementById('lesson-title').value = lesson.title || '';
+  document.getElementById('lesson-course').value = lesson.course || '';
+  document.getElementById('lesson-link').value = lesson.class_link || '';
+  document.getElementById('lesson-note').value = lesson.schedule_note || '';
+  document.getElementById('lesson-form-heading').textContent = t('lesson_form_edit');
+  document.getElementById('lesson-submit-btn').textContent = t('btn_update_lesson');
+  document.getElementById('lesson-cancel-edit').style.display = 'inline-block';
+  document.getElementById('lesson-message').textContent = '';
+  document.getElementById('lesson-title').focus();
+}
+
+function cancelLessonEdit() {
+  document.getElementById('lesson-edit-id').value = '';
+  document.getElementById('lessonForm').reset();
+  document.getElementById('lesson-form-heading').textContent = t('lesson_form_new');
+  document.getElementById('lesson-submit-btn').textContent = t('btn_send_lesson');
+  document.getElementById('lesson-cancel-edit').style.display = 'none';
+}
+
+function configureDashboardByRole(role) {
+  const badge = document.getElementById('dashboard-role-badge');
+  const title = document.getElementById('dashboard-title');
+  const banner = document.getElementById('supervision-banner');
+  const hireSec = document.getElementById('staff-hire-section');
+  const adminSec = document.getElementById('admin-management-section');
+  const annFormWrap = document.getElementById('staff-announcement-form-wrap');
+  const teacherNote = document.getElementById('teacher-status-note');
+  const submitLessonBtn = document.getElementById('lesson-submit-btn');
+
+  badge.textContent = role + ' dashboard';
+  document.getElementById('staff-role').textContent = t('role_prefix') + role;
+  annFormWrap.style.display = ['founder', 'admin'].includes(role) ? 'block' : 'none';
+
+  if (role === 'founder') {
+    title.textContent = t('founder_title');
+    banner.style.display = 'block';
+    banner.textContent = t('founder_banner');
+    hireSec.style.display = 'block';
+    adminSec.style.display = 'block';
+    teacherNote.style.display = 'none';
+    submitLessonBtn.disabled = false;
+  } else if (role === 'admin') {
+    title.textContent = t('admin_title');
+    banner.style.display = 'block';
+    banner.textContent = t('admin_banner');
+    hireSec.style.display = 'block';
+    adminSec.style.display = 'block';
+    teacherNote.style.display = 'none';
+    submitLessonBtn.disabled = false;
+  } else {
+    title.textContent = t('teacher_title');
+    banner.style.display = 'block';
+    banner.textContent = t('teacher_banner');
+    hireSec.style.display = 'none';
+    adminSec.style.display = 'none';
+    teacherNote.style.display = 'block';
+    if (currentTeacherStatus === 'suspended') {
+      teacherNote.textContent = t('teacher_suspended_note');
+      submitLessonBtn.disabled = true;
+    } else {
+      teacherNote.textContent = t('teacher_active_note');
+      submitLessonBtn.disabled = false;
+    }
+  }
+}
+
+async function fetchCurrentTeacherStatus(user) {
+  currentTeacherStatus = 'active';
+  if (currentStaffRole !== 'teacher' || !user) return;
+
+  let query = db.from('teachers').select('status').limit(1);
+  if (user.email) {
+    query = db.from('teachers').select('status').ilike('email', user.email).limit(1);
+  }
+  const { data } = await query.maybeSingle();
+  if (data && data.status) {
+    currentTeacherStatus = data.status.trim().toLowerCase();
+  }
+}
+
+async function loadStaffDashboard(preferredTab = 'admin') {
+  const { data: userData } = await db.auth.getUser();
+  if (!userData.user) return;
+
+  currentUserId = userData.user.id;
+
+  const { data: hiredCheck } = await db
+    .from('teachers')
+    .select('id')
+    .ilike('email', userData.user.email || '')
+    .maybeSingle();
+
+  if (hiredCheck) {
+    const { error: claimError } = await db.rpc('claim_teacher_account');
+    if (claimError) {
+      document.getElementById('teacher-portal-message').textContent = claimError.message;
+      document.getElementById('staff-message').textContent = claimError.message;
+      await db.auth.signOut();
+      return;
+    }
+  }
+
+  const { data: roleData, error: roleError } = await db
+    .from('user_roles')
+    .select('role')
+    .eq('user_id', userData.user.id)
+    .maybeSingle();
+
+  const normalizedRole = roleData && roleData.role ? roleData.role.trim().toLowerCase() : null;
+
+  if (roleError || !normalizedRole || !['founder', 'admin', 'teacher'].includes(normalizedRole)) {
+    document.getElementById('staff-message').textContent = t('staff_access_denied');
+    document.getElementById('teacher-portal-message').textContent = t('staff_access_denied');
+    await db.auth.signOut();
+    return;
+  }
+
+  currentStaffRole = normalizedRole;
+  await fetchCurrentTeacherStatus(userData.user);
+
+  const targetView = normalizedRole === 'teacher' ? 'teacher' : (preferredTab === 'teacher' ? 'teacher' : 'admin');
+  switchPortalView(targetView);
+
+  document.getElementById('staff-login').style.display = 'none';
+  document.getElementById('teacher-login').style.display = 'none';
+  document.getElementById('staff-dashboard').style.display = 'block';
+  document.getElementById('staff-message').textContent = '';
+  document.getElementById('teacher-portal-message').textContent = '';
+
+  configureDashboardByRole(currentStaffRole);
+
+  await loadAnnouncements('staff-announcements-list', true);
+  await loadStaffLessons();
+
+  if (canManageTeachers()) {
+    await loadTeachers();
+  }
+
+  if (['founder', 'admin'].includes(currentStaffRole)) {
+    await loadApplications();
+    await loadStudents();
+
+    if (applicationRefreshTimer) {
+      clearInterval(applicationRefreshTimer);
+    }
+
+    applicationRefreshTimer = setInterval(() => {
+      loadApplications();
+    }, 20000);
+  }
+}
+
+document.getElementById('hireTeacherForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  if (!canManageTeachers()) {
+    alert(t('staff_access_denied'));
+    return;
+  }
+
+  const msg = document.getElementById('hire-teacher-message');
+  msg.textContent = t('hiring_teacher');
+
+  const { error } = await db.rpc('hire_teacher', {
+    p_full_name: document.getElementById('teacher-name').value.trim(),
+    p_email: document.getElementById('teacher-email').value.trim(),
+    p_phone: document.getElementById('teacher-phone').value.trim() || null,
+    p_course: document.getElementById('teacher-course').value.trim()
+  });
+
+  if (error) {
+    msg.textContent = 'Error: ' + error.message;
+  } else {
+    msg.textContent = t('hired_teacher_ok');
+    e.target.reset();
+    await loadTeachers();
+  }
+});
+
+async function loadTeachers() {
+  const box = document.getElementById('teachers-list');
+  const { data, error } = await db
+    .from('teachers')
+    .select('*')
+    .order('created_at', { ascending: false });
+
+  if (error) {
+    box.textContent = error.message;
+    return;
+  }
+
+  loadedTeachers = data || [];
+  renderTeachers();
+}
+
+function renderTeachers() {
+  const box = document.getElementById('teachers-list');
+  const query = (document.getElementById('teacher-search').value || '').trim().toLowerCase();
+
+  const filtered = loadedTeachers.filter(tc =>
+    !query ||
+    (tc.full_name || '').toLowerCase().includes(query) ||
+    (tc.course || '').toLowerCase().includes(query) ||
+    (tc.email || '').toLowerCase().includes(query) ||
+    (tc.status || '').toLowerCase().includes(query)
+  );
+
+  if (!filtered.length) {
+    box.textContent = loadedTeachers.length
+      ? t('teachers_no_match')
+      : t('teachers_empty');
+    return;
+  }
+
+  box.innerHTML = '';
+  filtered.forEach(tc => {
+    const div = document.createElement('div');
+    div.className = 'lesson-box';
+
+    const info = document.createElement('p');
+    info.style.margin = '0 0 6px 0';
+    info.textContent =
+      tc.full_name +
+      ' | Course: ' + tc.course +
+      ' | Email: ' + tc.email +
+      (tc.phone ? ' | Phone: ' + tc.phone : '') +
+      ' | Status: ' + tc.status;
+    div.appendChild(info);
+
+    if (canManageTeachers()) {
+      const nextStatus = tc.status === 'suspended' ? 'active' : 'suspended';
+      const statusBtn = document.createElement('button');
+      statusBtn.type = 'button';
+      statusBtn.textContent = tc.status === 'suspended' ? t('activate_btn') : t('suspend_btn');
+      statusBtn.onclick = () => changeTeacherStatus(tc.id, nextStatus);
+      div.appendChild(statusBtn);
+    }
+
+    box.appendChild(div);
+  });
+}
+
+async function changeTeacherStatus(teacherId, newStatus) {
+  if (!canManageTeachers()) {
+    alert(t('staff_access_denied'));
+    return;
+  }
+
+  const msg = document.getElementById('hire-teacher-message');
+  const { error } = await db.rpc('set_teacher_status', {
+    p_teacher_id: teacherId,
+    p_status: newStatus
+  });
+
+  msg.textContent = error
+    ? 'Error: ' + error.message
+    : t('teacher_status_updated') + newStatus;
+
+  if (!error) {
+    await loadTeachers();
+  }
+}
+
+document.getElementById('lessonForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  if (!canPublishLessons()) {
+    document.getElementById('lesson-message').textContent = t('teacher_suspended_note');
+    return;
+  }
+
+  const msg = document.getElementById('lesson-message');
+  const editId = document.getElementById('lesson-edit-id').value.trim();
+
+  const payload = {
+    title: document.getElementById('lesson-title').value.trim(),
+    course: document.getElementById('lesson-course').value.trim(),
+    class_link: document.getElementById('lesson-link').value.trim() || null,
+    schedule_note: document.getElementById('lesson-note').value.trim() || null
+  };
+
+  msg.textContent = editId ? t('lesson_updating') : t('lesson_publishing');
+
+  const result = editId
+    ? await db.rpc('update_lesson', {
+        p_lesson_id: editId,
+        p_title: payload.title,
+        p_course: payload.course,
+        p_class_link: payload.class_link,
+        p_schedule_note: payload.schedule_note
+      })
+    : await db.rpc('add_lesson', {
+        p_title: payload.title,
+        p_course: payload.course,
+        p_class_link: payload.class_link,
+        p_schedule_note: payload.schedule_note
+      });
+
+  if (result.error) {
+    msg.textContent = 'Error: ' + result.error.message;
+  } else {
+    const doneText = editId ? t('lesson_updated') : t('lesson_published');
+    cancelLessonEdit();
+    msg.textContent = doneText;
+    await loadStaffLessons();
+  }
+});
+
+async function loadStaffLessons() {
+  const box = document.getElementById('staff-lessons-list');
+  const { data, error } = await db
+    .from('lessons')
+    .select('*')
+    .order('created_at', { ascending: false });
+
+  if (error) {
+    box.textContent = error.message;
+    return;
+  }
+
+  const visibleLessons = currentStaffRole === 'teacher'
+    ? (data || []).filter(l => l.created_by === currentUserId)
+    : (data || []);
+
+  if (!visibleLessons.length) {
+    box.textContent = t('lessons_empty');
+    return;
+  }
+
+  box.innerHTML = '';
+  visibleLessons.forEach(lesson => {
+    const row = document.createElement('div');
+    row.className = 'lesson-box';
+
+    const info = document.createElement('p');
+    info.style.margin = '0 0 6px 0';
+    info.textContent =
+      lesson.title +
+      ' (' + lesson.course + ')' +
+      (lesson.teacher_name ? ' — ' + lesson.teacher_name : '') +
+      (lesson.schedule_note ? ' — ' + lesson.schedule_note : '');
+
+    row.appendChild(info);
+
+    if (lesson.class_link) {
+      const link = document.createElement('a');
+      link.href = lesson.class_link;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.textContent = lesson.class_link;
+      link.style.display = 'block';
+      link.style.marginBottom = '8px';
+      row.appendChild(link);
+    }
+
+    const editBtn = document.createElement('button');
+    editBtn.type = 'button';
+    editBtn.textContent = t('edit_btn');
+    editBtn.disabled = !canPublishLessons();
+    editBtn.onclick = () => startLessonEdit(lesson);
+    row.appendChild(editBtn);
+
+    if (['founder', 'admin'].includes(currentStaffRole)) {
+      const delBtn = document.createElement('button');
+      delBtn.type = 'button';
+      delBtn.textContent = t('delete_btn');
+      delBtn.style.marginInlineStart = '10px';
+      delBtn.onclick = async () => {
+        if (!confirm(t('confirm_delete_lesson'))) return;
+        const { error: delErr } = await db.from('lessons').delete().eq('id', lesson.id);
+        if (delErr) {
+          document.getElementById('lesson-message').textContent = 'Error: ' + delErr.message;
+          return;
+        }
+        await loadStaffLessons();
+      };
+      row.appendChild(delBtn);
+    }
+
+    box.appendChild(row);
+  });
+}
+
+async function loadApplications() {
+  if (!['founder', 'admin'].includes(currentStaffRole)) return;
+
+  const list = document.getElementById('application-list');
+  list.textContent = t('apps_loading');
+
+  const { data, error } = await db
+    .from('student_applications')
+    .select('id, full_name, email, course, country, photo_url, status, admin_approved_by, admin_approved_at, founder_approved_by, founder_approved_at, created_at')
+    .order('created_at', { ascending: false });
+
+  if (error) {
+    list.textContent = error.message;
+    return;
+  }
+
+  const { data: staffDirectory, error: staffError } =
+    await db.rpc('get_staff_directory');
+
+  if (staffError) {
+    list.textContent = staffError.message;
+    return;
+  }
+
+  const staffNames = Object.fromEntries(
+    (staffDirectory || []).map(staff => [
+      staff.user_id,
+      staff.display_name || staff.role
+    ])
+  );
+
+  const pendingApplications = (data || []).filter(
+    app => app.status === 'pending'
+  );
+
+  document.getElementById('pending-count').textContent =
+    pendingApplications.length;
+
+  const currentPendingIds = pendingApplications.map(app => app.id);
+
+  if (knownPendingApplicationIds !== null) {
+    const newApplications = currentPendingIds.filter(
+      id => !knownPendingApplicationIds.includes(id)
+    );
+
+    if (newApplications.length > 0) {
+      document.getElementById('application-notice').textContent =
+        t('new_apps_alert_pre') + newApplications.length + t('new_apps_alert_post');
+    }
+  }
+
+  knownPendingApplicationIds = currentPendingIds;
+
+  if (!data.length) {
+    list.textContent = t('apps_empty');
+    return;
+  }
+
+  list.innerHTML = '';
+
+  data.forEach(app => {
+    const item = document.createElement('div');
+    item.style.cssText =
+      'padding:14px;margin:12px 0;border:1px solid #ddd;border-radius:8px;';
+
+    if (app.photo_url) {
+      const avatar = document.createElement('img');
+      avatar.src = app.photo_url;
+      avatar.alt = app.full_name || 'Student Photo';
+      avatar.className = 'student-avatar';
+      avatar.style.marginBottom = '8px';
+      item.appendChild(avatar);
+    }
+
+    const title = document.createElement('h3');
+    title.textContent = app.full_name || t('unnamed_applicant');
+
+    const details = document.createElement('p');
+    details.textContent =
+      'Email: ' + (app.email || '-') +
+      ' | Course: ' + (app.course || '-') +
+      ' | Country: ' + (app.country || '-') +
+      ' | Status: ' + app.status;
+
+    const approvals = document.createElement('div');
+
+    if (app.admin_approved_by) {
+      const history = document.createElement('p');
+      const adminTime = formatDate(app.admin_approved_at, true);
+      history.textContent =
+        'Admin: ' + (staffNames[app.admin_approved_by] || 'Staff') +
+        (adminTime ? ' | ' + adminTime : '');
+      approvals.appendChild(history);
+    }
+
+    if (app.founder_approved_by) {
+      const founderHistory = document.createElement('p');
+      const founderTime = formatDate(app.founder_approved_at, true);
+      founderHistory.textContent =
+        'Founder: ' + (staffNames[app.founder_approved_by] || 'MB HASSAN') +
+        (founderTime ? ' | ' + founderTime : '');
+      approvals.appendChild(founderHistory);
+    }
+
+    if (app.status === 'pending' && !app.admin_approved_by && !app.founder_approved_by) {
+      const pendingNote = document.createElement('p');
+      pendingNote.textContent = t('approval_pending');
+      approvals.appendChild(pendingNote);
+    }
+
+    item.append(title, details, approvals);
+
+    if (
+      app.status === 'pending' &&
+      ['founder', 'admin'].includes(currentStaffRole)
+    ) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = t('approve_btn');
+      button.style.padding = '10px';
+      button.onclick = () => approveApplication(app.id);
+      item.appendChild(button);
+
+      const rejectButton = document.createElement('button');
+      rejectButton.type = 'button';
+      rejectButton.textContent = t('reject_btn');
+      rejectButton.style.padding = '10px';
+      rejectButton.style.marginInlineStart = '10px';
+      rejectButton.onclick = () => rejectApplication(app.id);
+      item.appendChild(rejectButton);
+    }
+
+    list.appendChild(item);
+  });
+}
+
+async function loadStudents() {
+  if (!['founder', 'admin'].includes(currentStaffRole)) return;
+
+  const list = document.getElementById('student-list');
+  list.textContent = t('students_loading');
+
+  const { data, error } = await db
+    .from('students')
+    .select('student_id, full_name, email, phone, country, course, photo_url, admitted_at, status')
+    .order('admitted_at', { ascending: false });
+
+  if (error) {
+    list.textContent = error.message;
+    return;
+  }
+
+  loadedStudents = data || [];
+  renderStudents();
+}
+
+function renderStudents() {
+  const list = document.getElementById('student-list');
+  const query = (document.getElementById('student-search').value || '').trim().toLowerCase();
+
+  const filtered = loadedStudents.filter(s =>
+    !query ||
+    (s.full_name || '').toLowerCase().includes(query) ||
+    (s.student_id || '').toLowerCase().includes(query) ||
+    (s.course || '').toLowerCase().includes(query) ||
+    (s.country || '').toLowerCase().includes(query) ||
+    (s.email || '').toLowerCase().includes(query)
+  );
+
+  list.innerHTML = '';
+
+  if (!filtered.length) {
+    list.textContent = loadedStudents.length
+      ? t('students_no_match')
+      : t('students_empty');
+    return;
+  }
+
+  filtered.forEach(student => {
+    const item = document.createElement('div');
+    item.style.border = '1px solid #ccc';
+    item.style.padding = '12px';
+    item.style.marginBottom = '10px';
+    item.style.borderRadius = '8px';
+
+    if (student.photo_url) {
+      const avatar = document.createElement('img');
+      avatar.src = student.photo_url;
+      avatar.alt = student.full_name || 'Student Photo';
+      avatar.className = 'student-avatar';
+      avatar.style.marginBottom = '8px';
+      item.appendChild(avatar);
+    }
+
+    const admittedStr = formatDate(student.admitted_at, false);
+    const fields = [
+      ['Name', student.full_name],
+      ['Student ID', student.student_id],
+      ['Course', student.course],
+      ['Email', student.email],
+      ['Phone', student.phone],
+      ['Country', student.country],
+      ['Status', student.status],
+      ['Admission Date', admittedStr || t('not_provided')]
+    ];
+
+    fields.forEach(([label, value]) => {
+      const p = document.createElement('p');
+      p.textContent = label + ': ' + (value || t('not_provided'));
+      item.appendChild(p);
+    });
+
+    list.appendChild(item);
+  });
+}
+
+async function approveApplication(id) {
+  if (!['founder', 'admin'].includes(currentStaffRole)) {
+    alert(t('staff_access_denied'));
+    return;
+  }
+  if (!confirm(t('confirm_approve'))) return;
+
+  const { data, error } = await db.rpc(
+    'approve_student_application',
+    { p_application_id: id }
+  );
+
+  document.getElementById('staff-message').textContent =
+    error ? error.message : data;
+
+  await loadApplications();
+  await loadStudents();
+}
+
+async function rejectApplication(id) {
+  if (!['founder', 'admin'].includes(currentStaffRole)) {
+    alert(t('staff_access_denied'));
+    return;
+  }
+  if (!confirm(t('confirm_reject'))) return;
+
+  const { data, error } = await db.rpc(
+    'reject_student_application',
+    { p_application_id: id }
+  );
+
+  document.getElementById('staff-message').textContent =
+    error ? error.message : data;
+
+  await loadApplications();
+}
+
+switchPortalView(currentPortalView);
+setLanguage(currentLang);
+
+db.auth.getSession().then(async ({ data }) => {
+  if (!data.session) return;
+
+  const { data: userData } = await db.auth.getUser();
+  if (!userData.user) return;
+
+  const { data: roleData } = await db
+    .from('user_roles')
+    .select('role')
+    .eq('user_id', userData.user.id)
+    .maybeSingle();
+
+  const role = roleData && roleData.role ? roleData.role.trim().toLowerCase() : null;
+
+  if (role && ['founder', 'admin', 'teacher'].includes(role)) {
+    await loadStaffDashboard(role === 'teacher' ? 'teacher' : 'admin');
+  } else {
+    await loadStudentDashboard();
+  }
+});
+</script>
+</body>
+</html>
+;text-align:start;">
     <div class="dash-brand">
       <svg width="44" height="44" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mishkat Logo">
         <circle cx="32" cy="32" r="29" fill="#0b5243" stroke="#D4AF37" stroke-width="2.5"/>
