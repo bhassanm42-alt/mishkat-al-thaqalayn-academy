@@ -58,6 +58,10 @@ header h2{color:#D4AF37;margin:6px 0 2px 0;font-size:22px}
 
 .lesson-box{text-align:start;background:#f5f7f6;padding:14px;border-radius:8px;border-inline-start:4px solid #073D32;margin:12px 0}
 .announcement-box{text-align:start;background:#fffdf5;padding:14px;border-radius:8px;border:1px solid #e6d38a;border-inline-start:4px solid #D4AF37;margin:12px 0}
+.attendance-card{text-align:start;background:#f4fbf7;padding:12px 14px;border-radius:8px;border:1px solid #b7dec8;border-inline-start:4px solid #087443;margin:10px 0}
+.attendance-pill{display:inline-block;background:#e6f4ea;color:#087443;border:1px solid #087443;padding:2px 10px;border-radius:14px;font-size:12px;font-weight:bold}
+.attendance-toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0}
+.attendance-toolbar input[type="date"]{padding:9px 12px;border:1px solid #bbb;border-radius:6px;background:#fff}
 .action-btn{background:#073D32;color:#fff;border:0;padding:10px 16px;border-radius:6px;cursor:pointer;font-weight:bold}
 .gold-link{display:inline-block;margin-top:8px;background:#D4AF37;color:#073D32;padding:8px 14px;border-radius:5px;text-decoration:none;font-weight:bold}
 .role-badge{display:inline-block;background:#073D32;color:#D4AF37;padding:4px 12px;border-radius:20px;font-size:13px;font-weight:bold;text-transform:uppercase}
@@ -280,6 +284,14 @@ header h2{color:#D4AF37;margin:6px 0 2px 0;font-size:22px}
     <p><b data-i18n="stu_country_lbl">Ƙasa:</b> <span id="my-student-country"></span></p>
     <p><b data-i18n="stu_status_lbl">Matsayi:</b> <span id="my-student-status"></span></p>
 
+    <div style="background:#f4fbf7;border:1px solid #b7dec8;border-radius:10px;padding:14px;margin:14px 0;">
+      <h4 style="margin:0 0 6px 0;color:#073D32;" data-i18n="stu_att_heading">📋 Attendance / Halartar Karatu</h4>
+      <p style="margin:0 0 10px 0;font-size:14px;" data-i18n="stu_att_desc">Danna maɓallin da ke ƙasa ko ka shiga darasi domin rubuta halartarka (attendance) ta yau.</p>
+      <button type="button" id="btn-mark-daily-att" class="action-btn" onclick="recordStudentAttendance(null, null, null)" data-i18n="btn_mark_att">✅ Yi Attendance na Yau</button>
+      <p id="student-attendance-msg" style="font-weight:bold;margin:8px 0 6px 0;color:#087443;"></p>
+      <div id="student-attendance-history" style="margin-top:8px;font-size:13px;"></div>
+    </div>
+
     <hr>
     <h3 data-i18n="announcements_heading">Sanarwar Makaranta</h3>
     <div id="student-announcements">Ana ɗora sanarwa...</div>
@@ -495,6 +507,20 @@ header h2{color:#D4AF37;margin:6px 0 2px 0;font-size:22px}
       <h3 data-i18n="reg_students_heading">Ɗaliban da Aka Yi Wa Rajista</h3>
       <input id="student-search" type="search" class="search-input" placeholder="Binciki ɗalibi ta suna, Student ID, kwas, ko ƙasa..." oninput="renderStudents()">
       <div id="student-list">Ana ɗora ɗalibai...</div>
+
+      <hr>
+      <h3 data-i18n="att_admin_heading">📋 Attendance / Halartar Ɗalibai (Founder &amp; Admin)</h3>
+      <p style="background:#e6f4ea;padding:12px;border-radius:8px;">
+        <span data-i18n="att_total_lbl">Adadin Waɗanda Suka Halarta:</span>
+        <strong id="attendance-count">0</strong>
+      </p>
+      <div class="attendance-toolbar">
+        <input id="attendance-date-filter" type="date" aria-label="Filter attendance by date" onchange="renderAttendanceRecords()">
+        <button type="button" class="student-action-btn" onclick="document.getElementById('attendance-date-filter').value='';renderAttendanceRecords();" data-i18n="att_all_dates_btn">Duka Ranakun</button>
+        <button type="button" class="action-btn" onclick="loadAttendanceRecords()" data-i18n="att_refresh_btn">Sabunta Jerin</button>
+      </div>
+      <input id="attendance-search" type="search" class="search-input" placeholder="Binciki attendance ta sunan ɗalibi, Student ID, darasi, ko kwas..." oninput="renderAttendanceRecords()">
+      <div id="attendance-list">Ana ɗora attendance...</div>
     </div>
   </div>
 </section>
@@ -618,6 +644,21 @@ const I18N = {
     stu_lessons_loading: "Ana ɗora darussa...",
     stu_lessons_load_err: "Ba a iya ɗora darussa ba: ",
     stu_lessons_empty: "Babu darussa da aka ɗora a yanzu.",
+    stu_att_heading: "📋 Attendance / Halartar Karatu",
+    stu_att_desc: "Danna maɓallin da ke ƙasa ko ka shiga darasi domin rubuta halartarka (attendance) ta yau.",
+    btn_mark_att: "✅ Yi Attendance na Yau",
+    att_recording: "Ana rubuta attendance...",
+    att_recorded_ok: "✅ An rubuta attendance ɗinka cikin nasara!",
+    att_history_label: "Halartarka ta baya-bayan nan: ",
+    att_admin_heading: "📋 Attendance / Halartar Ɗalibai (Founder & Admin)",
+    att_total_lbl: "Adadin Waɗanda Suka Halarta:",
+    att_all_dates_btn: "Duka Ranakun",
+    att_refresh_btn: "Sabunta Jerin",
+    att_loading: "Ana ɗora attendance...",
+    att_empty: "Babu bayanan attendance tukuna.",
+    att_no_match: "Ba a sami attendance da ya dace da binciken ba.",
+    confirm_delete_att: "A goge wannan bayanin attendance?",
+    ph_att_search: "Binciki attendance ta sunan ɗalibi, Student ID, darasi, ko kwas...",
     announcements_heading: "Sanarwar Makaranta",
     lbl_ann_title: "Taken Sanarwa",
     lbl_ann_body: "Saƙon Sanarwa",
@@ -702,7 +743,7 @@ const I18N = {
     admin_banner: "Kana da damar ɗaukar sabbin malamai, kula da rajistar ɗalibai, ɗaliban da aka yi wa rajista, da darussa.",
     teacher_title: "Teacher (Mallami) Dashboard — Darussa & Online Class",
     teacher_banner: "Wannan shi ne dashboard ɗin Mallami. Matuƙar kana active, kana iya saka darasi kai tsaye.",
-    join_class_btn: "Shiga Online Class / Buɗe Darasi",
+    join_class_btn: "Shiga Online Class & Yi Attendance",
     edit_btn: "Gyara",
     delete_btn: "Goge",
     approve_btn: "Amince",
@@ -796,6 +837,21 @@ const I18N = {
     stu_lessons_loading: "Loading lessons...",
     stu_lessons_load_err: "Failed to load lessons: ",
     stu_lessons_empty: "No lessons available yet.",
+    stu_att_heading: "📋 Class Attendance",
+    stu_att_desc: "Click the button below or open a lesson to record today's attendance.",
+    btn_mark_att: "✅ Mark Today's Attendance",
+    att_recording: "Recording attendance...",
+    att_recorded_ok: "✅ Your attendance has been recorded!",
+    att_history_label: "Your recent attendance: ",
+    att_admin_heading: "📋 Student Attendance Log (Founder & Admin)",
+    att_total_lbl: "Total Attendees Shown:",
+    att_all_dates_btn: "All Dates",
+    att_refresh_btn: "Refresh List",
+    att_loading: "Loading attendance...",
+    att_empty: "No attendance records yet.",
+    att_no_match: "No matching attendance records found.",
+    confirm_delete_att: "Delete this attendance record?",
+    ph_att_search: "Search attendance by student name, Student ID, lesson, or course...",
     announcements_heading: "Academy Announcements",
     lbl_ann_title: "Announcement Title",
     lbl_ann_body: "Announcement Message",
@@ -880,7 +936,7 @@ const I18N = {
     admin_banner: "You can hire teachers, manage student applications, view registered students, and manage lessons.",
     teacher_title: "Teacher Dashboard — Lessons & Online Classes",
     teacher_banner: "This is the Teacher dashboard. As long as your account is active, you can publish lessons directly.",
-    join_class_btn: "Join Online Class / Open Lesson",
+    join_class_btn: "Join Online Class & Mark Attendance",
     edit_btn: "Edit",
     delete_btn: "Delete",
     approve_btn: "Approve",
@@ -974,6 +1030,21 @@ const I18N = {
     stu_lessons_loading: "جاري تحميل الدروس...",
     stu_lessons_load_err: "تعذر تحميل الدروس: ",
     stu_lessons_empty: "لا توجد دروس متاحة حالياً.",
+    stu_att_heading: "📋 تسجيل الحضور (Attendance)",
+    stu_att_desc: "اضغط على الزر أدناه أو ادخل إلى الدرس لتسجيل حضورك اليوم.",
+    btn_mark_att: "✅ تسجيل حضوري اليوم",
+    att_recording: "جاري تسجيل الحضور...",
+    att_recorded_ok: "✅ تم تسجيل حضورك بنجاح!",
+    att_history_label: "سجل حضورك الأخير: ",
+    att_admin_heading: "📋 سجل حضور الطلاب (المؤسس والإدارة)",
+    att_total_lbl: "عدد الحاضرين المعروضين:",
+    att_all_dates_btn: "جميع التواريخ",
+    att_refresh_btn: "تحديث القائمة",
+    att_loading: "جاري تحميل الحضور...",
+    att_empty: "لا توجد سجلات حضور بعد.",
+    att_no_match: "لا توجد سجلات حضور مطابقة للبحث.",
+    confirm_delete_att: "هل تريد حذف سجل الحضور هذا؟",
+    ph_att_search: "ابحث في الحضور باسم الطالب أو الرقم الطلابي أو الدرس أو المقرر...",
     announcements_heading: "إعلانات الأكاديمية",
     lbl_ann_title: "عنوان الإعلان",
     lbl_ann_body: "نص الإعلان",
@@ -1058,7 +1129,7 @@ const I18N = {
     admin_banner: "يمكنك تعيين الأساتذة، وإدارة طلبات التسجيل، وعرض الطلاب المسجلين، ومتابعة الدروس.",
     teacher_title: "لوحة تحكم الأستاذ — الدروس والفصول المباشرة",
     teacher_banner: "هذه لوحة تحكم الأستاذ. طالما حسابك نشط يمكنك نشر الدروس مباشرة.",
-    join_class_btn: "دخول الفصل المباشر / فتح الدرس",
+    join_class_btn: "دخول الفصل المباشر وتسجيل الحضور",
     edit_btn: "تعديل",
     delete_btn: "حذف",
     approve_btn: "قبول",
@@ -1078,6 +1149,7 @@ let knownPendingApplicationIds = null;
 let applicationRefreshTimer = null;
 let loadedTeachers = [];
 let loadedStudents = [];
+let loadedAttendance = [];
 
 const SECTION_MAP = {
   info: 'info-panel',
@@ -1126,6 +1198,7 @@ function hideStaffSessionView() {
   knownPendingApplicationIds = null;
   loadedTeachers = [];
   loadedStudents = [];
+  loadedAttendance = [];
   if (applicationRefreshTimer) {
     clearInterval(applicationRefreshTimer);
     applicationRefreshTimer = null;
@@ -1186,6 +1259,8 @@ function setLanguage(lang) {
   document.getElementById('staff-password').placeholder = t('ph_password');
   document.getElementById('teacher-search').placeholder = t('ph_teacher_search');
   document.getElementById('student-search').placeholder = t('ph_student_search');
+  const attSearchEl = document.getElementById('attendance-search');
+  if (attSearchEl) attSearchEl.placeholder = t('ph_att_search');
 
   const isEditing = Boolean(document.getElementById('lesson-edit-id').value.trim());
   document.getElementById('lesson-form-heading').textContent = isEditing ? t('lesson_form_edit') : t('lesson_form_new');
@@ -1199,6 +1274,7 @@ function setLanguage(lang) {
     configureDashboardByRole(currentStaffRole);
     renderTeachers();
     renderStudents();
+    renderAttendanceRecords();
     loadStaffLessons();
     loadAnnouncements('staff-announcements-list', true);
     loadAnnouncements('teacher-announcements-list', false);
@@ -1207,6 +1283,7 @@ function setLanguage(lang) {
     }
   } else if (document.getElementById('student-dashboard').style.display === 'block') {
     loadAnnouncements('student-announcements', false);
+    loadStudentAttendanceHistory();
   }
 }
 
@@ -1578,6 +1655,60 @@ async function studentLogin() {
   await loadStudentDashboard();
 }
 
+async function recordStudentAttendance(lessonId, lessonTitle, courseName) {
+  const msgEl = document.getElementById('student-attendance-msg');
+  if (msgEl) {
+    msgEl.style.color = '#073D32';
+    msgEl.textContent = t('att_recording');
+  }
+
+  const { error } = await db.rpc('mark_my_attendance', {
+    p_lesson_id: lessonId || null,
+    p_lesson_title: lessonTitle || null,
+    p_course: courseName || null
+  });
+
+  if (error) {
+    if (msgEl) {
+      msgEl.style.color = '#b91c1c';
+      msgEl.textContent = '⚠️ ' + error.message;
+    }
+    return;
+  }
+
+  if (msgEl) {
+    msgEl.style.color = '#087443';
+    msgEl.textContent = t('att_recorded_ok');
+  }
+  await loadStudentAttendanceHistory();
+}
+
+async function loadStudentAttendanceHistory() {
+  const histEl = document.getElementById('student-attendance-history');
+  if (!histEl) return;
+
+  const { data: { user } } = await db.auth.getUser();
+  if (!user) return;
+
+  const { data, error } = await db
+    .from('attendance')
+    .select('lesson_title, course, attendance_date, created_at')
+    .eq('student_user_id', user.id)
+    .order('created_at', { ascending: false })
+    .limit(5);
+
+  if (error || !data || !data.length) {
+    histEl.textContent = '';
+    return;
+  }
+
+  const items = data.map(row => {
+    const title = row.lesson_title || row.course || 'Class';
+    return `${title} (${row.attendance_date || formatDate(row.created_at, false)})`;
+  });
+  histEl.textContent = t('att_history_label') + items.join(' • ');
+}
+
 async function loadStudentDashboard() {
   const msg = document.getElementById('student-message');
   const { data: { user } } = await db.auth.getUser();
@@ -1629,6 +1760,7 @@ async function loadStudentDashboard() {
   document.getElementById('my-student-status').textContent = student.status || '';
 
   msg.textContent = t('stu_welcome');
+  await loadStudentAttendanceHistory();
   await loadAnnouncements('student-announcements', false);
   await loadStudentLessons(student.course);
 }
@@ -1687,6 +1819,9 @@ async function loadStudentLessons(studentCourse) {
       link.rel = 'noopener noreferrer';
       link.className = 'gold-link';
       link.textContent = t('join_class_btn');
+      link.addEventListener('click', () => {
+        recordStudentAttendance(lesson.id, lesson.title, lesson.course);
+      });
       box.appendChild(link);
     }
 
@@ -1818,6 +1953,10 @@ async function staffLogout() {
   cancelTeacherLessonEdit();
   document.getElementById('teacher-search').value = '';
   document.getElementById('student-search').value = '';
+  document.getElementById('attendance-search').value = '';
+  document.getElementById('attendance-date-filter').value = '';
+  document.getElementById('attendance-list').textContent = '';
+  document.getElementById('attendance-count').textContent = '0';
   document.getElementById('staff-announcement-form-wrap').style.display = 'none';
   document.getElementById('staff-announcements-list').textContent = '';
   document.getElementById('teacher-announcements-list').textContent = '';
@@ -2039,6 +2178,7 @@ async function loadStaffDashboard(preferredTab = 'admin') {
   if (['founder', 'admin'].includes(currentStaffRole)) {
     await loadApplications();
     await loadStudents();
+    await loadAttendanceRecords();
 
     if (applicationRefreshTimer) {
       clearInterval(applicationRefreshTimer);
@@ -2046,6 +2186,7 @@ async function loadStaffDashboard(preferredTab = 'admin') {
 
     applicationRefreshTimer = setInterval(() => {
       loadApplications();
+      loadAttendanceRecords();
     }, 20000);
   }
 }
@@ -2625,6 +2766,109 @@ function renderStudents() {
     }
 
     list.appendChild(item);
+  });
+}
+
+async function loadAttendanceRecords() {
+  if (!['founder', 'admin'].includes(currentStaffRole)) return;
+
+  const list = document.getElementById('attendance-list');
+  if (!list) return;
+  list.textContent = t('att_loading');
+
+  const { data, error } = await db
+    .from('attendance')
+    .select('*')
+    .order('created_at', { ascending: false })
+    .limit(300);
+
+  if (error) {
+    list.textContent = 'Error: ' + error.message;
+    return;
+  }
+
+  loadedAttendance = data || [];
+  renderAttendanceRecords();
+}
+
+function renderAttendanceRecords() {
+  const list = document.getElementById('attendance-list');
+  const countEl = document.getElementById('attendance-count');
+  if (!list) return;
+
+  const query = (document.getElementById('attendance-search')?.value || '').trim().toLowerCase();
+  const dateFilter = (document.getElementById('attendance-date-filter')?.value || '').trim();
+
+  const filtered = loadedAttendance.filter(rec => {
+    const matchDate = !dateFilter || (rec.attendance_date || '') === dateFilter;
+    const matchQuery = !query ||
+      (rec.student_name || '').toLowerCase().includes(query) ||
+      (rec.student_id || '').toLowerCase().includes(query) ||
+      (rec.lesson_title || '').toLowerCase().includes(query) ||
+      (rec.course || '').toLowerCase().includes(query);
+    return matchDate && matchQuery;
+  });
+
+  if (countEl) {
+    countEl.textContent = filtered.length;
+  }
+
+  list.innerHTML = '';
+
+  if (!filtered.length) {
+    list.textContent = loadedAttendance.length
+      ? t('att_no_match')
+      : t('att_empty');
+    return;
+  }
+
+  filtered.forEach(rec => {
+    const card = document.createElement('div');
+    card.className = 'attendance-card';
+
+    const headerRow = document.createElement('div');
+    headerRow.style.cssText = 'display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:6px;';
+
+    const nameEl = document.createElement('strong');
+    nameEl.style.color = '#073D32';
+    nameEl.textContent = (rec.student_name || '-') + ' (' + (rec.student_id || '-') + ')';
+
+    const badge = document.createElement('span');
+    badge.className = 'attendance-pill';
+    badge.textContent = '✓ ' + (rec.status || 'present').toUpperCase();
+
+    headerRow.append(nameEl, badge);
+
+    const meta = document.createElement('p');
+    meta.style.margin = '0 0 6px 0';
+    meta.style.fontSize = '14px';
+    meta.textContent =
+      'Lesson: ' + (rec.lesson_title || '-') +
+      ' | Course: ' + (rec.course || '-') +
+      ' | Date: ' + (rec.attendance_date || '-') +
+      ' | Time: ' + formatDate(rec.created_at, true);
+
+    card.append(headerRow, meta);
+
+    if (['founder', 'admin'].includes(currentStaffRole)) {
+      const delBtn = document.createElement('button');
+      delBtn.type = 'button';
+      delBtn.className = 'student-remove-btn';
+      delBtn.style.marginInlineStart = '0';
+      delBtn.textContent = t('delete_btn');
+      delBtn.onclick = async () => {
+        if (!confirm(t('confirm_delete_att'))) return;
+        const { error } = await db.from('attendance').delete().eq('id', rec.id);
+        if (error) {
+          document.getElementById('staff-message').textContent = 'Error: ' + error.message;
+          return;
+        }
+        await loadAttendanceRecords();
+      };
+      card.appendChild(delBtn);
+    }
+
+    list.appendChild(card);
   });
 }
 
