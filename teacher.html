@@ -1,1 +1,465 @@
 
+<!DOCTYPE html>
+<html lang="ha" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Teacher Portal — Mishkat Al-Thaqalayn Academy</title>
+<style>
+body{margin:0;font-family:Arial,sans-serif;background:#f5f5ef;color:#24352e;line-height:1.7}
+header,footer{background:#073D32;color:#fff;text-align:center;padding:24px 16px}
+header h2{color:#D4AF37;margin:6px 0 2px 0}
+nav{margin-top:10px}
+nav a{color:#fff;margin:6px 10px;text-decoration:none;font-weight:bold}
+nav a:hover{color:#D4AF37}
+.brand-wrap{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.lang-bar{display:inline-flex;align-items:center;gap:8px;background:#0b5243;border:1px solid #D4AF37;padding:6px 12px;border-radius:20px;margin-top:8px;font-size:13px}
+.lang-bar select{background:#073D32;color:#D4AF37;border:1px solid #D4AF37;border-radius:12px;padding:4px 10px;font-weight:bold;cursor:pointer}
+.portal-container{max-width:740px;margin:32px auto;background:#fff;padding:26px 22px;border-radius:12px;border-top:5px solid #D4AF37;box-shadow:0 4px 14px rgba(7,61,50,0.08)}
+.portal-container h1{color:#073D32;margin-top:0;font-size:26px}
+.field-input{display:block;width:100%;box-sizing:border-box;padding:11px 12px;margin:10px 0;border:1px solid #c5d1cc;border-radius:6px;font-size:15px}
+.action-btn{background:#073D32;color:#fff;border:0;padding:11px 18px;border-radius:6px;cursor:pointer;font-weight:bold}
+.action-btn:hover{background:#0b5243}
+.role-badge{display:inline-block;background:#073D32;color:#D4AF37;padding:4px 12px;border-radius:20px;font-size:13px;font-weight:bold;text-transform:uppercase}
+.profile-card{background:#f5f7f6;padding:16px;border-radius:10px;margin:14px 0;border-inline-start:4px solid #073D32}
+.lesson-box{text-align:start;background:#f5f7f6;padding:14px;border-radius:8px;border-inline-start:4px solid #073D32;margin:12px 0}
+.gold-link{display:inline-block;margin-top:8px;background:#D4AF37;color:#073D32;padding:8px 14px;border-radius:5px;text-decoration:none;font-weight:bold}
+.contact-box{max-width:780px;margin:24px auto 40px;padding:24px;background:#fff;border-radius:12px;text-align:center;border-bottom:4px solid #073D32}
+.contact-box h2{color:#073D32;margin-top:0}
+.contact-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:18px;margin-top:16px}
+.contact-card{background:#f5f5ef;padding:18px;border-radius:10px;border-top:4px solid #D4AF37;flex:1;min-width:240px;max-width:340px}
+.contact-num{display:block;font-size:18px;font-weight:bold;color:#073D32;margin:6px 0 12px 0;direction:ltr}
+.contact-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.contact-btn{display:inline-block;background:#073D32;color:#fff;padding:8px 14px;border-radius:6px;text-decoration:none;font-size:14px;font-weight:bold}
+.contact-btn-gold{background:#D4AF37;color:#073D32}
+@media(max-width:600px){.portal-container{margin:18px 12px;padding:20px 16px}.portal-container h1{font-size:22px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand-wrap">
+    <svg width="60" height="60" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mishkat Al-Thaqalayn Academy Logo">
+      <circle cx="32" cy="32" r="29" fill="#0b5243" stroke="#D4AF37" stroke-width="2.5"/>
+      <path d="M26 14H38L36 18H28L26 14Z" fill="#D4AF37"/>
+      <path d="M23 22C23 19.5 27 18 32 18C37 18 41 19.5 41 22L44 40C44 42.5 39 44 32 44C25 44 20 42.5 20 40L23 22Z" fill="#073D32" stroke="#D4AF37" stroke-width="2"/>
+      <circle cx="32" cy="31" r="5" fill="#D4AF37"/>
+      <path d="M24 45H40L42 49H22L24 45Z" fill="#D4AF37"/>
+    </svg>
+    <h2>MISHKAT AL-THAQALAYN ACADEMY</h2>
+    <p style="margin:0;">مشكاة الثقلين</p>
+    <div class="lang-bar">
+      <span data-i18n="lang_label">Zaɓi Yare / Language / اللغة:</span>
+      <select class="lang-switcher" aria-label="Language Switcher" onchange="setLanguage(this.value)">
+        <option value="ha">Hausa</option>
+        <option value="en">English</option>
+        <option value="ar">العربية</option>
+      </select>
+    </div>
+  </div>
+  <nav>
+    <a href="index.html" data-i18n="nav_home">Gida</a>
+    <a href="index.html#about" data-i18n="nav_about">Game da mu</a>
+    <a href="index.html#courses" data-i18n="nav_courses">Darussa</a>
+    <a href="apply.html" data-i18n="nav_admission">Rajista</a>
+    <a href="student.html" data-i18n="nav_student">Dashboard na Ɗalibi</a>
+    <a href="teacher.html" data-i18n="nav_teacher">Dashboard na Mallami</a>
+    <a href="index.html#contact" data-i18n="nav_contact">Tuntuɓe mu</a>
+  </nav>
+</header>
+
+<main class="portal-container">
+  <h1 data-i18n="tch_panel_title">Shiga &amp; Dashboard na Mallami</h1>
+  <p data-i18n="tch_panel_sub">Shiga da asusun mallami domin saka darussa kai tsaye ga ɗalibai (18+) na Mishkat Al-Thaqalayn Academy.</p>
+
+  <div id="teacher-login">
+    <input id="teacher-email" type="email" class="field-input" placeholder="Imel ɗin mallami">
+    <input id="teacher-password" type="password" class="field-input" placeholder="Kalmar sirri (Password)">
+    <button type="button" class="action-btn" onclick="teacherLogin()" data-i18n="btn_login">Shiga (Login)</button>
+  </div>
+
+  <p id="teacher-message" style="font-weight:bold;color:#073D32;"></p>
+
+  <div id="teacher-dashboard" style="display:none;text-align:start;">
+    <span class="role-badge" data-i18n="tch_badge">Dashboard na Mallami</span>
+
+    <div class="profile-card">
+      <h3 style="margin-top:0;color:#073D32;" data-i18n="tch_profile_heading">Bayanaina na Mallami</h3>
+      <p><b data-i18n="tch_name_lbl">Suna:</b> <span id="my-teacher-name"></span></p>
+      <p><b data-i18n="tch_email_lbl">Imel:</b> <span id="my-teacher-email"></span></p>
+      <p><b data-i18n="tch_course_lbl">Kwas:</b> <span id="my-teacher-course"></span></p>
+      <p><b data-i18n="tch_status_lbl">Matsayi:</b> <span id="my-teacher-status"></span></p>
+    </div>
+
+    <hr>
+    <h3 style="color:#073D32;" data-i18n="add_lesson_heading">Ɗora Sabon Darasi / Online Class</h3>
+    <input id="lesson-title" type="text" class="field-input" placeholder="Taken darasi (Lesson Title)">
+    <input id="lesson-course" type="text" class="field-input" placeholder="Kwas (Course)">
+    <input id="lesson-link" type="url" class="field-input" placeholder="Link ɗin online class / bidiyo / PDF">
+    <input id="lesson-note" type="text" class="field-input" placeholder="Bayani / lokaci (Schedule / Note)">
+    <button type="button" class="action-btn" onclick="addLesson()" data-i18n="btn_publish_lesson">Saka Darasi (Publish)</button>
+    <p id="lesson-message" style="font-weight:bold;color:#073D32;"></p>
+
+    <hr>
+    <h3 style="color:#073D32;" data-i18n="tch_lessons_heading">Darussan Da Aka Ɗora</h3>
+    <div id="teacher-lessons">Ana ɗora darussa...</div>
+
+    <br>
+    <button type="button" class="action-btn" onclick="teacherLogout()" data-i18n="btn_logout">Fita (Logout)</button>
+  </div>
+</main>
+
+<section class="contact-box">
+  <h2 data-i18n="contact_title">Tuntuɓe Mu</h2>
+  <p data-i18n="contact_sub">Don tuntuɓar makaranta kan rajista ko tallafin ɗalibai (18+):</p>
+  <div class="contact-grid">
+    <div class="contact-card">
+      <span class="contact-num">+2347030103716</span>
+      <div class="contact-actions">
+        <a class="contact-btn" href="tel:+2347030103716" data-i18n="btn_call">Kira</a>
+        <a class="contact-btn contact-btn-gold" href="https://wa.me/2347030103716" target="_blank" rel="noopener noreferrer" data-i18n="btn_whatsapp">WhatsApp</a>
+      </div>
+    </div>
+    <div class="contact-card">
+      <span class="contact-num">+2347049471392</span>
+      <div class="contact-actions">
+        <a class="contact-btn" href="tel:+2347049471392" data-i18n="btn_call">Kira</a>
+        <a class="contact-btn contact-btn-gold" href="https://wa.me/2347049471392" target="_blank" rel="noopener noreferrer" data-i18n="btn_whatsapp">WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>© 2026 Mishkat Al-Thaqalayn Academy</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const db = window.supabase.createClient(
+  "https://dlvhspanfabpwmkcghuw.supabase.co",
+  "sb_publishable_zGQf8ziyKBrwVNmB8ekUPQ_g0LbZfrE"
+);
+
+const I18N = {
+  ha: {
+    lang_label: "Zaɓi Yare / Language / اللغة:",
+    nav_home: "Gida",
+    nav_about: "Game da mu",
+    nav_courses: "Darussa",
+    nav_admission: "Rajista",
+    nav_student: "Dashboard na Ɗalibi",
+    nav_teacher: "Dashboard na Mallami",
+    nav_contact: "Tuntuɓe mu",
+    tch_panel_title: "Shiga & Dashboard na Mallami",
+    tch_panel_sub: "Shiga da asusun mallami domin saka darussa kai tsaye ga ɗalibai (18+) na Mishkat Al-Thaqalayn Academy.",
+    ph_tch_email: "Imel ɗin mallami",
+    ph_password: "Kalmar sirri (Password)",
+    btn_login: "Shiga (Login)",
+    btn_logout: "Fita (Logout)",
+    tch_badge: "Dashboard na Mallami",
+    tch_profile_heading: "Bayanaina na Mallami",
+    tch_name_lbl: "Suna:",
+    tch_email_lbl: "Imel:",
+    tch_course_lbl: "Kwas:",
+    tch_status_lbl: "Matsayi:",
+    add_lesson_heading: "Ɗora Sabon Darasi / Online Class",
+    ph_lesson_title: "Taken darasi (Lesson Title)",
+    ph_lesson_course: "Kwas (Course)",
+    ph_lesson_link: "Link ɗin online class / bidiyo / PDF",
+    ph_lesson_note: "Bayani / lokaci (Schedule / Note)",
+    btn_publish_lesson: "Saka Darasi (Publish)",
+    tch_lessons_heading: "Darussan Da Aka Ɗora",
+    lessons_loading: "Ana ɗora darussa...",
+    lessons_empty: "Babu darussa da aka ɗora a yanzu.",
+    join_class_btn: "Buɗe Darasi / Online Class",
+    contact_title: "Tuntuɓe Mu",
+    contact_sub: "Don tuntuɓar makaranta kan rajista ko tallafin ɗalibai (18+):",
+    btn_call: "Kira",
+    btn_whatsapp: "WhatsApp"
+  },
+  en: {
+    lang_label: "Choose Language / Zaɓi Yare / اللغة:",
+    nav_home: "Home",
+    nav_about: "About Us",
+    nav_courses: "Courses",
+    nav_admission: "Admission",
+    nav_student: "Student Dashboard",
+    nav_teacher: "Teacher Dashboard",
+    nav_contact: "Contact Us",
+    tch_panel_title: "Teacher Login & Dashboard",
+    tch_panel_sub: "Sign in with your teacher account to publish lessons directly for adult students (18+) at Mishkat Al-Thaqalayn Academy.",
+    ph_tch_email: "Teacher email",
+    ph_password: "Password",
+    btn_login: "Login",
+    btn_logout: "Logout",
+    tch_badge: "Teacher Dashboard",
+    tch_profile_heading: "My Teacher Profile",
+    tch_name_lbl: "Name:",
+    tch_email_lbl: "Email:",
+    tch_course_lbl: "Course:",
+    tch_status_lbl: "Status:",
+    add_lesson_heading: "Publish New Lesson / Online Class",
+    ph_lesson_title: "Lesson Title",
+    ph_lesson_course: "Course",
+    ph_lesson_link: "Online class / video / PDF link",
+    ph_lesson_note: "Schedule / Note",
+    btn_publish_lesson: "Publish Lesson",
+    tch_lessons_heading: "Published Lessons",
+    lessons_loading: "Loading lessons...",
+    lessons_empty: "No lessons published yet.",
+    join_class_btn: "Open Lesson / Online Class",
+    contact_title: "Contact Us",
+    contact_sub: "Contact the academy for admission inquiries or student support (18+):",
+    btn_call: "Call",
+    btn_whatsapp: "WhatsApp"
+  },
+  ar: {
+    lang_label: "اختر اللغة / Zaɓi Yare / اللغة:",
+    nav_home: "الرئيسية",
+    nav_about: "عن الأكاديمية",
+    nav_courses: "الدروس",
+    nav_admission: "التسجيل",
+    nav_student: "لوحة الطالب",
+    nav_teacher: "لوحة المعلم",
+    nav_contact: "تواصل معنا",
+    tch_panel_title: "دخول ولوحة تحكم المعلم",
+    tch_panel_sub: "سجّل الدخول بحساب المعلم لنشر الدروس مباشرة لطلاب الأكاديمية (18+) في أكاديمية مشكاة الثقلين.",
+    ph_tch_email: "البريد الإلكتروني للمعلم",
+    ph_password: "كلمة المرور",
+    btn_login: "تسجيل الدخول",
+    btn_logout: "تسجيل الخروج",
+    tch_badge: "لوحة تحكم المعلم",
+    tch_profile_heading: "ملفي التعليمي",
+    tch_name_lbl: "الاسم:",
+    tch_email_lbl: "البريد الإلكتروني:",
+    tch_course_lbl: "المقرر:",
+    tch_status_lbl: "الحالة:",
+    add_lesson_heading: "نشر درس جديد / فصل مباشر",
+    ph_lesson_title: "عنوان الدرس",
+    ph_lesson_course: "المقرر الدراسي",
+    ph_lesson_link: "رابط الفصل المباشر / الفيديو / PDF",
+    ph_lesson_note: "الموعد / ملاحظة",
+    btn_publish_lesson: "نشر الدرس",
+    tch_lessons_heading: "الدروس المنشورة",
+    lessons_loading: "جاري تحميل الدروس...",
+    lessons_empty: "لا توجد دروس منشورة حالياً.",
+    join_class_btn: "فتح الدرس / الفصل المباشر",
+    contact_title: "تواصل معنا",
+    contact_sub: "للتواصل مع الأكاديمية بشأن التسجيل أو دعم الطلاب (18+):",
+    btn_call: "اتصال",
+    btn_whatsapp: "واتساب"
+  }
+};
+
+let currentLang = localStorage.getItem("mishkat_lang") || "ha";
+let currentTeacherProfile = null;
+
+function t(key) {
+  return (I18N[currentLang] && I18N[currentLang][key]) || I18N.ha[key] || key;
+}
+
+function setLanguage(lang) {
+  if (!I18N[lang]) lang = "ha";
+  currentLang = lang;
+  localStorage.setItem("mishkat_lang", lang);
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+
+  document.querySelectorAll(".lang-switcher").forEach(sel => {
+    sel.value = lang;
+  });
+
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+    const key = el.getAttribute("data-i18n");
+    if (I18N[lang][key]) {
+      el.textContent = I18N[lang][key];
+    }
+  });
+
+  document.getElementById("teacher-email").placeholder = t("ph_tch_email");
+  document.getElementById("teacher-password").placeholder = t("ph_password");
+  const titleInp = document.getElementById("lesson-title");
+  const courseInp = document.getElementById("lesson-course");
+  const linkInp = document.getElementById("lesson-link");
+  const noteInp = document.getElementById("lesson-note");
+  if (titleInp) titleInp.placeholder = t("ph_lesson_title");
+  if (courseInp) courseInp.placeholder = t("ph_lesson_course");
+  if (linkInp) linkInp.placeholder = t("ph_lesson_link");
+  if (noteInp) noteInp.placeholder = t("ph_lesson_note");
+}
+
+async function getUserRole(userId) {
+  const { data } = await db
+    .from("user_roles")
+    .select("role, display_name")
+    .eq("user_id", userId)
+    .maybeSingle();
+
+  return data ? String(data.role || "").toLowerCase() : null;
+}
+
+async function teacherLogin() {
+  const email = document.getElementById("teacher-email").value.trim();
+  const password = document.getElementById("teacher-password").value;
+  const msg = document.getElementById("teacher-message");
+
+  const { error } = await db.auth.signInWithPassword({ email, password });
+  if (error) {
+    msg.textContent = error.message;
+    return;
+  }
+
+  await loadTeacherDashboard();
+}
+
+async function loadTeacherDashboard() {
+  const msg = document.getElementById("teacher-message");
+  const { data: { user } } = await db.auth.getUser();
+
+  if (!user) {
+    msg.textContent = "Please login first.";
+    return;
+  }
+
+  const role = await getUserRole(user.id);
+  if (role !== "teacher") {
+    msg.textContent = "Access denied: Teacher account required.";
+    await db.auth.signOut();
+    return;
+  }
+
+  const { data: teacherRow, error: teacherErr } = await db
+    .from("teachers")
+    .select("*")
+    .or(`user_id.eq.${user.id},email.ilike.${user.email}`)
+    .maybeSingle();
+
+  if (teacherErr || !teacherRow) {
+    msg.textContent = "Teacher profile not found in teachers table.";
+    await db.auth.signOut();
+    return;
+  }
+
+  currentTeacherProfile = teacherRow;
+  document.getElementById("teacher-login").style.display = "none";
+  document.getElementById("teacher-dashboard").style.display = "block";
+
+  document.getElementById("my-teacher-name").textContent = teacherRow.full_name || "";
+  document.getElementById("my-teacher-email").textContent = teacherRow.email || user.email || "";
+  document.getElementById("my-teacher-course").textContent = teacherRow.course || "";
+  document.getElementById("my-teacher-status").textContent = teacherRow.status || "active";
+
+  const courseInput = document.getElementById("lesson-course");
+  if (courseInput && !courseInput.value && teacherRow.course) {
+    courseInput.value = teacherRow.course;
+  }
+
+  msg.textContent = "Welcome to your teacher dashboard.";
+  await loadTeacherLessons();
+}
+
+async function addLesson() {
+  const msg = document.getElementById("lesson-message");
+  const title = document.getElementById("lesson-title").value.trim();
+  const course = document.getElementById("lesson-course").value.trim();
+  const class_link = document.getElementById("lesson-link").value.trim();
+  const schedule_note = document.getElementById("lesson-note").value.trim();
+
+  if (!currentTeacherProfile || String(currentTeacherProfile.status || "").toLowerCase() !== "active") {
+    msg.textContent = "Access denied: Only active teachers can publish lessons.";
+    return;
+  }
+
+  if (!title || !course) {
+    msg.textContent = "Please enter lesson title and course.";
+    return;
+  }
+
+  msg.textContent = "Publishing lesson...";
+
+  const { error } = await db.rpc("add_lesson", {
+    p_title: title,
+    p_course: course,
+    p_class_link: class_link || null,
+    p_schedule_note: schedule_note || null
+  });
+
+  if (error) {
+    msg.textContent = "Error: " + error.message;
+    return;
+  }
+
+  msg.textContent = "Lesson published successfully!";
+  document.getElementById("lesson-title").value = "";
+  document.getElementById("lesson-link").value = "";
+  document.getElementById("lesson-note").value = "";
+  await loadTeacherLessons();
+}
+
+async function loadTeacherLessons() {
+  const container = document.getElementById("teacher-lessons");
+  container.textContent = t("lessons_loading");
+
+  const { data, error } = await db
+    .from("lessons")
+    .select("*")
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    container.textContent = "Error: " + error.message;
+    return;
+  }
+
+  if (!data || !data.length) {
+    container.textContent = t("lessons_empty");
+    return;
+  }
+
+  container.innerHTML = "";
+  data.forEach(lesson => {
+    const box = document.createElement("div");
+    box.className = "lesson-box";
+
+    const h4 = document.createElement("h4");
+    h4.style.margin = "0 0 6px 0";
+    h4.textContent = lesson.title;
+
+    const p = document.createElement("p");
+    p.style.margin = "0 0 6px 0";
+    p.textContent =
+      "Course: " + lesson.course +
+      (lesson.teacher_name ? " | Teacher: " + lesson.teacher_name : "") +
+      (lesson.schedule_note ? " | " + lesson.schedule_note : "");
+
+    box.append(h4, p);
+
+    if (lesson.class_link) {
+      const a = document.createElement("a");
+      a.href = lesson.class_link;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      a.className = "gold-link";
+      a.textContent = t("join_class_btn");
+      box.appendChild(a);
+    }
+
+    container.appendChild(box);
+  });
+}
+
+async function teacherLogout() {
+  await db.auth.signOut();
+  currentTeacherProfile = null;
+  document.getElementById("teacher-dashboard").style.display = "none";
+  document.getElementById("teacher-login").style.display = "block";
+  document.getElementById("teacher-message").textContent = "You have logged out.";
+}
+
+setLanguage(currentLang);
+
+db.auth.getSession().then(async ({ data }) => {
+  if (data.session) {
+    await loadTeacherDashboard();
+  }
+});
+</script>
+</body>
+</html>
