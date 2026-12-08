@@ -228,8 +228,96 @@ form.addEventListener("submit", async (event) => {
 
   <p id="staff-message"></p>
 </section>
+  <script>
+async function studentSignup() {
+  const email = document.getElementById('student-email').value.trim();
+  const password = document.getElementById('student-password').value;
+  const msg = document.getElementById('student-message');
 
-<script>
+  if (!email || password.length < 6) {
+    msg.textContent = 'Enter a valid email and password (at least 6 characters).';
+    return;
+  }
+
+  const { error } = await db.auth.signUp({
+    email,
+    password,
+    options: {
+      emailRedirectTo: 'https://bhassanm42.github.io/mishkat-al-thaqalayn-academy/'
+    }
+  });
+
+  msg.textContent = error
+    ? error.message
+    : 'Account created. Please check your email and confirm your account.';
+}
+
+async function studentLogin() {
+  const email = document.getElementById('student-email').value.trim();
+  const password = document.getElementById('student-password').value;
+  const msg = document.getElementById('student-message');
+
+  const { error } = await db.auth.signInWithPassword({ email, password });
+
+  if (error) {
+    msg.textContent = error.message;
+    return;
+  }
+
+  await loadStudentDashboard();
+}
+
+async function loadStudentDashboard() {
+  const msg = document.getElementById('student-message');
+  const { data: { user } } = await db.auth.getUser();
+
+  if (!user) {
+    msg.textContent = 'Please login first.';
+    return;
+  }
+
+  const { error: linkError } = await db.rpc('link_student_account');
+
+  if (linkError) {
+    msg.textContent = linkError.message;
+    await db.auth.signOut();
+    return;
+  }
+
+  const { data: student, error } = await db
+    .from('students')
+    .select('*')
+    .eq('user_id', user.id)
+    .maybeSingle();
+
+  if (error || !student) {
+    msg.textContent = error ? error.message : 'Student record not found.';
+    await db.auth.signOut();
+    return;
+  }
+
+  document.getElementById('student-login').style.display = 'none';
+  document.getElementById('student-dashboard').style.display = 'block';
+
+  document.getElementById('my-student-number').textContent =
+    student.student_number || student.student_id || 'Not assigned';
+
+  document.getElementById('my-student-name').textContent = student.full_name || '';
+  document.getElementById('my-student-email').textContent = student.email || '';
+  document.getElementById('my-student-course').textContent = student.Course || '';
+  document.getElementById('my-student-country').textContent = student.country || '';
+  document.getElementById('my-student-status').textContent = student.status || '';
+
+  msg.textContent = 'Welcome to your student dashboard.';
+}
+
+async function studentLogout() {
+  await db.auth.signOut();
+  document.getElementById('student-dashboard').style.display = 'none';
+  document.getElementById('student-login').style.display = 'block';
+  document.getElementById('student-message').textContent = 'You have logged out.';
+}
+
 async function staffLogin() {
   const email = document.getElementById('staff-email').value;
   const password = document.getElementById('staff-password').value;
@@ -386,7 +474,7 @@ approvals.append(history, officerHistory, founderHistory);
 
   const { data, error } = await db
     .from('students')
-    .select('student_id, full_name, email, phone, country, course, admitted_at, status')
+    .select('student_id, full_name, email, phone, country, "Course", admitted_at, status')
     .order('admitted_at', { ascending: false });
 
   if (error) {
@@ -410,7 +498,7 @@ approvals.append(history, officerHistory, founderHistory);
     const fields = [
       ['Name', student.full_name],
       ['Student ID', student.student_id],
-      ['Course', student.course],
+      ['Course', student.Course],
       ['Email', student.email],
       ['Phone', student.phone],
       ['Country', student.country],
@@ -462,8 +550,23 @@ async function approveApplication(id) {
   await loadApplications();
  } 
 
-db.auth.getSession().then(({ data }) => {
-  if (data.session) loadStaffDashboard();
+db.auth.getSession().then(async ({ data }) => {
+  if (!data.session) return;
+
+  const { data: userData } = await db.auth.getUser();
+  if (!userData.user) return;
+
+  const { data: roleData } = await db
+    .from('user_roles')
+    .select('role')
+    .eq('user_id', userData.user.id)
+    .maybeSingle();
+
+  if (roleData && ['founder', 'admin'].includes(roleData.role)) {
+    await loadStaffDashboard();
+  } else {
+    await loadStudentDashboard();
+  }
 });
 </script>
 <!-- END STAFF DASHBOARD -->
