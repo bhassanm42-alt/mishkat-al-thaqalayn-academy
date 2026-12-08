@@ -100,42 +100,41 @@ h2{color:#073D32}
 <footer>© 2026 Mishkat Al-Thaqalayn Academy</footer>
 
 <section id="registration" style="background:#f5f7f6;padding:25px;border-radius:12px;margin:20px auto;max-width:650px;">
-  <h2 style="color:#073D32;" data-i18n="reg_title">Rajistar Ɗalibai (18 da sama)</h2>
-  <p data-i18n="reg_desc">Rajista kyauta ce ga manya ('yan shekara 18 da sama) a Mishkat Al-Thaqalayn Academy.</p>
+  <h2 style="color:#073D32;" data-i18n="reg_title">Student Registration (18 and above)</h2>
+  <p data-i18n="reg_desc">Registration is free for adults (18 and above) at Mishkat Al-Thaqalayn Academy.</p>
 
   <form id="studentForm">
-    <label data-i18n="lbl_full_name">Cikakken Suna (Full Name)</label><br>
+    <label data-i18n="lbl_full_name">Full Name</label><br>
     <input name="full_name" required style="width:100%;padding:10px;margin:6px 0 14px;"><br>
 
-    <label data-i18n="lbl_email_opt">Imel (Email - ba dole ba)</label><br>
+    <label data-i18n="lbl_email_opt">Email (optional)</label><br>
     <input name="email" type="email" style="width:100%;padding:10px;margin:6px 0 14px;"><br>
 
-    <label data-i18n="lbl_phone">Lambar Waya (Phone Number)</label><br>
+    <label data-i18n="lbl_phone">Phone Number</label><br>
     <input name="phone" required style="width:100%;padding:10px;margin:6px 0 14px;"><br>
 
-    <label data-i18n="lbl_country">Ƙasa (Country)</label><br>
+    <label data-i18n="lbl_country">Country</label><br>
     <input name="country" style="width:100%;padding:10px;margin:6px 0 14px;"><br>
 
-    <label data-i18n="lbl_age_group">Shekaru (Age Group)</label><br>
+    <label data-i18n="lbl_age_group">Age Group</label><br>
     <select name="age_group" required style="width:100%;padding:10px;margin:6px 0 14px;">
-      <option value="18_plus" selected data-i18n="opt_18_plus">'Yan shekara 18 da sama (18 and above)</option>
+      <option value="18_plus" selected data-i18n="opt_18_plus">18 and above</option>
     </select><br>
 
-    <label data-i18n="lbl_course">Kwas (Course)</label><br>
+    <label data-i18n="lbl_course">Course</label><br>
     <input name="course" required style="width:100%;padding:10px;margin:6px 0 14px;"><br>
 
-    <label data-i18n="lbl_pref_lang">Yaren Karatu (Preferred Language)</label><br>
+    <label data-i18n="lbl_pref_lang">Yaren Karatu (Study Language)</label><br>
     <select name="language" required style="width:100%;padding:10px;margin:6px 0 14px;">
       <option value="" data-i18n="opt_choose">Zaɓi / Choose</option>
-      <option>Hausa</option>
-      <option>Arabic</option>
-      <option>Both</option>
+      <option value="Hausa" data-i18n="opt_lang_ha">Hausa</option>
+      <option value="Arabic" data-i18n="opt_lang_ar">العربية (Arabic)</option>
     </select><br>
 
-    <label data-i18n="lbl_msg_opt">Saƙo (Message - ba dole ba)</label><br>
+    <label data-i18n="lbl_msg_opt">Message (optional)</label><br>
     <textarea name="message" style="width:100%;padding:10px;margin:6px 0 14px;"></textarea><br>
 
-    <button type="submit" style="background:#073D32;color:white;padding:12px 25px;border:0;border-radius:6px;" data-i18n="btn_submit_app">Aika Rajista</button>
+    <button type="submit" style="background:#073D32;color:white;padding:12px 25px;border:0;border-radius:6px;" data-i18n="btn_submit_app">Submit Application</button>
     <p id="formMessage"></p>
   </form>
 </section>
@@ -151,17 +150,17 @@ h2{color:#073D32}
     </select>
   </div>
 
-  <h2 data-i18n="stu_panel_title">Shiga &amp; Dashboard na Ɗalibi</h2>
-  <p data-i18n="stu_panel_sub">Shiga ko ka buɗe sabon asusun ɗalibi.</p>
+  <h2 data-i18n="stu_panel_title">Student Login &amp; Dashboard</h2>
+  <p data-i18n="stu_panel_sub">Login or create your student account.</p>
 
   <div id="student-login">
     <input id="student-email" type="email" placeholder="Student email" style="display:block;width:100%;padding:12px;margin:10px 0;">
 
     <input id="student-password" type="password" placeholder="Password" style="display:block;width:100%;padding:12px;margin:10px 0;">
 
-    <button type="button" onclick="studentLogin()" data-i18n="btn_login">Shiga (Login)</button>
+    <button type="button" onclick="studentLogin()" data-i18n="btn_login">Login</button>
 
-    <button type="button" onclick="studentSignup()" data-i18n="btn_signup">Buɗe Asusu</button>
+    <button type="button" onclick="studentSignup()" data-i18n="btn_signup">Create Account</button>
   </div>
 
   <p id="student-message"></p>
@@ -177,24 +176,24 @@ h2{color:#073D32}
       </svg>
       <div>
         <p class="dash-brand-title">MISHKAT AL-THAQALAYN ACADEMY</p>
-        <p class="dash-brand-sub" data-i18n="stu_portal_sub">مشكاة الثقلين — Dashboard na Ɗalibi</p>
+        <p class="dash-brand-sub" data-i18n="stu_portal_sub">مشكاة الثقلين — Student Portal</p>
       </div>
     </div>
-    <span class="role-badge" data-i18n="stu_badge">Dashboard na Ɗalibi</span>
-    <h3 data-i18n="stu_profile_heading">Bayanaina na Ɗalibi</h3>
-    <p><b data-i18n="stu_num_lbl">Lambar Ɗalibi:</b> <span id="my-student-number"></span></p>
-    <p><b data-i18n="stu_name_lbl">Cikakken Suna:</b> <span id="my-student-name"></span></p>
-    <p><b data-i18n="stu_email_lbl">Imel:</b> <span id="my-student-email"></span></p>
-    <p><b data-i18n="stu_course_lbl">Kwas:</b> <span id="my-student-course"></span></p>
-    <p><b data-i18n="stu_country_lbl">Ƙasa:</b> <span id="my-student-country"></span></p>
-    <p><b data-i18n="stu_status_lbl">Matsayi:</b> <span id="my-student-status"></span></p>
+    <span class="role-badge" data-i18n="stu_badge">Student Dashboard</span>
+    <h3 data-i18n="stu_profile_heading">My Student Profile</h3>
+    <p><b data-i18n="stu_num_lbl">Student Number:</b> <span id="my-student-number"></span></p>
+    <p><b data-i18n="stu_name_lbl">Full Name:</b> <span id="my-student-name"></span></p>
+    <p><b data-i18n="stu_email_lbl">Email:</b> <span id="my-student-email"></span></p>
+    <p><b data-i18n="stu_course_lbl">Course:</b> <span id="my-student-course"></span></p>
+    <p><b data-i18n="stu_country_lbl">Country:</b> <span id="my-student-country"></span></p>
+    <p><b data-i18n="stu_status_lbl">Status:</b> <span id="my-student-status"></span></p>
 
     <hr>
     <h3 data-i18n="stu_lessons_heading">Darussana da Online Class</h3>
     <div id="student-lessons">Ana ɗora darussa...</div>
 
     <br>
-    <button type="button" class="action-btn" onclick="studentLogout()" data-i18n="btn_logout">Fita (Logout)</button>
+    <button type="button" class="action-btn" onclick="studentLogout()" data-i18n="btn_logout">Logout</button>
   </div>
 
 </section>
@@ -211,13 +210,13 @@ h2{color:#073D32}
     </select>
   </div>
 
-  <h2 data-i18n="staff_login_title">Shiga na Mallami / Admin / Founder</h2>
+  <h2 data-i18n="staff_login_title">Mallami / Admin / Founder Login</h2>
   <p data-i18n="staff_login_sub">Shiga da asusun ma'aikaci (Mallami, Admin, ko Founder).</p>
 
   <div id="staff-login">
     <input id="staff-email" type="email" placeholder="Staff / Mallami email" style="display:block;width:100%;padding:12px;margin:10px 0;">
     <input id="staff-password" type="password" placeholder="Password" style="display:block;width:100%;padding:12px;margin:10px 0;">
-    <button type="button" onclick="staffLogin()" class="action-btn" style="padding:12px 20px;" data-i18n="btn_login">Shiga (Login)</button>
+    <button type="button" onclick="staffLogin()" class="action-btn" style="padding:12px 20px;" data-i18n="btn_login">Login</button>
   </div>
 
   <p id="staff-message"></p>
@@ -233,7 +232,7 @@ h2{color:#073D32}
       </svg>
       <div>
         <p class="dash-brand-title">MISHKAT AL-THAQALAYN ACADEMY</p>
-        <p class="dash-brand-sub" data-i18n="staff_portal_sub">مشكاة الثقلين — Dashboard na Gudanarwa</p>
+        <p class="dash-brand-sub" data-i18n="staff_portal_sub">مشكاة الثقلين — Academy Dashboard</p>
       </div>
     </div>
     <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
@@ -242,7 +241,7 @@ h2{color:#073D32}
         <h3 id="dashboard-title" style="margin:8px 0 4px 0;"></h3>
         <p id="staff-role" style="margin:0;"></p>
       </div>
-      <button type="button" onclick="staffLogout()" data-i18n="btn_logout">Fita (Logout)</button>
+      <button type="button" onclick="staffLogout()" data-i18n="btn_logout">Logout</button>
     </div>
 
     <div id="supervision-banner" class="supervision-note" style="display:none;"></div>
@@ -258,7 +257,7 @@ h2{color:#073D32}
         <label data-i18n="lbl_teacher_email">Imel ɗin Mallami (Email)</label><br>
         <input id="teacher-email" type="email" required placeholder="mallami@example.com" style="width:100%;padding:10px;margin:6px 0 12px;"><br>
 
-        <label data-i18n="lbl_teacher_phone">Lambar Waya (Phone - ba dole ba)</label><br>
+        <label data-i18n="lbl_teacher_phone">Lambar Waya (Phone - optional)</label><br>
         <input id="teacher-phone" placeholder="080..." style="width:100%;padding:10px;margin:6px 0 12px;"><br>
 
         <label data-i18n="lbl_teacher_course">Kwas / Darasin da Zai Koyar</label><br>
@@ -288,7 +287,7 @@ h2{color:#073D32}
       <label data-i18n="lbl_lesson_link">Link ɗin Online Class (Google Meet, Zoom, YouTube, ko PDF)</label><br>
       <input id="lesson-link" type="url" placeholder="https://..." style="width:100%;padding:10px;margin:6px 0 12px;"><br>
 
-      <label data-i18n="lbl_lesson_note">Bayani ko Lokacin Karatu (ba dole ba)</label><br>
+      <label data-i18n="lbl_lesson_note">Bayani ko Lokacin Karatu (optional)</label><br>
       <input id="lesson-note" placeholder="Misali: Lahadi 8:00 na dare" style="width:100%;padding:10px;margin:6px 0 12px;"><br>
 
       <button type="submit" id="lesson-submit-btn" class="action-btn" data-i18n="btn_send_lesson">Aika Darasi</button>
@@ -301,10 +300,10 @@ h2{color:#073D32}
     <!-- 3. ADMIN & FOUNDER ONLY: RAJISTAR DALIBAI DA DALIBAN DA AKA YI WA RAJISTA -->
     <div id="admin-management-section" style="display:none;">
       <hr>
-      <h3 data-i18n="apps_heading">Rajistar Ɗalibai (Student Applications)</h3>
+      <h3 data-i18n="apps_heading">Student Applications (Kula da Rajista)</h3>
 
       <p style="background:#e8f5e9;padding:12px;border-radius:8px;">
-        <span data-i18n="new_apps_lbl">Sabbin Rajista:</span>
+        <span data-i18n="new_apps_lbl">New Applications:</span>
         <strong id="pending-count">0</strong>
       </p>
 
@@ -313,7 +312,7 @@ h2{color:#073D32}
       <div id="application-list">Loading...</div>
 
       <hr>
-      <h3 data-i18n="reg_students_heading">Ɗaliban da Aka Yi Wa Rajista (Registered Students)</h3>
+      <h3 data-i18n="reg_students_heading">Registered Students</h3>
       <input id="student-search" type="search" class="search-input" placeholder="Binciki ɗalibi ta suna, Student ID, kwas, ko ƙasa..." oninput="renderStudents()">
       <div id="student-list">Loading...</div>
     </div>
@@ -363,8 +362,10 @@ const I18N = {
     lbl_age_group: "Shekaru (Age Group)",
     opt_18_plus: "'Yan shekara 18 da sama (18 and above)",
     lbl_course: "Kwas (Course)",
-    lbl_pref_lang: "Yaren Karatu (Preferred Language)",
+    lbl_pref_lang: "Yaren Karatu (Study Language)",
     opt_choose: "Zaɓi",
+    opt_lang_ha: "Hausa",
+    opt_lang_ar: "العربية (Arabic)",
     lbl_msg_opt: "Saƙo (Message - ba dole ba)",
     btn_submit_app: "Aika Rajista",
     stu_panel_title: "Shiga & Dashboard na Ɗalibi",
@@ -435,7 +436,7 @@ const I18N = {
     nav_contact: "Contact Us",
     hero_title_1: "Light of Knowledge,",
     hero_title_2: "A Guide to Understanding.",
-    hero_desc: "An Islamic academy following the teachings of Ahlulbayt (A.S.) for adults (18 and above), in Hausa, English, and Arabic.",
+    hero_desc: "An Islamic academy following the teachings of Ahlulbayt (A.S.) for adults (18 and above), in Hausa and Arabic.",
     hero_btn: "Register for Free",
     about_title: "About the Academy",
     about_desc: "Our mission is to make Islamic education accessible for adult men and women (18 and above). Tuition is completely free.",
@@ -459,8 +460,10 @@ const I18N = {
     lbl_age_group: "Age Group",
     opt_18_plus: "18 and above",
     lbl_course: "Course",
-    lbl_pref_lang: "Preferred Language",
+    lbl_pref_lang: "Study Language",
     opt_choose: "Choose",
+    opt_lang_ha: "Hausa",
+    opt_lang_ar: "العربية (Arabic)",
     lbl_msg_opt: "Message (optional)",
     btn_submit_app: "Submit Application",
     stu_panel_title: "Student Login & Dashboard",
@@ -531,7 +534,7 @@ const I18N = {
     nav_contact: "تواصل معنا",
     hero_title_1: "نور العلم،",
     hero_title_2: "ودليل إلى الفهم والبصيرة.",
-    hero_desc: "أكاديمية للعلوم الإسلامية وفق مدرسة أهل البيت (عليهم السلام) للكبار (18 سنة فما فوق)، باللغات الهوسا والإنجليزية والعربية.",
+    hero_desc: "أكاديمية للعلوم الإسلامية وفق مدرسة أهل البيت (عليهم السلام) للكبار (18 سنة فما فوق)، باللغتين الهوسا والعربية.",
     hero_btn: "سجّل مجاناً",
     about_title: "عن الأكاديمية",
     about_desc: "رسالتنا تيسير طلب العلم الشرعي للرجال والنساء الكبار (18 سنة فما فوق). الدراسة مجانية بالكامل.",
@@ -555,8 +558,10 @@ const I18N = {
     lbl_age_group: "الفئة العمرية",
     opt_18_plus: "18 سنة فما فوق",
     lbl_course: "المقرر الدراسي",
-    lbl_pref_lang: "لغة الدراسة المفضلة",
+    lbl_pref_lang: "لغة الدراسة",
     opt_choose: "اختر",
+    opt_lang_ha: "Hausa",
+    opt_lang_ar: "العربية (Arabic)",
     lbl_msg_opt: "رسالة إضافية (اختياري)",
     btn_submit_app: "إرسال طلب التسجيل",
     stu_panel_title: "دخول ولوحة تحكم الطالب",
