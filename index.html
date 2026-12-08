@@ -218,6 +218,14 @@ form.addEventListener("submit", async (event) => {
     <p id="staff-role"></p>
     <button onclick="staffLogout()">Logout</button>
     <h3>Student Applications</h3>
+
+<p style="background:#e8f5e9;padding:12px;border-radius:8px;">
+  New Applications:
+  <strong id="pending-count">0</strong>
+</p>
+
+<p id="application-notice" style="color:#087443;"></p>
+
 <div id="application-list">Loading...</div>
 
 <hr>
@@ -345,6 +353,8 @@ async function staffLogout() {
   document.getElementById('staff-message').textContent = 'Logged out.';
 }
 let currentStaffRole = null;
+let knownPendingApplicationIds = null;
+let applicationRefreshTimer = null;
 async function loadStaffDashboard() {
   const { data: userData } = await db.auth.getUser();
 
@@ -369,8 +379,16 @@ currentStaffRole = roleData.role;
   document.getElementById('staff-role').textContent =
     'Your role: ' + roleData.role;
 
+  await loadApplications();
+await loadStudents();
+
+if (applicationRefreshTimer) {
+  clearInterval(applicationRefreshTimer);
+}
+
+applicationRefreshTimer = setInterval(() => {
   loadApplications();
-loadStudents();
+}, 20000);
 }
 async function loadApplications() {
   const list = document.getElementById('application-list');
@@ -399,7 +417,28 @@ const staffNames = Object.fromEntries(
     staff.display_name || staff.role
   ])
 );
+const pendingApplications = (data || []).filter(
+  app => app.status === 'pending'
+);
 
+document.getElementById('pending-count').textContent =
+  pendingApplications.length;
+
+const currentPendingIds = pendingApplications.map(app => app.id);
+
+if (knownPendingApplicationIds !== null) {
+  const newApplications = currentPendingIds.filter(
+    id => !knownPendingApplicationIds.includes(id)
+  );
+
+  if (newApplications.length > 0) {
+    document.getElementById('application-notice').textContent =
+      '🔔 You have ' + newApplications.length +
+      ' new student application(s)!';
+  }
+}
+
+knownPendingApplicationIds = currentPendingIds;
   if (!data.length) {
     list.textContent = 'No applications found.';
     return;
