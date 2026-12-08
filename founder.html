@@ -1,1 +1,596 @@
+<!DOCTYPE html>
+<html lang="ha" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Founder Portal — Mishkat Al-Thaqalayn Academy</title>
+<style>
+body{margin:0;font-family:Arial,sans-serif;background:#f5f5ef;color:#24352e;line-height:1.7}
+header,footer{background:#073D32;color:#fff;text-align:center;padding:24px 16px}
+header h2{color:#D4AF37;margin:6px 0 2px 0}
+nav{margin-top:10px}
+nav a{color:#fff;margin:6px 10px;text-decoration:none;font-weight:bold}
+nav a:hover{color:#D4AF37}
+.brand-wrap{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.lang-bar{display:inline-flex;align-items:center;gap:8px;background:#0b5243;border:1px solid #D4AF37;padding:6px 12px;border-radius:20px;margin-top:8px;font-size:13px}
+.lang-bar select{background:#073D32;color:#D4AF37;border:1px solid #D4AF37;border-radius:12px;padding:4px 10px;font-weight:bold;cursor:pointer}
+.portal-container{max-width:920px;margin:32px auto;background:#fff;padding:26px 22px;border-radius:12px;border-top:5px solid #D4AF37;box-shadow:0 4px 14px rgba(7,61,50,0.08)}
+.portal-container h1{color:#073D32;margin-top:0;font-size:26px}
+.field-input{display:block;width:100%;box-sizing:border-box;padding:11px 12px;margin:10px 0;border:1px solid #c5d1cc;border-radius:6px;font-size:15px}
+.action-btn{background:#073D32;color:#fff;border:0;padding:10px 16px;border-radius:6px;cursor:pointer;font-weight:bold}
+.action-btn:hover{background:#0b5243}
+.danger-btn{background:#9b1c1c;color:#fff;border:0;padding:10px 16px;border-radius:6px;cursor:pointer;font-weight:bold}
+.role-badge{display:inline-block;background:#073D32;color:#D4AF37;padding:4px 12px;border-radius:20px;font-size:13px;font-weight:bold;text-transform:uppercase}
+.stats-grid{display:flex;flex-wrap:wrap;gap:14px;margin:14px 0}
+.stat-card{flex:1;min-width:170px;background:#f5f7f6;padding:14px;border-radius:8px;border-top:4px solid #D4AF37;text-align:center}
+.stat-num{font-size:24px;font-weight:bold;color:#073D32;display:block}
+.app-card{text-align:start;background:#f9faf9;border:1px solid #d4dfd9;border-inline-start:4px solid #073D32;padding:14px;border-radius:8px;margin-bottom:12px}
+.btn-group{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.contact-box{max-width:780px;margin:24px auto 40px;padding:24px;background:#fff;border-radius:12px;text-align:center;border-bottom:4px solid #073D32}
+.contact-box h2{color:#073D32;margin-top:0}
+.contact-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:18px;margin-top:16px}
+.contact-card{background:#f5f5ef;padding:18px;border-radius:10px;border-top:4px solid #D4AF37;flex:1;min-width:240px;max-width:340px}
+.contact-num{display:block;font-size:18px;font-weight:bold;color:#073D32;margin:6px 0 12px 0;direction:ltr}
+.contact-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.contact-btn{display:inline-block;background:#073D32;color:#fff;padding:8px 14px;border-radius:6px;text-decoration:none;font-size:14px;font-weight:bold}
+.contact-btn-gold{background:#D4AF37;color:#073D32}
+@media(max-width:600px){.portal-container{margin:18px 12px;padding:20px 16px}.portal-container h1{font-size:22px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand-wrap">
+    <svg width="60" height="60" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mishkat Al-Thaqalayn Academy Logo">
+      <circle cx="32" cy="32" r="29" fill="#0b5243" stroke="#D4AF37" stroke-width="2.5"/>
+      <path d="M26 14H38L36 18H28L26 14Z" fill="#D4AF37"/>
+      <path d="M23 22C23 19.5 27 18 32 18C37 18 41 19.5 41 22L44 40C44 42.5 39 44 32 44C25 44 20 42.5 20 40L23 22Z" fill="#073D32" stroke="#D4AF37" stroke-width="2"/>
+      <circle cx="32" cy="31" r="5" fill="#D4AF37"/>
+      <path d="M24 45H40L42 49H22L24 45Z" fill="#D4AF37"/>
+    </svg>
+    <h2>MISHKAT AL-THAQALAYN ACADEMY</h2>
+    <p style="margin:0;">مشكاة الثقلين</p>
+    <div class="lang-bar">
+      <span data-i18n="lang_label">Zaɓi Yare / Language / اللغة:</span>
+      <select class="lang-switcher" aria-label="Language Switcher" onchange="setLanguage(this.value)">
+        <option value="ha">Hausa</option>
+        <option value="en">English</option>
+        <option value="ar">العربية</option>
+      </select>
+    </div>
+  </div>
+  <nav>
+    <a href="index.html" data-i18n="nav_home">Gida</a>
+    <a href="index.html#about" data-i18n="nav_about">Game da mu</a>
+    <a href="index.html#courses" data-i18n="nav_courses">Darussa</a>
+    <a href="apply.html" data-i18n="nav_admission">Rajista</a>
+    <a href="founder.html" data-i18n="nav_founder">Dashboard na Founder</a>
+    <a href="index.html#contact" data-i18n="nav_contact">Tuntuɓe mu</a>
+  </nav>
+</header>
+
+<main class="portal-container">
+  <h1 data-i18n="fnd_panel_title">Shiga &amp; Dashboard na Founder</h1>
+  <p data-i18n="fnd_panel_sub">Shiga da asusun Founder domin sa ido kan makaranta, ɗaukar malamai, kula da rajistar manya (18+), da buga sanarwa.</p>
+
+  <div id="founder-login">
+    <input id="founder-email" type="email" class="field-input" placeholder="Imel ɗin Founder">
+    <input id="founder-password" type="password" class="field-input" placeholder="Kalmar sirri (Password)">
+    <button type="button" class="action-btn" onclick="founderLogin()" data-i18n="btn_login">Shiga (Login)</button>
+  </div>
+
+  <p id="founder-message" style="font-weight:bold;color:#073D32;"></p>
+
+  <div id="founder-dashboard" style="display:none;text-align:start;">
+    <span class="role-badge" data-i18n="fnd_badge">Dashboard na Founder</span>
+
+    <div class="stats-grid">
+      <div class="stat-card">
+        <span class="stat-num" id="stat-apps">0</span>
+        <span data-i18n="stat_apps_lbl">Rajista (18+)</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-num" id="stat-teachers">0</span>
+        <span data-i18n="stat_teachers_lbl">Malamai</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-num" id="stat-lessons">0</span>
+        <span data-i18n="stat_lessons_lbl">Darussa</span>
+      </div>
+    </div>
+
+    <hr>
+    <h3 style="color:#073D32;" data-i18n="hire_heading">Ɗaukar Sabon Mallami (Hire Teacher)</h3>
+    <input id="hire-name" type="text" class="field-input" placeholder="Cikakken sunan mallami">
+    <input id="hire-email" type="email" class="field-input" placeholder="Imel ɗin mallami">
+    <input id="hire-phone" type="text" class="field-input" placeholder="Lambar waya (optional)">
+    <input id="hire-course" type="text" class="field-input" placeholder="Kwas ɗin da zai koyar">
+    <button type="button" class="action-btn" onclick="hireTeacher()" data-i18n="btn_hire_teacher">Ɗauki Mallami</button>
+    <p id="hire-teacher-message" style="font-weight:bold;color:#073D32;"></p>
+
+    <hr>
+    <h3 style="color:#073D32;" data-i18n="teachers_list_heading">Jerin Malamai &amp; Matsayinsu</h3>
+    <div id="founder-teachers-list">Ana ɗora jerin malamai...</div>
+
+    <hr>
+    <h3 style="color:#073D32;" data-i18n="apps_heading">Rajistar Ɗalibai (Student Applications - 18+)</h3>
+    <div id="founder-applications-list">Ana ɗora rajista...</div>
+
+    <hr>
+    <h3 style="color:#073D32;" data-i18n="ann_post_heading">Buga Sanarwar Makaranta (Post Announcement)</h3>
+    <input id="ann-title" type="text" class="field-input" placeholder="Taken sanarwa (Title)">
+    <textarea id="ann-body" class="field-input" rows="3" placeholder="Rubuta sanarwar..."></textarea>
+    <button type="button" class="action-btn" onclick="postAnnouncement()" data-i18n="btn_post_ann">Buga Sanarwa</button>
+    <p id="ann-message" style="font-weight:bold;color:#073D32;"></p>
+
+    <br>
+    <button type="button" class="action-btn" onclick="founderLogout()" data-i18n="btn_logout">Fita (Logout)</button>
+  </div>
+</main>
+
+<section class="contact-box">
+  <h2 data-i18n="contact_title">Tuntuɓe Mu</h2>
+  <p data-i18n="contact_sub">Don tuntuɓar makaranta kan rajista ko tallafin ɗalibai (18+):</p>
+  <div class="contact-grid">
+    <div class="contact-card">
+      <span class="contact-num">+2347030103716</span>
+      <div class="contact-actions">
+        <a class="contact-btn" href="tel:+2347030103716" data-i18n="btn_call">Kira</a>
+        <a class="contact-btn contact-btn-gold" href="https://wa.me/2347030103716" target="_blank" rel="noopener noreferrer" data-i18n="btn_whatsapp">WhatsApp</a>
+      </div>
+    </div>
+    <div class="contact-card">
+      <span class="contact-num">+2347049471392</span>
+      <div class="contact-actions">
+        <a class="contact-btn" href="tel:+2347049471392" data-i18n="btn_call">Kira</a>
+        <a class="contact-btn contact-btn-gold" href="https://wa.me/2347049471392" target="_blank" rel="noopener noreferrer" data-i18n="btn_whatsapp">WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>© 2026 Mishkat Al-Thaqalayn Academy</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const db = window.supabase.createClient(
+  "https://dlvhspanfabpwmkcghuw.supabase.co",
+  "sb_publishable_zGQf8ziyKBrwVNmB8ekUPQ_g0LbZfrE"
+);
+
+const I18N = {
+  ha: {
+    lang_label: "Zaɓi Yare / Language / اللغة:",
+    nav_home: "Gida",
+    nav_about: "Game da mu",
+    nav_courses: "Darussa",
+    nav_admission: "Rajista",
+    nav_founder: "Dashboard na Founder",
+    nav_contact: "Tuntuɓe mu",
+    fnd_panel_title: "Shiga & Dashboard na Founder",
+    fnd_panel_sub: "Shiga da asusun Founder domin sa ido kan makaranta, ɗaukar malamai, kula da rajistar manya (18+), da buga sanarwa.",
+    ph_fnd_email: "Imel ɗin Founder",
+    ph_password: "Kalmar sirri (Password)",
+    btn_login: "Shiga (Login)",
+    btn_logout: "Fita (Logout)",
+    fnd_badge: "Dashboard na Founder",
+    stat_apps_lbl: "Rajista (18+)",
+    stat_teachers_lbl: "Malamai",
+    stat_lessons_lbl: "Darussa",
+    hire_heading: "Ɗaukar Sabon Mallami (Hire Teacher)",
+    ph_hire_name: "Cikakken sunan mallami",
+    ph_hire_email: "Imel ɗin mallami",
+    ph_hire_phone: "Lambar waya (optional)",
+    ph_hire_course: "Kwas ɗin da zai koyar",
+    btn_hire_teacher: "Ɗauki Mallami",
+    teachers_list_heading: "Jerin Malamai & Matsayinsu",
+    teachers_loading: "Ana ɗora jerin malamai...",
+    teachers_empty: "Babu malamai a yanzu.",
+    btn_activate: "Maida Active",
+    btn_suspend: "Dakatar (Suspend)",
+    apps_heading: "Rajistar Ɗalibai (Student Applications - 18+)",
+    apps_loading: "Ana ɗora rajista...",
+    apps_empty: "Babu rajista a yanzu.",
+    btn_approve: "Amince (Approve)",
+    btn_reject: "Ƙi (Reject)",
+    ann_post_heading: "Buga Sanarwar Makaranta (Post Announcement)",
+    ph_ann_title: "Taken sanarwa (Title)",
+    ph_ann_body: "Rubuta sanarwar...",
+    btn_post_ann: "Buga Sanarwa",
+    contact_title: "Tuntuɓe Mu",
+    contact_sub: "Don tuntuɓar makaranta kan rajista ko tallafin ɗalibai (18+):",
+    btn_call: "Kira",
+    btn_whatsapp: "WhatsApp"
+  },
+  en: {
+    lang_label: "Choose Language / Zaɓi Yare / اللغة:",
+    nav_home: "Home",
+    nav_about: "About Us",
+    nav_courses: "Courses",
+    nav_admission: "Admission",
+    nav_founder: "Founder Dashboard",
+    nav_contact: "Contact Us",
+    fnd_panel_title: "Founder Login & Dashboard",
+    fnd_panel_sub: "Sign in with your Founder account to oversee the academy, hire teachers, review adult applications (18+), and publish announcements.",
+    ph_fnd_email: "Founder email",
+    ph_password: "Password",
+    btn_login: "Login",
+    btn_logout: "Logout",
+    fnd_badge: "Founder Dashboard",
+    stat_apps_lbl: "Applications (18+)",
+    stat_teachers_lbl: "Teachers",
+    stat_lessons_lbl: "Lessons",
+    hire_heading: "Hire New Teacher",
+    ph_hire_name: "Teacher full name",
+    ph_hire_email: "Teacher email",
+    ph_hire_phone: "Phone number (optional)",
+    ph_hire_course: "Course to teach",
+    btn_hire_teacher: "Hire Teacher",
+    teachers_list_heading: "Teachers & Status",
+    teachers_loading: "Loading teachers...",
+    teachers_empty: "No teachers yet.",
+    btn_activate: "Set Active",
+    btn_suspend: "Suspend",
+    apps_heading: "Student Applications (18+)",
+    apps_loading: "Loading applications...",
+    apps_empty: "No applications yet.",
+    btn_approve: "Approve",
+    btn_reject: "Reject",
+    ann_post_heading: "Post Academy Announcement",
+    ph_ann_title: "Announcement title",
+    ph_ann_body: "Write announcement...",
+    btn_post_ann: "Post Announcement",
+    contact_title: "Contact Us",
+    contact_sub: "Contact the academy for admission inquiries or student support (18+):",
+    btn_call: "Call",
+    btn_whatsapp: "WhatsApp"
+  },
+  ar: {
+    lang_label: "اختر اللغة / Zaɓi Yare / اللغة:",
+    nav_home: "الرئيسية",
+    nav_about: "عن الأكاديمية",
+    nav_courses: "الدروس",
+    nav_admission: "التسجيل",
+    nav_founder: "لوحة المؤسس (Founder)",
+    nav_contact: "تواصل معنا",
+    fnd_panel_title: "دخول ولوحة تحكم المؤسس (Founder)",
+    fnd_panel_sub: "سجّل الدخول بحساب المؤسس لمتابعة الأكاديمية، وتعيين المعلمين، ومراجعة طلبات الكبار (18+)، ونشر الإعلانات.",
+    ph_fnd_email: "البريد الإلكتروني للمؤسس",
+    ph_password: "كلمة المرور",
+    btn_login: "تسجيل الدخول",
+    btn_logout: "تسجيل الخروج",
+    fnd_badge: "لوحة تحكم المؤسس",
+    stat_apps_lbl: "الطلبات (18+)",
+    stat_teachers_lbl: "المعلمون",
+    stat_lessons_lbl: "الدروس",
+    hire_heading: "تعيين معلم جديد",
+    ph_hire_name: "الاسم الكامل للمعلم",
+    ph_hire_email: "البريد الإلكتروني للمعلم",
+    ph_hire_phone: "رقم الهاتف (اختياري)",
+    ph_hire_course: "المقرر الدراسي",
+    btn_hire_teacher: "تعيين المعلم",
+    teachers_list_heading: "قائمة المعلمين وحالتهم",
+    teachers_loading: "جاري تحميل المعلمين...",
+    teachers_empty: "لا يوجد معلمون حالياً.",
+    btn_activate: "تفعيل (Active)",
+    btn_suspend: "إيقاف (Suspend)",
+    apps_heading: "طلبات تسجيل الطلاب (18+)",
+    apps_loading: "جاري تحميل الطلبات...",
+    apps_empty: "لا توجد طلبات حالياً.",
+    btn_approve: "قبول (Approve)",
+    btn_reject: "رفض (Reject)",
+    ann_post_heading: "نشر إعلان للأكاديمية",
+    ph_ann_title: "عنوان الإعلان",
+    ph_ann_body: "اكتب نص الإعلان...",
+    btn_post_ann: "نشر الإعلان",
+    contact_title: "تواصل معنا",
+    contact_sub: "للتواصل مع الأكاديمية بشأن التسجيل أو دعم الطلاب (18+):",
+    btn_call: "اتصال",
+    btn_whatsapp: "واتساب"
+  }
+};
+
+let currentLang = localStorage.getItem("mishkat_lang") || "ha";
+
+function t(key) {
+  return (I18N[currentLang] && I18N[currentLang][key]) || I18N.ha[key] || key;
+}
+
+function setLanguage(lang) {
+  if (!I18N[lang]) lang = "ha";
+  currentLang = lang;
+  localStorage.setItem("mishkat_lang", lang);
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+
+  document.querySelectorAll(".lang-switcher").forEach(sel => {
+    sel.value = lang;
+  });
+
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+    const key = el.getAttribute("data-i18n");
+    if (I18N[lang][key]) {
+      el.textContent = I18N[lang][key];
+    }
+  });
+
+  document.getElementById("founder-email").placeholder = t("ph_fnd_email");
+  document.getElementById("founder-password").placeholder = t("ph_password");
+  const setPh = (id, key) => {
+    const el = document.getElementById(id);
+    if (el) el.placeholder = t(key);
+  };
+  setPh("hire-name", "ph_hire_name");
+  setPh("hire-email", "ph_hire_email");
+  setPh("hire-phone", "ph_hire_phone");
+  setPh("hire-course", "ph_hire_course");
+  setPh("ann-title", "ph_ann_title");
+  setPh("ann-body", "ph_ann_body");
+}
+
+async function getUserRole(userId) {
+  const { data } = await db
+    .from("user_roles")
+    .select("role")
+    .eq("user_id", userId)
+    .maybeSingle();
+
+  return data ? String(data.role || "").toLowerCase() : null;
+}
+
+async function founderLogin() {
+  const email = document.getElementById("founder-email").value.trim();
+  const password = document.getElementById("founder-password").value;
+  const msg = document.getElementById("founder-message");
+
+  const { error } = await db.auth.signInWithPassword({ email, password });
+  if (error) {
+    msg.textContent = error.message;
+    return;
+  }
+
+  await loadFounderDashboard();
+}
+
+async function loadFounderDashboard() {
+  const msg = document.getElementById("founder-message");
+  const { data: { user } } = await db.auth.getUser();
+
+  if (!user) {
+    msg.textContent = "Please login first.";
+    return;
+  }
+
+  const role = await getUserRole(user.id);
+  if (role !== "founder") {
+    msg.textContent = "Access denied: Founder account required.";
+    await db.auth.signOut();
+    return;
+  }
+
+  document.getElementById("founder-login").style.display = "none";
+  document.getElementById("founder-dashboard").style.display = "block";
+  msg.textContent = "Welcome to the Founder dashboard.";
+
+  await Promise.all([
+    loadStats(),
+    loadTeachers(),
+    loadApplications()
+  ]);
+}
+
+async function loadStats() {
+  const [appsRes, teachersRes, lessonsRes] = await Promise.all([
+    db.from("student_applications").select("id", { count: "exact", head: true }),
+    db.from("teachers").select("id", { count: "exact", head: true }),
+    db.from("lessons").select("id", { count: "exact", head: true })
+  ]);
+
+  document.getElementById("stat-apps").textContent = appsRes.count ?? 0;
+  document.getElementById("stat-teachers").textContent = teachersRes.count ?? 0;
+  document.getElementById("stat-lessons").textContent = lessonsRes.count ?? 0;
+}
+
+async function hireTeacher() {
+  const msg = document.getElementById("hire-teacher-message");
+  const full_name = document.getElementById("hire-name").value.trim();
+  const email = document.getElementById("hire-email").value.trim();
+  const phone = document.getElementById("hire-phone").value.trim();
+  const course = document.getElementById("hire-course").value.trim();
+
+  if (!full_name || !email || !course) {
+    msg.textContent = "Please fill teacher full name, email, and course.";
+    return;
+  }
+
+  msg.textContent = "Hiring teacher...";
+
+  const { data, error } = await db.rpc("hire_teacher", {
+    p_full_name: full_name,
+    p_email: email,
+    p_phone: phone || null,
+    p_course: course
+  });
+
+  if (error) {
+    msg.textContent = "Error: " + error.message;
+    return;
+  }
+
+  msg.textContent = data || "Teacher hired successfully.";
+  document.getElementById("hire-name").value = "";
+  document.getElementById("hire-email").value = "";
+  document.getElementById("hire-phone").value = "";
+  document.getElementById("hire-course").value = "";
+  await loadTeachers();
+  await loadStats();
+}
+
+async function loadTeachers() {
+  const container = document.getElementById("founder-teachers-list");
+  container.textContent = t("teachers_loading");
+
+  const { data, error } = await db
+    .from("teachers")
+    .select("*")
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    container.textContent = "Error: " + error.message;
+    return;
+  }
+
+  if (!data || !data.length) {
+    container.textContent = t("teachers_empty");
+    return;
+  }
+
+  container.innerHTML = "";
+  data.forEach(teacher => {
+    const card = document.createElement("div");
+    card.className = "app-card";
+
+    const p = document.createElement("p");
+    p.style.margin = "0 0 8px 0";
+    p.innerHTML =
+      "<b>" + (teacher.full_name || "") + "</b> (" + (teacher.email || "") + ")<br>" +
+      "Course: " + (teacher.course || "") + " | Status: <b>" + (teacher.status || "active") + "</b>";
+
+    const group = document.createElement("div");
+    group.className = "btn-group";
+
+    const activeBtn = document.createElement("button");
+    activeBtn.type = "button";
+    activeBtn.className = "action-btn";
+    activeBtn.textContent = t("btn_activate");
+    activeBtn.onclick = () => setTeacherStatus(teacher.id, "active");
+
+    const suspendBtn = document.createElement("button");
+    suspendBtn.type = "button";
+    suspendBtn.className = "danger-btn";
+    suspendBtn.textContent = t("btn_suspend");
+    suspendBtn.onclick = () => setTeacherStatus(teacher.id, "suspended");
+
+    group.append(activeBtn, suspendBtn);
+    card.append(p, group);
+    container.appendChild(card);
+  });
+}
+
+async function setTeacherStatus(teacherId, newStatus) {
+  const { error } = await db.rpc("set_teacher_status", {
+    p_teacher_id: teacherId,
+    p_status: newStatus
+  });
+  if (error) {
+    alert("Error: " + error.message);
+    return;
+  }
+  await loadTeachers();
+}
+
+async function loadApplications() {
+  const container = document.getElementById("founder-applications-list");
+  container.textContent = t("apps_loading");
+
+  const { data, error } = await db
+    .from("student_applications")
+    .select("*")
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    container.textContent = "Error: " + error.message;
+    return;
+  }
+
+  if (!data || !data.length) {
+    container.textContent = t("apps_empty");
+    return;
+  }
+
+  container.innerHTML = "";
+  data.forEach(app => {
+    const card = document.createElement("div");
+    card.className = "app-card";
+
+    const p = document.createElement("p");
+    p.style.margin = "0 0 8px 0";
+    p.innerHTML =
+      "<b>" + (app.full_name || "") + "</b> (" + (app.email || "No email") + ")<br>" +
+      "Phone: " + (app.phone || "") + " | Age: 18+ | Course: " + (app.course || "") +
+      " | Study Language: " + (app.language || "") + "<br>" +
+      "Status: <b>" + (app.status || "pending") + "</b>";
+
+    const group = document.createElement("div");
+    group.className = "btn-group";
+
+    const approveBtn = document.createElement("button");
+    approveBtn.type = "button";
+    approveBtn.className = "action-btn";
+    approveBtn.textContent = t("btn_approve");
+    approveBtn.onclick = () => reviewApplication(app.id, "approve");
+
+    const rejectBtn = document.createElement("button");
+    rejectBtn.type = "button";
+    rejectBtn.className = "danger-btn";
+    rejectBtn.textContent = t("btn_reject");
+    rejectBtn.onclick = () => reviewApplication(app.id, "reject");
+
+    group.append(approveBtn, rejectBtn);
+    card.append(p, group);
+    container.appendChild(card);
+  });
+}
+
+async function reviewApplication(appId, actionType) {
+  const rpcName = actionType === "approve" ? "approve_application" : "reject_application";
+  const { error } = await db.rpc(rpcName, { p_app_id: appId });
+  if (error) {
+    alert("Error: " + error.message);
+    return;
+  }
+  await Promise.all([loadApplications(), loadStats()]);
+}
+
+async function postAnnouncement() {
+  const msg = document.getElementById("ann-message");
+  const title = document.getElementById("ann-title").value.trim();
+  const body = document.getElementById("ann-body").value.trim();
+
+  if (!title || !body) {
+    msg.textContent = "Please enter both title and announcement text.";
+    return;
+  }
+
+  const { error } = await db.rpc("add_announcement", {
+    p_title: title,
+    p_body: body
+  });
+
+  if (error) {
+    msg.textContent = "Error: " + error.message;
+    return;
+  }
+
+  msg.textContent = "Announcement published!";
+  document.getElementById("ann-title").value = "";
+  document.getElementById("ann-body").value = "";
+}
+
+async function founderLogout() {
+  await db.auth.signOut();
+  document.getElementById("founder-dashboard").style.display = "none";
+  document.getElementById("founder-login").style.display = "block";
+  document.getElementById("founder-message").textContent = "You have logged out.";
+}
+
+setLanguage(currentLang);
+
+db.auth.getSession().then(async ({ data }) => {
+  if (data.session) {
+    await loadFounderDashboard();
+  }
+});
+</script>
+</body>
+</html>
 
