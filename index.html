@@ -22,6 +22,8 @@ h2{color:#073D32}
 .lesson-box{text-align:left;background:#f5f7f6;padding:14px;border-radius:8px;border-left:4px solid #073D32;margin:12px 0}
 .action-btn{background:#073D32;color:#fff;border:0;padding:10px 16px;border-radius:6px;cursor:pointer}
 .gold-link{display:inline-block;margin-top:8px;background:#D4AF37;color:#073D32;padding:8px 14px;border-radius:5px;text-decoration:none;font-weight:bold}
+.role-badge{display:inline-block;background:#073D32;color:#D4AF37;padding:4px 12px;border-radius:20px;font-size:13px;font-weight:bold;text-transform:uppercase}
+.supervision-note{background:#fff8e1;border-left:4px solid #D4AF37;padding:10px 14px;border-radius:6px;margin:10px 0;font-size:14px}
 @media(max-width:600px){.hero h1{font-size:28px}nav a{display:inline-block}}
 </style>
 </head>
@@ -61,10 +63,12 @@ h2{color:#073D32}
 <section>
 <h2>Student Portal</h2>
 <p>Wurin ɗalibai don samun darussa da bayanan karatu.</p>
+<h2>Teacher Portal (Malamai)</h2>
+<p>Wurin malamai don gudanar da darussa ƙarƙashin kulawar Admin da Founder.</p>
 <h2>Guardian Portal</h2>
 <p>Wurin iyaye don kula da karatun yaransu. Ana kan ginawa.</p>
-<h2>Admin Dashboard</h2>
-<p>Wurin gudanar da makaranta.</p>
+<h2>Admin &amp; Founder Dashboard</h2>
+<p>Wurin gudanar da makaranta, ɗaukar malamai, da tantance ɗalibai.</p>
 </section>
 <section id="contact">
 <h2>Tuntuɓe Mu</h2>
@@ -126,7 +130,7 @@ h2{color:#073D32}
 <!-- STUDENT LOGIN AND DASHBOARD -->
 <section id="student-panel" style="max-width:700px;margin:40px auto;padding:20px;border:1px solid #ccc;border-radius:12px;">
 
-  <h2>Student Login</h2>
+  <h2>Student Login &amp; Dashboard</h2>
   <p>Login or create your student account.</p>
 
   <div id="student-login">
@@ -142,6 +146,7 @@ h2{color:#073D32}
   <p id="student-message"></p>
 
   <div id="student-dashboard" style="display:none;text-align:left;">
+    <span class="role-badge">Student Dashboard</span>
     <h3>My Student Profile</h3>
     <p><b>Student Number:</b> <span id="my-student-number"></span></p>
     <p><b>Full Name:</b> <span id="my-student-name"></span></p>
@@ -161,20 +166,57 @@ h2{color:#073D32}
 </section>
 <!-- END STUDENT LOGIN -->
 
-<!-- MISHKAT AL-THAQALAYN ACADEMY: STAFF DASHBOARD -->
-<section id="staff-panel" style="max-width:700px;margin:40px auto;padding:20px;border:1px solid #ccc;border-radius:12px;">
-<h2>Founder / Admin Login</h2>
+<!-- MISHKAT AL-THAQALAYN ACADEMY: STAFF / MALLAMI / ADMIN / FOUNDER DASHBOARD -->
+<section id="staff-panel" style="max-width:750px;margin:40px auto;padding:20px;border:1px solid #ccc;border-radius:12px;">
+  <h2>Mallami / Admin / Founder Login</h2>
+  <p>Shiga da asusun ma'aikaci (Mallami, Admin, ko Founder).</p>
 
   <div id="staff-login">
-    <input id="staff-email" type="email" placeholder="Staff email" style="display:block;width:100%;padding:12px;margin:10px 0;">
+    <input id="staff-email" type="email" placeholder="Staff / Mallami email" style="display:block;width:100%;padding:12px;margin:10px 0;">
     <input id="staff-password" type="password" placeholder="Password" style="display:block;width:100%;padding:12px;margin:10px 0;">
-    <button type="button" onclick="staffLogin()" style="padding:12px 20px;">Login</button>
+    <button type="button" onclick="staffLogin()" class="action-btn" style="padding:12px 20px;">Login</button>
   </div>
 
-  <div id="staff-dashboard" style="display:none;text-align:left;">
-    <p id="staff-role"></p>
-    <button type="button" onclick="staffLogout()">Logout</button>
+  <p id="staff-message"></p>
 
+  <div id="staff-dashboard" style="display:none;text-align:left;">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+      <div>
+        <span id="dashboard-role-badge" class="role-badge"></span>
+        <h3 id="dashboard-title" style="margin:8px 0 4px 0;"></h3>
+        <p id="staff-role" style="margin:0;"></p>
+      </div>
+      <button type="button" onclick="staffLogout()">Logout</button>
+    </div>
+
+    <div id="supervision-banner" class="supervision-note" style="display:none;"></div>
+
+    <!-- 1. FOUNDER ONLY: DAUKAR SABON MALLAMI -->
+    <div id="founder-hire-section" style="display:none;background:#f5f7f6;padding:16px;border-radius:10px;margin-top:16px;border:1px solid #D4AF37;">
+      <h3 style="margin-top:0;">Ɗaukar Sabon Mallami (Founder Control)</h3>
+      <p style="font-size:14px;">Saka bayanan sabon Mallami domin ba shi matsayin <b>teacher</b> ƙarƙashin kulawar Admin da Founder.</p>
+      <form id="hireTeacherForm">
+        <label>Sunan Mallami (Full Name)</label><br>
+        <input id="teacher-name" required placeholder="Misali: Malam Yusuf Hassan" style="width:100%;padding:10px;margin:6px 0 12px;"><br>
+
+        <label>Imel ɗin Mallami (Email)</label><br>
+        <input id="teacher-email" type="email" required placeholder="mallami@example.com" style="width:100%;padding:10px;margin:6px 0 12px;"><br>
+
+        <label>Lambar Waya (Phone - optional)</label><br>
+        <input id="teacher-phone" placeholder="080..." style="width:100%;padding:10px;margin:6px 0 12px;"><br>
+
+        <label>Kwas / Darasin da Zai Koyar</label><br>
+        <input id="teacher-course" required placeholder="Misali: Harshen Larabci" style="width:100%;padding:10px;margin:6px 0 12px;"><br>
+
+        <button type="submit" class="action-btn">Ɗauki Mallami</button>
+        <p id="hire-teacher-message"></p>
+      </form>
+
+      <h4>Jerin Malamai (Teachers)</h4>
+      <div id="teachers-list">Ana ɗora malamai...</div>
+    </div>
+
+    <!-- 2. MALLAMI / ADMIN / FOUNDER: SAKA & GYARA DARASSA / ONLINE CLASS -->
     <hr>
     <h3 id="lesson-form-heading">Saka Sabon Darasi / Link na Online Class</h3>
     <form id="lessonForm">
@@ -199,25 +241,25 @@ h2{color:#073D32}
 
     <div id="staff-lessons-list"></div>
 
-    <hr>
-    <h3>Student Applications</h3>
+    <!-- 3. ADMIN & FOUNDER ONLY: RAJISTAR DALIBAI DA DALIBAN DA AKA YI WA RAJISTA -->
+    <div id="admin-management-section" style="display:none;">
+      <hr>
+      <h3>Student Applications (Kula da Rajista)</h3>
 
-<p style="background:#e8f5e9;padding:12px;border-radius:8px;">
-  New Applications:
-  <strong id="pending-count">0</strong>
-</p>
+      <p style="background:#e8f5e9;padding:12px;border-radius:8px;">
+        New Applications:
+        <strong id="pending-count">0</strong>
+      </p>
 
-<p id="application-notice" style="color:#087443;"></p>
+      <p id="application-notice" style="color:#087443;"></p>
 
-<div id="application-list">Loading...</div>
+      <div id="application-list">Loading...</div>
 
-<hr>
-
-<h3>Registered Students</h3>
-<div id="student-list">Loading...</div>
+      <hr>
+      <h3>Registered Students</h3>
+      <div id="student-list">Loading...</div>
+    </div>
   </div>
-
-  <p id="staff-message"></p>
 </section>
 <!-- END STAFF DASHBOARD -->
 
@@ -227,6 +269,11 @@ const db = window.supabase.createClient(
   "https://dlvhspanfabpwmkcghuw.supabase.co",
   "sb_publishable_zGQf8ziyKBrwVNmB8ekUPQ_g0LbZfrE"
 );
+
+let currentStaffRole = null;
+let currentUserId = null;
+let knownPendingApplicationIds = null;
+let applicationRefreshTimer = null;
 
 const form = document.getElementById("studentForm");
 const age = form.elements.age_group;
@@ -392,7 +439,10 @@ async function loadStudentLessons(studentCourse) {
 
     const meta = document.createElement('p');
     meta.style.margin = '0 0 6px 0';
-    meta.textContent = 'Kwas: ' + lesson.course + (lesson.schedule_note ? ' | ' + lesson.schedule_note : '');
+    meta.textContent =
+      'Kwas: ' + lesson.course +
+      (lesson.teacher_name ? ' | Mallami: ' + lesson.teacher_name : '') +
+      (lesson.schedule_note ? ' | ' + lesson.schedule_note : '');
 
     box.append(title, meta);
 
@@ -418,15 +468,13 @@ async function studentLogout() {
 }
 
 async function staffLogin() {
-  const email = document.getElementById('staff-email').value;
+  const email = document.getElementById('staff-email').value.trim();
   const password = document.getElementById('staff-password').value;
   const msg = document.getElementById('staff-message');
 
   msg.textContent = 'Signing in...';
 
-  const { error } = await db.auth.signInWithPassword({
-    email, password
-  });
+  const { error } = await db.auth.signInWithPassword({ email, password });
 
   if (error) {
     msg.textContent = error.message;
@@ -439,15 +487,26 @@ async function staffLogin() {
 async function staffLogout() {
   await db.auth.signOut();
   currentStaffRole = null;
+  currentUserId = null;
+  knownPendingApplicationIds = null;
+  if (applicationRefreshTimer) {
+    clearInterval(applicationRefreshTimer);
+    applicationRefreshTimer = null;
+  }
   cancelLessonEdit();
+  document.getElementById('staff-lessons-list').textContent = '';
+  document.getElementById('application-list').textContent = '';
+  document.getElementById('student-list').textContent = '';
+  document.getElementById('teachers-list').textContent = '';
+  document.getElementById('application-notice').textContent = '';
+  document.getElementById('pending-count').textContent = '0';
   document.getElementById('staff-dashboard').style.display = 'none';
+  document.getElementById('founder-hire-section').style.display = 'none';
+  document.getElementById('admin-management-section').style.display = 'none';
+  document.getElementById('supervision-banner').style.display = 'none';
   document.getElementById('staff-login').style.display = 'block';
   document.getElementById('staff-message').textContent = 'Logged out.';
 }
-
-let currentStaffRole = null;
-let knownPendingApplicationIds = null;
-let applicationRefreshTimer = null;
 
 function startLessonEdit(lesson) {
   document.getElementById('lesson-edit-id').value = lesson.id;
@@ -470,42 +529,140 @@ function cancelLessonEdit() {
   document.getElementById('lesson-cancel-edit').style.display = 'none';
 }
 
+function configureDashboardByRole(role) {
+  const badge = document.getElementById('dashboard-role-badge');
+  const title = document.getElementById('dashboard-title');
+  const banner = document.getElementById('supervision-banner');
+  const hireSec = document.getElementById('founder-hire-section');
+  const adminSec = document.getElementById('admin-management-section');
+
+  badge.textContent = role + ' dashboard';
+  document.getElementById('staff-role').textContent = 'Matsayinka (Role): ' + role;
+
+  if (role === 'founder') {
+    title.textContent = 'Founder Dashboard — Cikakken Kulawa & Ɗaukar Malamai';
+    banner.style.display = 'block';
+    banner.textContent = 'Kana da cikakken ikon gudanarwa: ɗaukar sabbin malamai, amincewa/ƙin ɗalibai, da kula da dukkan darussa da ma\'aikata.';
+    hireSec.style.display = 'block';
+    adminSec.style.display = 'block';
+  } else if (role === 'admin') {
+    title.textContent = 'Admin Dashboard — Gudanar da Rajista & Darussa';
+    banner.style.display = 'block';
+    banner.textContent = 'Kana kula da rajistar ɗalibai, ɗaliban da aka yi wa rajista, da darussan malamai ƙarƙashin tsarin makaranta.';
+    hireSec.style.display = 'none';
+    adminSec.style.display = 'block';
+  } else {
+    title.textContent = 'Teacher (Mallami) Dashboard — Darussa & Online Class';
+    banner.style.display = 'block';
+    banner.textContent = 'Wannan shi ne dashboard ɗin Mallami. Duk darussa da ayyukanka suna ƙarƙashin kulawar Admin da Founder.';
+    hireSec.style.display = 'none';
+    adminSec.style.display = 'none';
+  }
+}
+
 async function loadStaffDashboard() {
   const { data: userData } = await db.auth.getUser();
-
   if (!userData.user) return;
+
+  currentUserId = userData.user.id;
 
   const { data: roleData, error: roleError } = await db
     .from('user_roles')
     .select('role')
     .eq('user_id', userData.user.id)
-    .single();
+    .maybeSingle();
 
-  if (roleError || !roleData ||
-    !['founder', 'admin'].includes(roleData.role)) {
+  const normalizedRole = roleData && roleData.role ? roleData.role.trim().toLowerCase() : null;
+
+  if (roleError || !normalizedRole || !['founder', 'admin', 'teacher'].includes(normalizedRole)) {
     document.getElementById('staff-message').textContent =
-      'Access denied: Founder or Admin only.';
+      'Access denied: Founder, Admin, or Teacher only.';
     await db.auth.signOut();
     return;
   }
 
-  currentStaffRole = roleData.role;
+  currentStaffRole = normalizedRole;
   document.getElementById('staff-login').style.display = 'none';
   document.getElementById('staff-dashboard').style.display = 'block';
-  document.getElementById('staff-role').textContent =
-    'Your role: ' + roleData.role;
+  document.getElementById('staff-message').textContent = '';
+
+  configureDashboardByRole(currentStaffRole);
 
   await loadStaffLessons();
-  await loadApplications();
-  await loadStudents();
 
-  if (applicationRefreshTimer) {
-    clearInterval(applicationRefreshTimer);
+  if (currentStaffRole === 'founder') {
+    await loadTeachers();
   }
 
-  applicationRefreshTimer = setInterval(() => {
-    loadApplications();
-  }, 20000);
+  if (['founder', 'admin'].includes(currentStaffRole)) {
+    await loadApplications();
+    await loadStudents();
+
+    if (applicationRefreshTimer) {
+      clearInterval(applicationRefreshTimer);
+    }
+
+    applicationRefreshTimer = setInterval(() => {
+      loadApplications();
+    }, 20000);
+  }
+}
+
+document.getElementById('hireTeacherForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  if (currentStaffRole !== 'founder') {
+    alert('Founder only.');
+    return;
+  }
+
+  const msg = document.getElementById('hire-teacher-message');
+  msg.textContent = 'Ana ɗaukar Mallami...';
+
+  const { error } = await db.rpc('hire_teacher', {
+    p_full_name: document.getElementById('teacher-name').value.trim(),
+    p_email: document.getElementById('teacher-email').value.trim(),
+    p_phone: document.getElementById('teacher-phone').value.trim() || null,
+    p_course: document.getElementById('teacher-course').value.trim()
+  });
+
+  if (error) {
+    msg.textContent = 'Kuskure: ' + error.message;
+  } else {
+    msg.textContent = 'An ɗauki sabon Mallami cikin nasara!';
+    e.target.reset();
+    await loadTeachers();
+  }
+});
+
+async function loadTeachers() {
+  const box = document.getElementById('teachers-list');
+  const { data, error } = await db
+    .from('teachers')
+    .select('*')
+    .order('created_at', { ascending: false });
+
+  if (error) {
+    box.textContent = 'Ba a iya ɗora jerin malamai ba: ' + error.message;
+    return;
+  }
+
+  if (!data || !data.length) {
+    box.textContent = 'Babu malamai da aka ɗauka a yanzu.';
+    return;
+  }
+
+  box.innerHTML = '';
+  data.forEach(t => {
+    const div = document.createElement('div');
+    div.className = 'lesson-box';
+    div.textContent =
+      t.full_name +
+      ' | Kwas: ' + t.course +
+      ' | Imel: ' + t.email +
+      (t.phone ? ' | Waya: ' + t.phone : '') +
+      ' | Matsayi: ' + t.status;
+    box.appendChild(div);
+  });
 }
 
 document.getElementById('lessonForm').addEventListener('submit', async (e) => {
@@ -559,46 +716,67 @@ async function loadStaffLessons() {
     return;
   }
 
-  if (!data || !data.length) {
+  const visibleLessons = currentStaffRole === 'teacher'
+    ? (data || []).filter(l => l.created_by === currentUserId)
+    : (data || []);
+
+  if (!visibleLessons.length) {
     box.textContent = 'Babu darussa a yanzu.';
     return;
   }
 
   box.innerHTML = '';
-  data.forEach(lesson => {
+  visibleLessons.forEach(lesson => {
     const row = document.createElement('div');
     row.className = 'lesson-box';
 
-    const info = document.createElement('div');
+    const info = document.createElement('p');
+    info.style.margin = '0 0 6px 0';
     info.textContent =
       lesson.title +
       ' (' + lesson.course + ')' +
-      (lesson.schedule_note ? ' — ' + lesson.schedule_note : '') +
-      (lesson.class_link ? ' — ' + lesson.class_link : '');
+      (lesson.teacher_name ? ' — Wanda ya ɗora: ' + lesson.teacher_name : '') +
+      (lesson.schedule_note ? ' — ' + lesson.schedule_note : '');
+
+    row.appendChild(info);
+
+    if (lesson.class_link) {
+      const link = document.createElement('a');
+      link.href = lesson.class_link;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.textContent = lesson.class_link;
+      link.style.display = 'block';
+      link.style.marginBottom = '8px';
+      row.appendChild(link);
+    }
 
     const editBtn = document.createElement('button');
     editBtn.type = 'button';
     editBtn.textContent = 'Gyara';
-    editBtn.style.marginTop = '8px';
     editBtn.onclick = () => startLessonEdit(lesson);
+    row.appendChild(editBtn);
 
-    const delBtn = document.createElement('button');
-    delBtn.type = 'button';
-    delBtn.textContent = 'Goge';
-    delBtn.style.marginTop = '8px';
-    delBtn.style.marginLeft = '10px';
-    delBtn.onclick = async () => {
-      if (!confirm('Goge wannan darasin?')) return;
-      const { error: delErr } = await db.from('lessons').delete().eq('id', lesson.id);
-      if (!delErr) await loadStaffLessons();
-    };
+    if (['founder', 'admin'].includes(currentStaffRole)) {
+      const delBtn = document.createElement('button');
+      delBtn.type = 'button';
+      delBtn.textContent = 'Goge';
+      delBtn.style.marginLeft = '10px';
+      delBtn.onclick = async () => {
+        if (!confirm('Goge wannan darasin?')) return;
+        const { error: delErr } = await db.from('lessons').delete().eq('id', lesson.id);
+        if (!delErr) await loadStaffLessons();
+      };
+      row.appendChild(delBtn);
+    }
 
-    row.append(info, editBtn, delBtn);
     box.appendChild(row);
   });
 }
 
 async function loadApplications() {
+  if (!['founder', 'admin'].includes(currentStaffRole)) return;
+
   const list = document.getElementById('application-list');
   list.textContent = 'Loading applications...';
 
@@ -671,8 +849,6 @@ async function loadApplications() {
 
     const approvals = document.createElement('div');
 
-    approvals.innerHTML = '';
-
     const history = document.createElement('p');
     history.textContent =
       'Admin: ' + (app.admin_approved_by
@@ -718,6 +894,8 @@ async function loadApplications() {
 }
 
 async function loadStudents() {
+  if (!['founder', 'admin'].includes(currentStaffRole)) return;
+
   const list = document.getElementById('student-list');
   list.textContent = 'Loading students...';
 
@@ -813,7 +991,9 @@ db.auth.getSession().then(async ({ data }) => {
     .eq('user_id', userData.user.id)
     .maybeSingle();
 
-  if (roleData && ['founder', 'admin'].includes(roleData.role)) {
+  const role = roleData && roleData.role ? roleData.role.trim().toLowerCase() : null;
+
+  if (role && ['founder', 'admin', 'teacher'].includes(role)) {
     await loadStaffDashboard();
   } else {
     await loadStudentDashboard();
