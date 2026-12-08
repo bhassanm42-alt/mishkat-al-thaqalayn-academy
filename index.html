@@ -40,6 +40,8 @@ h2{color:#073D32}
 .role-badge{display:inline-block;background:#073D32;color:#D4AF37;padding:4px 12px;border-radius:20px;font-size:13px;font-weight:bold;text-transform:uppercase}
 .supervision-note{background:#fff8e1;border-inline-start:4px solid #D4AF37;padding:10px 14px;border-radius:6px;margin:10px 0;font-size:14px}
 .search-input{width:100%;box-sizing:border-box;padding:10px 12px;margin:8px 0 12px;border:1px solid #bbb;border-radius:6px}
+.photo-upload-box{background:#fff;border:1px dashed #073D32;border-radius:8px;padding:12px;margin:6px 0 14px;text-align:center}
+.student-avatar{width:68px;height:68px;border-radius:50%;object-fit:cover;border:2px solid #D4AF37;background:#e8eeec}
 @media(max-width:600px){.hero h1{font-size:28px}nav a{display:inline-block}}
 </style>
 </head>
@@ -127,6 +129,13 @@ h2{color:#073D32}
   <p data-i18n="reg_desc">Registration is free for adults (18 and above) at Mishkat Al-Thaqalayn Academy.</p>
 
   <form id="studentForm">
+    <label data-i18n="lbl_student_photo">Ƙaramin Hoton Ɗalibi (Passport Photo - Max 2MB)</label><br>
+    <div class="photo-upload-box">
+      <img id="photo-preview" class="student-avatar" alt="Student Photo Preview" style="display:none;margin:0 auto 8px;">
+      <input id="student-photo-input" name="photo" type="file" accept="image/jpeg,image/png,image/webp" style="max-width:100%;">
+      <p style="margin:6px 0 0;font-size:12px;color:#555;" data-i18n="photo_hint">Zaɓi ƙaramin hoto mai haske (JPG ko PNG, bai wuce 2MB ba).</p>
+    </div>
+
     <label data-i18n="lbl_full_name">Full Name</label><br>
     <input name="full_name" required style="width:100%;padding:10px;margin:6px 0 14px;"><br>
 
@@ -204,6 +213,7 @@ h2{color:#073D32}
     </div>
     <span class="role-badge" data-i18n="stu_badge">Student Dashboard</span>
     <h3 data-i18n="stu_profile_heading">My Student Profile</h3>
+    <img id="my-student-photo" class="student-avatar" alt="My Student Photo" style="display:none;margin-bottom:10px;">
     <p><b data-i18n="stu_num_lbl">Student Number:</b> <span id="my-student-number"></span></p>
     <p><b data-i18n="stu_name_lbl">Full Name:</b> <span id="my-student-name"></span></p>
     <p><b data-i18n="stu_email_lbl">Email:</b> <span id="my-student-email"></span></p>
@@ -405,6 +415,10 @@ const I18N = {
     btn_whatsapp: "WhatsApp",
     reg_title: "Rajistar Ɗalibai (18 da sama)",
     reg_desc: "Rajista kyauta ce ga manya ('yan shekara 18 da sama) a Mishkat Al-Thaqalayn Academy.",
+    lbl_student_photo: "Ƙaramin Hoton Ɗalibi (Passport Photo - Max 2MB)",
+    photo_hint: "Zaɓi ƙaramin hoto mai haske (JPG ko PNG, bai wuce 2MB ba).",
+    photo_too_large: "Girman hoton ya wuce 2MB. Zaɓi ƙaramin hoto.",
+    photo_upload_err: "Ba a iya ɗora hoton ba: ",
     lbl_full_name: "Cikakken Suna (Full Name)",
     lbl_email_opt: "Imel (Email - ba dole ba)",
     lbl_phone: "Lambar Waya (Phone Number)",
@@ -556,6 +570,10 @@ const I18N = {
     btn_whatsapp: "WhatsApp",
     reg_title: "Student Registration (18 and above)",
     reg_desc: "Registration is free for adults (18 and above) at Mishkat Al-Thaqalayn Academy.",
+    lbl_student_photo: "Student Passport Photo (Max 2MB)",
+    photo_hint: "Select a clear small photo (JPG or PNG, max 2MB).",
+    photo_too_large: "Photo size exceeds 2MB. Please choose a smaller image.",
+    photo_upload_err: "Failed to upload photo: ",
     lbl_full_name: "Full Name",
     lbl_email_opt: "Email (optional)",
     lbl_phone: "Phone Number",
@@ -707,6 +725,10 @@ const I18N = {
     btn_whatsapp: "واتساب",
     reg_title: "تسجيل الطلاب (18 سنة فما فوق)",
     reg_desc: "التسجيل مجاني للكبار (18 سنة فما فوق) في أكاديمية مشكاة الثقلين.",
+    lbl_student_photo: "صورة شخصية صغيرة للطالب (بحد أقصى 2MB)",
+    photo_hint: "اختر صورة شخصية واضحة (JPG أو PNG، لا تتجاوز 2MB).",
+    photo_too_large: "حجم الصورة يتجاوز 2MB. يرجى اختيار صورة أصغر.",
+    photo_upload_err: "تعذر رفع الصورة: ",
     lbl_full_name: "الاسم الكامل",
     lbl_email_opt: "البريد الإلكتروني (اختياري)",
     lbl_phone: "رقم الهاتف",
@@ -1013,10 +1035,64 @@ async function loadAnnouncements(targetId, canDelete) {
 }
 
 const form = document.getElementById("studentForm");
+const photoInput = document.getElementById("student-photo-input");
+const photoPreview = document.getElementById("photo-preview");
+
+photoInput.addEventListener("change", () => {
+  const file = photoInput.files && photoInput.files[0];
+  const msg = document.getElementById("formMessage");
+  if (!file) {
+    photoPreview.style.display = "none";
+    photoPreview.removeAttribute("src");
+    return;
+  }
+  if (file.size > 2 * 1024 * 1024) {
+    msg.textContent = t("photo_too_large");
+    photoInput.value = "";
+    photoPreview.style.display = "none";
+    return;
+  }
+  msg.textContent = "";
+  const reader = new FileReader();
+  reader.onload = (ev) => {
+    photoPreview.src = ev.target.result;
+    photoPreview.style.display = "block";
+  };
+  reader.readAsDataURL(file);
+});
 
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
   const f = new FormData(form);
+  const msg = document.getElementById("formMessage");
+  msg.textContent = t('submitting_app');
+
+  let photoUrl = null;
+  const photoFile = photoInput.files && photoInput.files[0];
+
+  if (photoFile) {
+    if (photoFile.size > 2 * 1024 * 1024) {
+      msg.textContent = t("photo_too_large");
+      return;
+    }
+    const ext = (photoFile.name.split('.').pop() || 'jpg').toLowerCase();
+    const filePath = `applications/${Date.now()}_${Math.random().toString(36).slice(2, 8)}.${ext}`;
+
+    const { error: uploadErr } = await db.storage
+      .from('student-photos')
+      .upload(filePath, photoFile, { contentType: photoFile.type, upsert: false });
+
+    if (uploadErr) {
+      msg.textContent = t('photo_upload_err') + uploadErr.message;
+      return;
+    }
+
+    const { data: pubData } = db.storage
+      .from('student-photos')
+      .getPublicUrl(filePath);
+
+    photoUrl = pubData ? pubData.publicUrl : null;
+  }
 
   const payload = {
     full_name: f.get("full_name"),
@@ -1029,11 +1105,9 @@ form.addEventListener("submit", async (event) => {
     guardian_name: null,
     guardian_phone: null,
     guardian_consent: false,
-    message: f.get("message") || null
+    message: f.get("message") || null,
+    photo_url: photoUrl
   };
-
-  const msg = document.getElementById("formMessage");
-  msg.textContent = t('submitting_app');
 
   const { error } = await db.from("student_applications").insert([payload]);
 
@@ -1042,6 +1116,8 @@ form.addEventListener("submit", async (event) => {
   } else {
     msg.textContent = t('app_success');
     form.reset();
+    photoPreview.style.display = "none";
+    photoPreview.removeAttribute("src");
   }
 });
 
@@ -1116,6 +1192,14 @@ async function loadStudentDashboard() {
 
   document.getElementById('student-login').style.display = 'none';
   document.getElementById('student-dashboard').style.display = 'block';
+
+  const stuPhotoEl = document.getElementById('my-student-photo');
+  if (student.photo_url) {
+    stuPhotoEl.src = student.photo_url;
+    stuPhotoEl.style.display = 'block';
+  } else {
+    stuPhotoEl.style.display = 'none';
+  }
 
   document.getElementById('my-student-number').textContent =
     student.student_number || student.student_id || t('stu_not_assigned');
@@ -1608,7 +1692,7 @@ async function loadApplications() {
 
   const { data, error } = await db
     .from('student_applications')
-    .select('id, full_name, email, course, country, status, admin_approved_by, admin_approved_at, founder_approved_by, founder_approved_at, created_at')
+    .select('id, full_name, email, course, country, photo_url, status, admin_approved_by, admin_approved_at, founder_approved_by, founder_approved_at, created_at')
     .order('created_at', { ascending: false });
 
   if (error) {
@@ -1661,6 +1745,15 @@ async function loadApplications() {
     const item = document.createElement('div');
     item.style.cssText =
       'padding:14px;margin:12px 0;border:1px solid #ddd;border-radius:8px;';
+
+    if (app.photo_url) {
+      const avatar = document.createElement('img');
+      avatar.src = app.photo_url;
+      avatar.alt = app.full_name || 'Student Photo';
+      avatar.className = 'student-avatar';
+      avatar.style.marginBottom = '8px';
+      item.appendChild(avatar);
+    }
 
     const title = document.createElement('h3');
     title.textContent = app.full_name || t('unnamed_applicant');
@@ -1731,7 +1824,7 @@ async function loadStudents() {
 
   const { data, error } = await db
     .from('students')
-    .select('student_id, full_name, email, phone, country, course, admitted_at, status')
+    .select('student_id, full_name, email, phone, country, course, photo_url, admitted_at, status')
     .order('admitted_at', { ascending: false });
 
   if (error) {
@@ -1770,6 +1863,16 @@ function renderStudents() {
     item.style.border = '1px solid #ccc';
     item.style.padding = '12px';
     item.style.marginBottom = '10px';
+    item.style.borderRadius = '8px';
+
+    if (student.photo_url) {
+      const avatar = document.createElement('img');
+      avatar.src = student.photo_url;
+      avatar.alt = student.full_name || 'Student Photo';
+      avatar.className = 'student-avatar';
+      avatar.style.marginBottom = '8px';
+      item.appendChild(avatar);
+    }
 
     const admittedStr = formatDate(student.admitted_at, false);
     const fields = [
