@@ -474,7 +474,7 @@ approvals.append(history, officerHistory, founderHistory);
 
   const { data, error } = await db
     .from('students')
-    .select('student_id, full_name, email, phone, country, "Course", admitted_at, status')
+    .select('student_id, full_name, email, phone, country, course, admitted_at, status')
     .order('admitted_at', { ascending: false });
 
   if (error) {
@@ -498,7 +498,7 @@ approvals.append(history, officerHistory, founderHistory);
     const fields = [
       ['Name', student.full_name],
       ['Student ID', student.student_id],
-      ['Course', student.Course],
+      ['Course', student.course],
       ['Email', student.email],
       ['Phone', student.phone],
       ['Country', student.country],
