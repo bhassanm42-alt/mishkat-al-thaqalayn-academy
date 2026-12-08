@@ -173,7 +173,7 @@ form.addEventListener("submit", async (event) => {
 <!-- MISHKAT AL-THAQALAYN ACADEMY: STAFF DASHBOARD -->
 
 <section id="staff-panel" style="max-width:700px;margin:40px auto;padding:20px;border:1px solid #ccc;border-radius:12px;">
-  <h2>Staff Login</h2>
+<h2>Founder / Admin Login</h2>
 
   <div id="staff-login">
     <input id="staff-email" type="email" placeholder="Staff email" style="display:block;width:100%;padding:12px;margin:10px 0;">
@@ -238,7 +238,7 @@ async function loadStaffDashboard() {
   if (roleError || !roleData ||
     !['founder', 'admin'].includes(roleData.role)) {
     document.getElementById('staff-message').textContent =
-      'Access denied: Staff account only.';
+      'Access denied: Founder or Admin only.';
     await db.auth.signOut();
     return;
   }
@@ -346,46 +346,7 @@ approvals.append(history, officerHistory, founderHistory);
     list.appendChild(item);
   });
 }
-async function loadStudents() {
-  const list = document.getElementById('student-list');
-  list.textContent = 'Loading students...';
 
-  const { data, error } = await db
-    .from('students')
-    .select('student_id, full_name, email, phone, country, course, admitted_at, status')
-    .order('admitted_at', { ascending: false });
-
-  if (error) {
-    list.textContent = error.message;
-    return;
-  }
-
-  list.innerHTML = '';
-
-  if (!data || data.length === 0) {
-    list.textContent = 'No registered students yet.';
-    return;
-  }
-
-  data.forEach(student => {
-    const item = document.createElement('div');
-    item.style.border = '1px solid #ccc';
-    item.style.padding = '12px';
-    item.style.marginBottom = '10px';
-
-    item.innerHTML = `
-      <h4>${student.full_name}</h4>
-      <p>Student ID: ${student.student_id}</p>
-      <p>Course: ${student.course || 'Not specified'}</p>
-      <p>Email: ${student.email || 'Not provided'}</p>
-      <p>Country: ${student.country || 'Not specified'}</p>
-      <p>Status: ${student.status}</p>
-      <p>Admission Date: ${new Date(student.admitted_at).toLocaleDateString()}</p>
-    `;
-
-    list.appendChild(item);
-  });
-}
   async function loadStudents() {
   const list = document.getElementById('student-list');
   list.textContent = 'Loading students...';
