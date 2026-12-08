@@ -96,7 +96,7 @@ h2{color:#073D32}
 <h2>Student Portal</h2>
 <p data-i18n="portal_student_desc">Wurin ɗalibai don samun darussa da bayanan karatu.</p>
 <h2>Teacher Portal (Malamai)</h2>
-<p data-i18n="portal_teacher_desc">Wurin malamai don gudanar da darussa ƙarƙashin kulawar Admin da Founder.</p>
+<p data-i18n="portal_teacher_desc">Wurin malamai don gudanar da darussa kai tsaye matuƙar suna active.</p>
 <h2>Admin &amp; Founder Dashboard</h2>
 <p data-i18n="portal_admin_desc">Wurin gudanar da makaranta, ɗaukar malamai, da tantance ɗalibai.</p>
 </section>
@@ -291,10 +291,10 @@ h2{color:#073D32}
     </div>
     <div id="staff-announcements-list">Ana ɗora sanarwa...</div>
 
-    <!-- 1. FOUNDER ONLY: DAUKAR SABON MALLAMI -->
-    <div id="founder-hire-section" style="display:none;background:#f5f7f6;padding:16px;border-radius:10px;margin-top:16px;border:1px solid #D4AF37;">
-      <h3 style="margin-top:0;" data-i18n="hire_heading">Ɗaukar Sabon Mallami (Founder Control)</h3>
-      <p style="font-size:14px;" data-i18n="hire_desc">Saka bayanan sabon Mallami domin ba shi matsayin teacher ƙarƙashin kulawar Admin da Founder.</p>
+    <!-- 1. FOUNDER & ADMIN: DAUKAR SABON MALLAMI -->
+    <div id="staff-hire-section" style="display:none;background:#f5f7f6;padding:16px;border-radius:10px;margin-top:16px;border:1px solid #D4AF37;">
+      <h3 style="margin-top:0;" data-i18n="hire_heading">Ɗaukar Sabon Mallami (Founder &amp; Admin Control)</h3>
+      <p style="font-size:14px;" data-i18n="hire_desc">Saka bayanan sabon Mallami domin ba shi matsayin teacher kai tsaye (Founder da Admin na da wannan dama).</p>
       <form id="hireTeacherForm">
         <label data-i18n="lbl_teacher_name">Sunan Mallami (Full Name)</label><br>
         <input id="teacher-name" required placeholder="Misali: Malam Yusuf Hassan" style="width:100%;padding:10px;margin:6px 0 12px;"><br>
@@ -317,9 +317,10 @@ h2{color:#073D32}
       <div id="teachers-list">Ana ɗora malamai...</div>
     </div>
 
-    <!-- 2. MALLAMI / ADMIN / FOUNDER: SAKA & GYARA DARASSA / ONLINE CLASS -->
+    <!-- 2. ACTIVE MALLAMI / ADMIN / FOUNDER: SAKA & GYARA DARASSA / ONLINE CLASS -->
     <hr>
     <h3 id="lesson-form-heading" data-i18n="lesson_form_new">Saka Sabon Darasi / Link na Online Class</h3>
+    <div id="teacher-status-note" class="supervision-note" style="display:none;"></div>
     <form id="lessonForm">
       <input type="hidden" id="lesson-edit-id">
 
@@ -395,7 +396,7 @@ const I18N = {
     adm_title: "Shiga Makaranta",
     adm_desc: "Rajista kyauta ce ga 'yan shekara 18 da sama. Cike fom ɗin rajista a ƙasa domin neman shiga.",
     portal_student_desc: "Wurin ɗalibai don samun darussa da bayanan karatu.",
-    portal_teacher_desc: "Wurin malamai don gudanar da darussa ƙarƙashin kulawar Admin da Founder.",
+    portal_teacher_desc: "Wurin malamai don gudanar da darussa kai tsaye matuƙar suna active.",
     portal_admin_desc: "Wurin gudanar da makaranta, ɗaukar malamai, da tantance ɗalibai.",
     contact_title: "Tuntuɓe Mu",
     contact_sub: "Don tuntuɓar makaranta kan rajista ko tallafin ɗalibai (18+):",
@@ -442,8 +443,8 @@ const I18N = {
     staff_login_title: "Shiga na Mallami / Admin / Founder",
     staff_login_sub: "Shiga da asusun ma'aikaci (Mallami, Admin, ko Founder).",
     staff_portal_sub: "مشكاة الثقلين — Dashboard na Gudanarwa",
-    hire_heading: "Ɗaukar Sabon Mallami (Founder Control)",
-    hire_desc: "Saka bayanan sabon Mallami domin ba shi matsayin teacher ƙarƙashin kulawar Admin da Founder.",
+    hire_heading: "Ɗaukar Sabon Mallami (Founder & Admin)",
+    hire_desc: "Saka bayanan sabon Mallami domin ba shi matsayin teacher kai tsaye (Founder da Admin na da wannan dama).",
     lbl_teacher_name: "Sunan Mallami (Full Name)",
     lbl_teacher_email: "Imel ɗin Mallami (Email)",
     lbl_teacher_phone: "Lambar Waya (Phone - ba dole ba)",
@@ -459,6 +460,8 @@ const I18N = {
     btn_send_lesson: "Aika Darasi",
     btn_update_lesson: "Sabunta Darasi",
     btn_cancel_edit: "Soke Gyara",
+    teacher_active_note: "Matsayinka ACTIVE ne: kana iya saka darasi kai tsaye ba tare da jira ba.",
+    teacher_suspended_note: "An dakatar da asusun Mallami (SUSPENDED). Ba za ka iya saka sabon darasi ba har sai an maido da shi active.",
     apps_heading: "Rajistar Ɗalibai (Student Applications)",
     new_apps_lbl: "Sabbin Rajista:",
     reg_students_heading: "Ɗaliban da Aka Yi Wa Rajista (Registered Students)",
@@ -470,10 +473,10 @@ const I18N = {
     role_prefix: "Matsayinka (Role): ",
     founder_title: "Founder Dashboard — Cikakken Kulawa & Ɗaukar Malamai",
     founder_banner: "Kana da cikakken ikon gudanarwa: ɗaukar sabbin malamai, sarrafa matsayinsu, amincewa/ƙin ɗalibai, da kula da dukkan darussa.",
-    admin_title: "Admin Dashboard — Gudanar da Rajista & Darussa",
-    admin_banner: "Kana kula da rajistar ɗalibai, ɗaliban da aka yi wa rajista, da darussan malamai ƙarƙashin tsarin makaranta.",
+    admin_title: "Admin Dashboard — Ɗaukar Malamai, Rajista & Darussa",
+    admin_banner: "Kana da damar ɗaukar sabbin malamai, kula da rajistar ɗalibai, ɗaliban da aka yi wa rajista, da darussa.",
     teacher_title: "Teacher (Mallami) Dashboard — Darussa & Online Class",
-    teacher_banner: "Wannan shi ne dashboard ɗin Mallami. Duk darussa da ayyukanka suna ƙarƙashin kulawar Admin da Founder.",
+    teacher_banner: "Wannan shi ne dashboard ɗin Mallami. Matuƙar kana active, kana iya saka darasi kai tsaye.",
     join_class_btn: "Shiga Online Class / Buɗe Darasi",
     edit_btn: "Gyara",
     delete_btn: "Goge",
@@ -504,7 +507,7 @@ const I18N = {
     adm_title: "Join the Academy",
     adm_desc: "Registration is free for adults aged 18 and above. Fill out the application form below to apply.",
     portal_student_desc: "Student portal to access lessons and study records.",
-    portal_teacher_desc: "Teacher portal to manage lessons under Admin and Founder supervision.",
+    portal_teacher_desc: "Teacher portal to publish lessons directly while active.",
     portal_admin_desc: "Management dashboard to hire teachers, review applications, and supervise classes.",
     contact_title: "Contact Us",
     contact_sub: "Contact the academy for admission inquiries or student support (18+):",
@@ -551,8 +554,8 @@ const I18N = {
     staff_login_title: "Teacher / Admin / Founder Login",
     staff_login_sub: "Sign in with your staff account (Teacher, Admin, or Founder).",
     staff_portal_sub: "مشكاة الثقلين — Management Dashboard",
-    hire_heading: "Hire New Teacher (Founder Control)",
-    hire_desc: "Enter the new teacher's details to assign the teacher role under Admin and Founder supervision.",
+    hire_heading: "Hire New Teacher (Founder & Admin)",
+    hire_desc: "Enter the new teacher's details to assign the teacher role directly (available to both Founder and Admin).",
     lbl_teacher_name: "Teacher Full Name",
     lbl_teacher_email: "Teacher Email",
     lbl_teacher_phone: "Phone Number (optional)",
@@ -568,6 +571,8 @@ const I18N = {
     btn_send_lesson: "Publish Lesson",
     btn_update_lesson: "Update Lesson",
     btn_cancel_edit: "Cancel Edit",
+    teacher_active_note: "Your status is ACTIVE: you can publish lessons directly.",
+    teacher_suspended_note: "Your teacher account is SUSPENDED. You cannot publish new lessons until reactivated.",
     apps_heading: "Student Applications",
     new_apps_lbl: "New Applications:",
     reg_students_heading: "Registered Students",
@@ -579,10 +584,10 @@ const I18N = {
     role_prefix: "Your Role: ",
     founder_title: "Founder Dashboard — Full Control & Teacher Recruitment",
     founder_banner: "You have full authority: hire and manage teachers, approve or reject student applications, and oversee all lessons.",
-    admin_title: "Admin Dashboard — Admissions & Lesson Management",
-    admin_banner: "You manage student applications, registered students, and academy lessons.",
+    admin_title: "Admin Dashboard — Hire Teachers, Admissions & Lessons",
+    admin_banner: "You can hire teachers, manage student applications, view registered students, and manage lessons.",
     teacher_title: "Teacher Dashboard — Lessons & Online Classes",
-    teacher_banner: "This is the Teacher dashboard. All lessons and activities are supervised by Admin and Founder.",
+    teacher_banner: "This is the Teacher dashboard. As long as your account is active, you can publish lessons directly.",
     join_class_btn: "Join Online Class / Open Lesson",
     edit_btn: "Edit",
     delete_btn: "Delete",
@@ -613,7 +618,7 @@ const I18N = {
     adm_title: "الالتحاق بالأكاديمية",
     adm_desc: "التسجيل مجاني لمن أعمارهم 18 سنة فما فوق. يرجى تعبئة استمارة التسجيل أدناه.",
     portal_student_desc: "بوابة الطلاب لمتابعة الدروس والبيانات الدراسية.",
-    portal_teacher_desc: "بوابة الأساتذة لإدارة الدروس تحت إشراف الإدارة والمؤسس.",
+    portal_teacher_desc: "بوابة الأساتذة لنشر الدروس مباشرة طالما الحساب نشط.",
     portal_admin_desc: "لوحة الإدارة والمؤسس لتعيين الأساتذة ومراجعة طلبات الطلاب.",
     contact_title: "تواصل معنا",
     contact_sub: "للتواصل مع الأكاديمية بشأن التسجيل أو دعم الطلاب (18+):",
@@ -660,8 +665,8 @@ const I18N = {
     staff_login_title: "دخول الأستاذ / الإدارة / المؤسس",
     staff_login_sub: "سجّل الدخول بحساب الهيئة الإدارية أو التعليمية.",
     staff_portal_sub: "مشكاة الثقلين — لوحة الإدارة",
-    hire_heading: "تعيين أستاذ جديد (صلاحية المؤسس)",
-    hire_desc: "أدخل بيانات الأستاذ الجديد لمنحه صلاحية التدريس تحت إشراف الإدارة والمؤسس.",
+    hire_heading: "تعيين أستاذ جديد (المؤسس والإدارة)",
+    hire_desc: "أدخل بيانات الأستاذ الجديد لمنحه صلاحية التدريس مباشرة (متاح للمؤسس والإدارة).",
     lbl_teacher_name: "اسم الأستاذ الكامل",
     lbl_teacher_email: "البريد الإلكتروني للأستاذ",
     lbl_teacher_phone: "رقم الهاتف (اختياري)",
@@ -677,6 +682,8 @@ const I18N = {
     btn_send_lesson: "نشر الدرس",
     btn_update_lesson: "تحديث الدرس",
     btn_cancel_edit: "إلغاء التعديل",
+    teacher_active_note: "حالتك نشطة (ACTIVE): يمكنك نشر الدروس مباشرة.",
+    teacher_suspended_note: "حساب الأستاذ موقوف (SUSPENDED). لا يمكنك نشر دروس جديدة حتى يتم تفعيله.",
     apps_heading: "طلبات تسجيل الطلاب",
     new_apps_lbl: "الطلبات الجديدة:",
     reg_students_heading: "الطلاب المقبولون والمسجلون",
@@ -688,10 +695,10 @@ const I18N = {
     role_prefix: "الصلاحية: ",
     founder_title: "لوحة تحكم المؤسس — الإدارة الكاملة وتعيين الأساتذة",
     founder_banner: "لديك الصلاحية الكاملة: تعيين وإدارة الأساتذة، قبول أو رفض طلبات الطلاب، والإشراف على جميع الدروس.",
-    admin_title: "لوحة تحكم الإدارة — القبول ومتابعة الدروس",
-    admin_banner: "تتولى إدارة طلبات التسجيل، وبيانات الطلاب المسجلين، ومتابعة الدروس.",
+    admin_title: "لوحة تحكم الإدارة — تعيين الأساتذة والقبول والدروس",
+    admin_banner: "يمكنك تعيين الأساتذة، وإدارة طلبات التسجيل، وعرض الطلاب المسجلين، ومتابعة الدروس.",
     teacher_title: "لوحة تحكم الأستاذ — الدروس والفصول المباشرة",
-    teacher_banner: "هذه لوحة تحكم الأستاذ. جميع الدروس والأنشطة تخضع لإشراف الإدارة والمؤسس.",
+    teacher_banner: "هذه لوحة تحكم الأستاذ. طالما حسابك نشط يمكنك نشر الدروس مباشرة.",
     join_class_btn: "دخول الفصل المباشر / فتح الدرس",
     edit_btn: "تعديل",
     delete_btn: "حذف",
@@ -704,11 +711,22 @@ const I18N = {
 
 let currentLang = localStorage.getItem('mishkat_lang') || 'ha';
 let currentStaffRole = null;
+let currentTeacherStatus = 'active';
 let currentUserId = null;
 let knownPendingApplicationIds = null;
 let applicationRefreshTimer = null;
 let loadedTeachers = [];
 let loadedStudents = [];
+
+function canManageTeachers() {
+  return ['founder', 'admin'].includes(currentStaffRole);
+}
+
+function canPublishLessons() {
+  if (['founder', 'admin'].includes(currentStaffRole)) return true;
+  if (currentStaffRole === 'teacher') return currentTeacherStatus !== 'suspended';
+  return false;
+}
 
 function t(key) {
   return (I18N[currentLang] && I18N[currentLang][key]) || I18N.ha[key] || key;
@@ -1047,6 +1065,7 @@ async function staffLogin() {
 async function staffLogout() {
   await db.auth.signOut();
   currentStaffRole = null;
+  currentTeacherStatus = 'active';
   currentUserId = null;
   knownPendingApplicationIds = null;
   loadedTeachers = [];
@@ -1067,9 +1086,11 @@ async function staffLogout() {
   document.getElementById('application-notice').textContent = '';
   document.getElementById('pending-count').textContent = '0';
   document.getElementById('staff-dashboard').style.display = 'none';
-  document.getElementById('founder-hire-section').style.display = 'none';
+  document.getElementById('staff-hire-section').style.display = 'none';
   document.getElementById('admin-management-section').style.display = 'none';
   document.getElementById('supervision-banner').style.display = 'none';
+  document.getElementById('teacher-status-note').style.display = 'none';
+  document.getElementById('lesson-submit-btn').disabled = false;
   document.getElementById('staff-login').style.display = 'block';
   document.getElementById('staff-message').textContent = 'Logged out.';
 }
@@ -1099,9 +1120,11 @@ function configureDashboardByRole(role) {
   const badge = document.getElementById('dashboard-role-badge');
   const title = document.getElementById('dashboard-title');
   const banner = document.getElementById('supervision-banner');
-  const hireSec = document.getElementById('founder-hire-section');
+  const hireSec = document.getElementById('staff-hire-section');
   const adminSec = document.getElementById('admin-management-section');
   const annFormWrap = document.getElementById('staff-announcement-form-wrap');
+  const teacherNote = document.getElementById('teacher-status-note');
+  const submitLessonBtn = document.getElementById('lesson-submit-btn');
 
   badge.textContent = role + ' dashboard';
   document.getElementById('staff-role').textContent = t('role_prefix') + role;
@@ -1113,18 +1136,44 @@ function configureDashboardByRole(role) {
     banner.textContent = t('founder_banner');
     hireSec.style.display = 'block';
     adminSec.style.display = 'block';
+    teacherNote.style.display = 'none';
+    submitLessonBtn.disabled = false;
   } else if (role === 'admin') {
     title.textContent = t('admin_title');
     banner.style.display = 'block';
     banner.textContent = t('admin_banner');
-    hireSec.style.display = 'none';
+    hireSec.style.display = 'block';
     adminSec.style.display = 'block';
+    teacherNote.style.display = 'none';
+    submitLessonBtn.disabled = false;
   } else {
     title.textContent = t('teacher_title');
     banner.style.display = 'block';
     banner.textContent = t('teacher_banner');
     hireSec.style.display = 'none';
     adminSec.style.display = 'none';
+    teacherNote.style.display = 'block';
+    if (currentTeacherStatus === 'suspended') {
+      teacherNote.textContent = t('teacher_suspended_note');
+      submitLessonBtn.disabled = true;
+    } else {
+      teacherNote.textContent = t('teacher_active_note');
+      submitLessonBtn.disabled = false;
+    }
+  }
+}
+
+async function fetchCurrentTeacherStatus(user) {
+  currentTeacherStatus = 'active';
+  if (currentStaffRole !== 'teacher' || !user) return;
+
+  let query = db.from('teachers').select('status').limit(1);
+  if (user.email) {
+    query = db.from('teachers').select('status').ilike('email', user.email).limit(1);
+  }
+  const { data } = await query.maybeSingle();
+  if (data && data.status) {
+    currentTeacherStatus = data.status.trim().toLowerCase();
   }
 }
 
@@ -1150,6 +1199,8 @@ async function loadStaffDashboard() {
   }
 
   currentStaffRole = normalizedRole;
+  await fetchCurrentTeacherStatus(userData.user);
+
   document.getElementById('staff-login').style.display = 'none';
   document.getElementById('staff-dashboard').style.display = 'block';
   document.getElementById('staff-message').textContent = '';
@@ -1159,7 +1210,7 @@ async function loadStaffDashboard() {
   await loadAnnouncements('staff-announcements-list', true);
   await loadStaffLessons();
 
-  if (currentStaffRole === 'founder') {
+  if (canManageTeachers()) {
     await loadTeachers();
   }
 
@@ -1179,8 +1230,8 @@ async function loadStaffDashboard() {
 
 document.getElementById('hireTeacherForm').addEventListener('submit', async (e) => {
   e.preventDefault();
-  if (currentStaffRole !== 'founder') {
-    alert('Founder only.');
+  if (!canManageTeachers()) {
+    alert('Founder or Admin only.');
     return;
   }
 
@@ -1253,7 +1304,7 @@ function renderTeachers() {
       ' | Status: ' + tc.status;
     div.appendChild(info);
 
-    if (currentStaffRole === 'founder') {
+    if (canManageTeachers()) {
       const nextStatus = tc.status === 'suspended' ? 'active' : 'suspended';
       const statusBtn = document.createElement('button');
       statusBtn.type = 'button';
@@ -1267,8 +1318,8 @@ function renderTeachers() {
 }
 
 async function changeTeacherStatus(teacherId, newStatus) {
-  if (currentStaffRole !== 'founder') {
-    alert('Founder only.');
+  if (!canManageTeachers()) {
+    alert('Founder or Admin only.');
     return;
   }
 
@@ -1289,6 +1340,11 @@ async function changeTeacherStatus(teacherId, newStatus) {
 
 document.getElementById('lessonForm').addEventListener('submit', async (e) => {
   e.preventDefault();
+  if (!canPublishLessons()) {
+    document.getElementById('lesson-message').textContent = t('teacher_suspended_note');
+    return;
+  }
+
   const msg = document.getElementById('lesson-message');
   const editId = document.getElementById('lesson-edit-id').value.trim();
 
@@ -1376,6 +1432,7 @@ async function loadStaffLessons() {
     const editBtn = document.createElement('button');
     editBtn.type = 'button';
     editBtn.textContent = t('edit_btn');
+    editBtn.disabled = !canPublishLessons();
     editBtn.onclick = () => startLessonEdit(lesson);
     row.appendChild(editBtn);
 
