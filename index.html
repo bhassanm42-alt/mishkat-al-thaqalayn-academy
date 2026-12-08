@@ -168,16 +168,18 @@ h2{color:#073D32}
   <div id="staff-login">
     <input id="staff-email" type="email" placeholder="Staff email" style="display:block;width:100%;padding:12px;margin:10px 0;">
     <input id="staff-password" type="password" placeholder="Password" style="display:block;width:100%;padding:12px;margin:10px 0;">
-    <button onclick="staffLogin()" style="padding:12px 20px;">Login</button>
+    <button type="button" onclick="staffLogin()" style="padding:12px 20px;">Login</button>
   </div>
 
   <div id="staff-dashboard" style="display:none;text-align:left;">
     <p id="staff-role"></p>
-    <button onclick="staffLogout()">Logout</button>
+    <button type="button" onclick="staffLogout()">Logout</button>
 
     <hr>
-    <h3>Saka Sabon Darasi / Link na Online Class</h3>
+    <h3 id="lesson-form-heading">Saka Sabon Darasi / Link na Online Class</h3>
     <form id="lessonForm">
+      <input type="hidden" id="lesson-edit-id">
+
       <label>Taken Darasi / Maudu'i</label><br>
       <input id="lesson-title" required placeholder="Misali: Darasi na 1 - Tauhidi" style="width:100%;padding:10px;margin:6px 0 12px;"><br>
 
@@ -190,7 +192,8 @@ h2{color:#073D32}
       <label>Bayani ko Lokacin Karatu (optional)</label><br>
       <input id="lesson-note" placeholder="Misali: Lahadi 8:00 na dare" style="width:100%;padding:10px;margin:6px 0 12px;"><br>
 
-      <button type="submit" class="action-btn">Aika Darasi</button>
+      <button type="submit" id="lesson-submit-btn" class="action-btn">Aika Darasi</button>
+      <button type="button" id="lesson-cancel-edit" onclick="cancelLessonEdit()" style="display:none;margin-left:8px;padding:10px 14px;border-radius:6px;cursor:pointer;">Soke Gyara</button>
       <p id="lesson-message"></p>
     </form>
 
@@ -436,6 +439,7 @@ async function staffLogin() {
 async function staffLogout() {
   await db.auth.signOut();
   currentStaffRole = null;
+  cancelLessonEdit();
   document.getElementById('staff-dashboard').style.display = 'none';
   document.getElementById('staff-login').style.display = 'block';
   document.getElementById('staff-message').textContent = 'Logged out.';
@@ -444,6 +448,27 @@ async function staffLogout() {
 let currentStaffRole = null;
 let knownPendingApplicationIds = null;
 let applicationRefreshTimer = null;
+
+function startLessonEdit(lesson) {
+  document.getElementById('lesson-edit-id').value = lesson.id;
+  document.getElementById('lesson-title').value = lesson.title || '';
+  document.getElementById('lesson-course').value = lesson.course || '';
+  document.getElementById('lesson-link').value = lesson.class_link || '';
+  document.getElementById('lesson-note').value = lesson.schedule_note || '';
+  document.getElementById('lesson-form-heading').textContent = 'Gyara Darasi';
+  document.getElementById('lesson-submit-btn').textContent = 'Sabunta Darasi';
+  document.getElementById('lesson-cancel-edit').style.display = 'inline-block';
+  document.getElementById('lesson-message').textContent = '';
+  document.getElementById('lesson-title').focus();
+}
+
+function cancelLessonEdit() {
+  document.getElementById('lesson-edit-id').value = '';
+  document.getElementById('lessonForm').reset();
+  document.getElementById('lesson-form-heading').textContent = 'Saka Sabon Darasi / Link na Online Class';
+  document.getElementById('lesson-submit-btn').textContent = 'Aika Darasi';
+  document.getElementById('lesson-cancel-edit').style.display = 'none';
+}
 
 async function loadStaffDashboard() {
   const { data: userData } = await db.auth.getUser();
@@ -486,6 +511,7 @@ async function loadStaffDashboard() {
 document.getElementById('lessonForm').addEventListener('submit', async (e) => {
   e.preventDefault();
   const msg = document.getElementById('lesson-message');
+  const editId = document.getElementById('lesson-edit-id').value.trim();
 
   const payload = {
     title: document.getElementById('lesson-title').value.trim(),
@@ -494,19 +520,29 @@ document.getElementById('lessonForm').addEventListener('submit', async (e) => {
     schedule_note: document.getElementById('lesson-note').value.trim() || null
   };
 
-  msg.textContent = 'Ana aikawa...';
-  const { error } = await db.rpc('add_lesson', {
-    p_title: payload.title,
-    p_course: payload.course,
-    p_class_link: payload.class_link,
-    p_schedule_note: payload.schedule_note
-  });
+  msg.textContent = editId ? 'Ana sabuntawa...' : 'Ana aikawa...';
 
-  if (error) {
-    msg.textContent = 'Kuskure: ' + error.message;
+  const result = editId
+    ? await db.rpc('update_lesson', {
+        p_lesson_id: editId,
+        p_title: payload.title,
+        p_course: payload.course,
+        p_class_link: payload.class_link,
+        p_schedule_note: payload.schedule_note
+      })
+    : await db.rpc('add_lesson', {
+        p_title: payload.title,
+        p_course: payload.course,
+        p_class_link: payload.class_link,
+        p_schedule_note: payload.schedule_note
+      });
+
+  if (result.error) {
+    msg.textContent = 'Kuskure: ' + result.error.message;
   } else {
-    msg.textContent = 'An ɗora darasi cikin nasara!';
-    e.target.reset();
+    const doneText = editId ? 'An sabunta darasi cikin nasara!' : 'An ɗora darasi cikin nasara!';
+    cancelLessonEdit();
+    msg.textContent = doneText;
     await loadStaffLessons();
   }
 });
@@ -532,10 +568,24 @@ async function loadStaffLessons() {
   data.forEach(lesson => {
     const row = document.createElement('div');
     row.className = 'lesson-box';
-    row.textContent = lesson.title + ' (' + lesson.course + ')' + (lesson.class_link ? ' — ' + lesson.class_link : '');
+
+    const info = document.createElement('div');
+    info.textContent =
+      lesson.title +
+      ' (' + lesson.course + ')' +
+      (lesson.schedule_note ? ' — ' + lesson.schedule_note : '') +
+      (lesson.class_link ? ' — ' + lesson.class_link : '');
+
+    const editBtn = document.createElement('button');
+    editBtn.type = 'button';
+    editBtn.textContent = 'Gyara';
+    editBtn.style.marginTop = '8px';
+    editBtn.onclick = () => startLessonEdit(lesson);
 
     const delBtn = document.createElement('button');
+    delBtn.type = 'button';
     delBtn.textContent = 'Goge';
+    delBtn.style.marginTop = '8px';
     delBtn.style.marginLeft = '10px';
     delBtn.onclick = async () => {
       if (!confirm('Goge wannan darasin?')) return;
@@ -543,7 +593,7 @@ async function loadStaffLessons() {
       if (!delErr) await loadStaffLessons();
     };
 
-    row.appendChild(delBtn);
+    row.append(info, editBtn, delBtn);
     box.appendChild(row);
   });
 }
@@ -649,11 +699,13 @@ async function loadApplications() {
       ['founder', 'admin'].includes(currentStaffRole)
     ) {
       const button = document.createElement('button');
+      button.type = 'button';
       button.textContent = 'Approve';
       button.style.padding = '10px';
       button.onclick = () => approveApplication(app.id);
       item.appendChild(button);
       const rejectButton = document.createElement('button');
+      rejectButton.type = 'button';
       rejectButton.textContent = 'Reject';
       rejectButton.style.padding = '10px';
       rejectButton.style.marginLeft = '10px';
