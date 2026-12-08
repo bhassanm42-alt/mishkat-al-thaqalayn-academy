@@ -170,6 +170,39 @@ form.addEventListener("submit", async (event) => {
 });
 </script>
 
+<!-- STUDENT LOGIN AND DASHBOARD -->
+<section id="student-panel" style="max-width:700px;margin:40px auto;padding:20px;border:1px solid #ccc;border-radius:12px;">
+
+  <h2>Student Login</h2>
+  <p>Login or create your student account.</p>
+
+  <div id="student-login">
+    <input id="student-email" type="email" placeholder="Student email" style="display:block;width:100%;padding:12px;margin:10px 0;">
+
+    <input id="student-password" type="password" placeholder="Password" style="display:block;width:100%;padding:12px;margin:10px 0;">
+
+    <button type="button" onclick="studentLogin()">Login</button>
+
+    <button type="button" onclick="studentSignup()">Create Account</button>
+  </div>
+
+  <p id="student-message"></p>
+
+  <div id="student-dashboard" style="display:none;">
+    <h3>My Student Profile</h3>
+    <p><b>Student Number:</b> <span id="my-student-number"></span></p>
+    <p><b>Full Name:</b> <span id="my-student-name"></span></p>
+    <p><b>Email:</b> <span id="my-student-email"></span></p>
+    <p><b>Course:</b> <span id="my-student-course"></span></p>
+    <p><b>Country:</b> <span id="my-student-country"></span></p>
+    <p><b>Status:</b> <span id="my-student-status"></span></p>
+
+    <button type="button" onclick="studentLogout()">Logout</button>
+  </div>
+
+</section>
+<!-- END STUDENT LOGIN -->
+
 <!-- MISHKAT AL-THAQALAYN ACADEMY: STAFF DASHBOARD -->
 
 <section id="staff-panel" style="max-width:700px;margin:40px auto;padding:20px;border:1px solid #ccc;border-radius:12px;">
