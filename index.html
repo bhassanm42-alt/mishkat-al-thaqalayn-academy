@@ -63,13 +63,15 @@ header h2{color:#D4AF37;margin:6px 0 2px 0;font-size:22px}
 .role-badge{display:inline-block;background:#073D32;color:#D4AF37;padding:4px 12px;border-radius:20px;font-size:13px;font-weight:bold;text-transform:uppercase}
 .supervision-note{background:#fff8e1;border-inline-start:4px solid #D4AF37;padding:10px 14px;border-radius:6px;margin:10px 0;font-size:14px}
 .search-input{width:100%;padding:10px 12px;margin:8px 0 12px;border:1px solid #bbb;border-radius:6px}
-.photo-upload-box{background:#fff;border:1px dashed #073D32;border-radius:8px;padding:12px;margin:6px 0 14px;text-align:center}
+.photo-upload-box{background:#fff;border:1px dashed #073D32;border-radius:8px;padding:12px;margin:6px 0 6px;text-align:center}
 .student-avatar{width:68px;height:68px;border-radius:50%;object-fit:cover;border:2px solid #D4AF37;background:#e8eeec}
 .rules-box{background:#fff;border:1px solid #cbd5d0;border-inline-start:4px solid #073D32;border-radius:8px;padding:12px 14px;margin:8px 0 16px;font-size:14px}
 .rules-label{display:flex;align-items:flex-start;gap:10px;cursor:pointer;margin:0}
 .rules-label input{margin-top:4px;transform:scale(1.15);cursor:pointer;flex-shrink:0}
 .student-action-btn{padding:8px 14px;border-radius:6px;cursor:pointer;font-weight:bold;border:1px solid #073D32;background:#f5f7f6;color:#073D32}
 .student-remove-btn{padding:8px 14px;border-radius:6px;cursor:pointer;font-weight:bold;border:1px solid #991b1b;background:#fef2f2;color:#991b1b;margin-inline-start:8px}
+.app-input{width:100%;padding:10px;margin:6px 0 4px;border:1px solid #bbb;border-radius:6px;background:#fff}
+.app-field-err{display:none;color:#b91c1c;font-weight:bold;font-size:13px;margin-top:2px}
 @media(max-width:600px){.hero h1{font-size:26px}}
 </style>
 </head>
@@ -156,52 +158,77 @@ header h2{color:#D4AF37;margin:6px 0 2px 0;font-size:22px}
   <h2 style="color:#073D32;margin-top:0;" data-i18n="reg_title">Rajistar Ɗalibai</h2>
   <p data-i18n="reg_desc">Rajista a Mishkat Al-Thaqalayn Academy.</p>
 
-  <form id="studentForm">
-    <label data-i18n="lbl_student_photo">Ƙaramin Hoton Ɗalibi (Max 2MB)</label><br>
-    <div class="photo-upload-box">
-      <img id="photo-preview" class="student-avatar" alt="Student Photo Preview" style="display:none;margin:0 auto 8px;">
-      <input id="student-photo-input" name="photo" type="file" accept="image/jpeg,image/png,image/webp" style="max-width:100%;">
-      <p style="margin:6px 0 0;font-size:12px;color:#555;" data-i18n="photo_hint">Zaɓi ƙaramin hoto mai haske (JPG ko PNG, bai wuce 2MB ba).</p>
+  <form id="studentForm" novalidate>
+    <div id="field-wrap-photo">
+      <label for="student-photo-input" data-i18n="lbl_student_photo">Ƙaramin Hoton Ɗalibi (Max 2MB)</label><br>
+      <div class="photo-upload-box" id="photo-box-ui">
+        <img id="photo-preview" class="student-avatar" alt="Student Photo Preview" style="display:none;margin:0 auto 8px;">
+        <input id="student-photo-input" name="photo" type="file" accept="image/jpeg,image/png,image/webp" style="max-width:100%;">
+        <p style="margin:6px 0 0;font-size:12px;color:#555;" data-i18n="photo_hint">Zaɓi ƙaramin hoto mai haske (JPG ko PNG, bai wuce 2MB ba).</p>
+      </div>
+      <small id="err-photo" class="app-field-err"></small>
     </div>
 
-    <label data-i18n="lbl_full_name">Cikakken Suna</label><br>
-    <input name="full_name" required style="width:100%;padding:10px;margin:6px 0 14px;"><br>
+    <div id="field-wrap-full_name" style="margin-top:14px;">
+      <label for="app-full-name" data-i18n="lbl_full_name">Cikakken Suna</label><br>
+      <input id="app-full-name" name="full_name" class="app-input" required><br>
+      <small id="err-full_name" class="app-field-err"></small>
+    </div>
 
-    <label data-i18n="lbl_gender">Jinsi</label><br>
-    <select name="gender" required style="width:100%;padding:10px;margin:6px 0 14px;">
-      <option value="" data-i18n="opt_choose">Zaɓi</option>
-      <option value="Male" data-i18n="opt_gender_male">Namiji</option>
-      <option value="Female" data-i18n="opt_gender_female">Mace</option>
-    </select><br>
+    <div id="field-wrap-gender" style="margin-top:14px;">
+      <label for="app-gender" data-i18n="lbl_gender">Jinsi</label><br>
+      <select id="app-gender" name="gender" class="app-input" required>
+        <option value="" data-i18n="opt_choose">Zaɓi</option>
+        <option value="Male" data-i18n="opt_gender_male">Namiji</option>
+        <option value="Female" data-i18n="opt_gender_female">Mace</option>
+      </select><br>
+      <small id="err-gender" class="app-field-err"></small>
+    </div>
 
-    <label data-i18n="lbl_email_opt">Imel (ba dole ba)</label><br>
-    <input name="email" type="email" style="width:100%;padding:10px;margin:6px 0 14px;"><br>
+    <div id="field-wrap-email" style="margin-top:14px;">
+      <label for="app-email" data-i18n="lbl_email_opt">Imel (ba dole ba)</label><br>
+      <input id="app-email" name="email" type="email" class="app-input"><br>
+      <small id="err-email" class="app-field-err"></small>
+    </div>
 
-    <label data-i18n="lbl_phone">Lambar Waya</label><br>
-    <input name="phone" required style="width:100%;padding:10px;margin:6px 0 14px;"><br>
+    <div id="field-wrap-phone" style="margin-top:14px;">
+      <label for="app-phone" data-i18n="lbl_phone">Lambar Waya</label><br>
+      <input id="app-phone" name="phone" class="app-input" required><br>
+      <small id="err-phone" class="app-field-err"></small>
+    </div>
 
-    <label data-i18n="lbl_country">Ƙasa</label><br>
-    <input name="country" style="width:100%;padding:10px;margin:6px 0 14px;"><br>
+    <div id="field-wrap-country" style="margin-top:14px;">
+      <label for="app-country" data-i18n="lbl_country">Ƙasa</label><br>
+      <input id="app-country" name="country" class="app-input"><br>
+      <small id="err-country" class="app-field-err"></small>
+    </div>
 
-    <label data-i18n="lbl_pref_lang">Yaren Karatu</label><br>
-    <select name="language" required style="width:100%;padding:10px;margin:6px 0 14px;">
-      <option value="" data-i18n="opt_choose">Zaɓi</option>
-      <option value="Hausa" data-i18n="opt_lang_ha">Hausa</option>
-      <option value="Arabic" data-i18n="opt_lang_ar">العربية (Arabic)</option>
-    </select><br>
+    <div id="field-wrap-language" style="margin-top:14px;">
+      <label for="app-language" data-i18n="lbl_pref_lang">Yaren Karatu</label><br>
+      <select id="app-language" name="language" class="app-input" required>
+        <option value="" data-i18n="opt_choose">Zaɓi</option>
+        <option value="Hausa" data-i18n="opt_lang_ha">Hausa</option>
+        <option value="Arabic" data-i18n="opt_lang_ar">العربية (Arabic)</option>
+      </select><br>
+      <small id="err-language" class="app-field-err"></small>
+    </div>
 
-    <label data-i18n="lbl_msg_opt">Saƙo (ba dole ba)</label><br>
-    <textarea name="message" style="width:100%;padding:10px;margin:6px 0 14px;"></textarea><br>
+    <div id="field-wrap-message" style="margin-top:14px;">
+      <label for="app-message" data-i18n="lbl_msg_opt">Saƙo (ba dole ba)</label><br>
+      <textarea id="app-message" name="message" class="app-input"></textarea><br>
+      <small id="err-message" class="app-field-err"></small>
+    </div>
 
-    <div class="rules-box">
+    <div class="rules-box" id="field-wrap-agree_rules" style="margin-top:14px;">
       <label class="rules-label" for="agree-rules">
         <input id="agree-rules" name="agree_rules" type="checkbox" required>
         <span data-i18n="agree_rules_text">Na yarda na amince da tsari dakuma dokokin makaranta, idan an sameni da karya doka a ɗauki matakin da ya dace.</span>
       </label>
+      <small id="err-agree_rules" class="app-field-err"></small>
     </div>
 
-    <button type="submit" class="action-btn" style="padding:12px 24px;" data-i18n="btn_submit_app">Aika Rajista</button>
-    <p id="formMessage"></p>
+    <button id="btn-submit-student-app" type="submit" class="action-btn" style="padding:12px 24px;" data-i18n="btn_submit_app">Aika Rajista</button>
+    <p id="formMessage" style="font-weight:bold;margin-top:10px;"></p>
   </form>
 </section>
 
@@ -1276,17 +1303,92 @@ const form = document.getElementById("studentForm");
 const photoInput = document.getElementById("student-photo-input");
 const photoPreview = document.getElementById("photo-preview");
 const agreeRulesInput = document.getElementById("agree-rules");
+const submitAppBtn = document.getElementById("btn-submit-student-app");
+
+const APP_FIELD_MAP = {
+  photo: { input: photoInput, box: document.getElementById("photo-box-ui"), err: document.getElementById("err-photo") },
+  full_name: { input: document.getElementById("app-full-name"), err: document.getElementById("err-full_name") },
+  gender: { input: document.getElementById("app-gender"), err: document.getElementById("err-gender") },
+  email: { input: document.getElementById("app-email"), err: document.getElementById("err-email") },
+  phone: { input: document.getElementById("app-phone"), err: document.getElementById("err-phone") },
+  country: { input: document.getElementById("app-country"), err: document.getElementById("err-country") },
+  language: { input: document.getElementById("app-language"), err: document.getElementById("err-language") },
+  message: { input: document.getElementById("app-message"), err: document.getElementById("err-message") },
+  agree_rules: { input: agreeRulesInput, box: document.getElementById("field-wrap-agree_rules"), err: document.getElementById("err-agree_rules") }
+};
+
+function clearFieldError(fieldKey) {
+  const item = APP_FIELD_MAP[fieldKey];
+  if (!item) return;
+  if (item.input && fieldKey !== "agree_rules") {
+    item.input.style.border = "1px solid #bbb";
+  }
+  if (item.box) {
+    item.box.style.border = fieldKey === "photo" ? "1px dashed #073D32" : "1px solid #cbd5d0";
+    if (fieldKey === "agree_rules") {
+      item.box.style.borderInlineStart = "4px solid #073D32";
+    }
+  }
+  if (item.err) {
+    item.err.textContent = "";
+    item.err.style.display = "none";
+  }
+}
+
+function clearAllApplicationErrors() {
+  Object.keys(APP_FIELD_MAP).forEach(clearFieldError);
+}
+
+function showFieldError(fieldKey, messageText) {
+  const item = APP_FIELD_MAP[fieldKey];
+  const formMsg = document.getElementById("formMessage");
+  if (item) {
+    if (item.input && fieldKey !== "agree_rules") {
+      item.input.style.border = "2px solid #b91c1c";
+    }
+    if (item.box) {
+      item.box.style.border = "2px solid #b91c1c";
+    }
+    if (item.err) {
+      item.err.textContent = "⚠️ " + messageText;
+      item.err.style.display = "block";
+    }
+    const scrollTarget = item.box || item.input;
+    if (scrollTarget) {
+      scrollTarget.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+    if (item.input && typeof item.input.focus === "function") {
+      setTimeout(() => item.input.focus({ preventScroll: true }), 150);
+    }
+  }
+  formMsg.style.color = "#b91c1c";
+  formMsg.textContent = "⚠️ " + messageText;
+}
+
+Object.entries(APP_FIELD_MAP).forEach(([key, item]) => {
+  if (item.input) {
+    const evt = (key === "gender" || key === "language" || key === "agree_rules" || key === "photo") ? "change" : "input";
+    item.input.addEventListener(evt, () => {
+      clearFieldError(key);
+      const formMsg = document.getElementById("formMessage");
+      if (formMsg.style.color === "rgb(185, 28, 28)") {
+        formMsg.textContent = "";
+      }
+    });
+  }
+});
 
 photoInput.addEventListener("change", () => {
   const file = photoInput.files && photoInput.files[0];
   const msg = document.getElementById("formMessage");
+  clearFieldError("photo");
   if (!file) {
     photoPreview.style.display = "none";
     photoPreview.removeAttribute("src");
     return;
   }
   if (file.size > 2 * 1024 * 1024) {
-    msg.textContent = t("photo_too_large");
+    showFieldError("photo", t("photo_too_large"));
     photoInput.value = "";
     photoPreview.style.display = "none";
     return;
@@ -1302,69 +1404,125 @@ photoInput.addEventListener("change", () => {
 
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
-  const f = new FormData(form);
-  const msg = document.getElementById("formMessage");
+  clearAllApplicationErrors();
 
+  const msg = document.getElementById("formMessage");
+  msg.style.color = "#24352e";
+
+  const fullName = (APP_FIELD_MAP.full_name.input.value || "").trim();
+  const gender = (APP_FIELD_MAP.gender.input.value || "").trim();
+  const emailVal = (APP_FIELD_MAP.email.input.value || "").trim();
+  const phoneVal = (APP_FIELD_MAP.phone.input.value || "").trim();
+  const countryVal = (APP_FIELD_MAP.country.input.value || "").trim();
+  const languageVal = (APP_FIELD_MAP.language.input.value || "").trim();
+  const messageVal = (APP_FIELD_MAP.message.input.value || "").trim();
+  const photoFile = photoInput.files && photoInput.files[0];
+
+  if (!fullName) {
+    showFieldError("full_name", "Da fatan za a rubuta cikakken suna.");
+    return;
+  }
+  if (!gender) {
+    showFieldError("gender", "Da fatan za a zaɓi jinsi.");
+    return;
+  }
+  if (emailVal && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal)) {
+    showFieldError("email", "Da fatan za a rubuta sahihin adireshin imel ko a bar shi babu komai.");
+    return;
+  }
+  if (!phoneVal) {
+    showFieldError("phone", "Da fatan za a rubuta lambar waya.");
+    return;
+  }
+  if (!languageVal) {
+    showFieldError("language", "Da fatan za a zaɓi yaren karatu.");
+    return;
+  }
+  if (photoFile && photoFile.size > 2 * 1024 * 1024) {
+    showFieldError("photo", t("photo_too_large"));
+    return;
+  }
   if (!agreeRulesInput.checked) {
-    msg.textContent = t('must_agree_rules');
-    agreeRulesInput.focus();
+    showFieldError("agree_rules", t("must_agree_rules"));
     return;
   }
 
-  msg.textContent = t('submitting_app');
+  submitAppBtn.disabled = true;
+  msg.style.color = "#073D32";
+  msg.textContent = t("submitting_app");
 
-  let photoUrl = null;
-  const photoFile = photoInput.files && photoInput.files[0];
+  try {
+    let photoUrl = null;
 
-  if (photoFile) {
-    if (photoFile.size > 2 * 1024 * 1024) {
-      msg.textContent = t("photo_too_large");
+    if (photoFile) {
+      const ext = (photoFile.name.split('.').pop() || 'jpg').toLowerCase();
+      const filePath = `applications/${Date.now()}_${Math.random().toString(36).slice(2, 8)}.${ext}`;
+
+      const { error: uploadErr } = await db.storage
+        .from('student-photos')
+        .upload(filePath, photoFile, { contentType: photoFile.type, upsert: false });
+
+      if (uploadErr) {
+        showFieldError("photo", t('photo_upload_err') + uploadErr.message);
+        return;
+      }
+
+      const { data: pubData } = db.storage
+        .from('student-photos')
+        .getPublicUrl(filePath);
+
+      photoUrl = pubData ? pubData.publicUrl : null;
+    }
+
+    const payload = {
+      full_name: fullName,
+      gender,
+      email: emailVal || null,
+      phone: phoneVal,
+      country: countryVal || null,
+      age_group: null,
+      course: null,
+      language: languageVal,
+      guardian_name: null,
+      guardian_phone: null,
+      guardian_consent: false,
+      message: messageVal || null,
+      photo_url: photoUrl
+    };
+
+    const { error } = await db.from("student_applications").insert([payload]);
+
+    if (error) {
+      const errText = (error.message || "").toLowerCase();
+      if (errText.includes("email")) {
+        showFieldError("email", error.message);
+      } else if (errText.includes("phone")) {
+        showFieldError("phone", error.message);
+      } else if (errText.includes("gender")) {
+        showFieldError("gender", error.message);
+      } else if (errText.includes("language")) {
+        showFieldError("language", error.message);
+      } else if (errText.includes("full_name")) {
+        showFieldError("full_name", error.message);
+      } else {
+        msg.style.color = "#b91c1c";
+        msg.textContent = "⚠️ " + t('app_failed') + " (" + error.message + ")";
+        msg.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
       return;
     }
-    const ext = (photoFile.name.split('.').pop() || 'jpg').toLowerCase();
-    const filePath = `applications/${Date.now()}_${Math.random().toString(36).slice(2, 8)}.${ext}`;
 
-    const { error: uploadErr } = await db.storage
-      .from('student-photos')
-      .upload(filePath, photoFile, { contentType: photoFile.type, upsert: false });
-
-    if (uploadErr) {
-      msg.textContent = t('photo_upload_err') + uploadErr.message;
-      return;
-    }
-
-    const { data: pubData } = db.storage
-      .from('student-photos')
-      .getPublicUrl(filePath);
-
-    photoUrl = pubData ? pubData.publicUrl : null;
-  }
-
-  const payload = {
-    full_name: f.get("full_name"),
-    gender: f.get("gender"),
-    email: f.get("email") || null,
-    phone: f.get("phone"),
-    country: f.get("country") || null,
-    age_group: null,
-    course: null,
-    language: f.get("language"),
-    guardian_name: null,
-    guardian_phone: null,
-    guardian_consent: false,
-    message: f.get("message") || null,
-    photo_url: photoUrl
-  };
-
-  const { error } = await db.from("student_applications").insert([payload]);
-
-  if (error) {
-    msg.textContent = t('app_failed');
-  } else {
-    msg.textContent = t('app_success');
+    clearAllApplicationErrors();
+    msg.style.color = "#087443";
+    msg.textContent = "✅ " + t('app_success');
     form.reset();
     photoPreview.style.display = "none";
     photoPreview.removeAttribute("src");
+  } catch (err) {
+    msg.style.color = "#b91c1c";
+    msg.textContent = "⚠️ " + (err && err.message ? err.message : t('app_failed'));
+  } finally {
+    submitAppBtn.disabled = false;
   }
 });
 
