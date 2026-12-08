@@ -220,4 +220,562 @@ const I18N = {
     nav_about: "About Us",
     nav_courses: "Courses",
     nav_admission: "Admission",
+    nav_founder: "Founder Dashboard",
+    nav_contact: "Contact Us",
+    fnd_panel_title: "Founder Login & Dashboard",
+    fnd_panel_sub: "Sign in with your Founder account to oversee the academy, hire teachers, review adult applications (18+), and publish announcements.",
+    ph_fnd_email: "Founder email",
+    ph_password: "Password",
+    btn_login: "Login",
+    btn_logout: "Logout",
+    fnd_badge: "Founder Dashboard",
+    stat_apps_lbl: "Applications (18+)",
+    stat_teachers_lbl: "Teachers",
+    stat_lessons_lbl: "Lessons",
+    hire_heading: "Hire New Teacher",
+    ph_hire_user_id: "Teacher User ID (UUID) in profiles",
+    ph_hire_course: "Course / Specialization",
+    ph_hire_langs: "Teaching languages (e.g. ha,ar)",
+    btn_hire_teacher: "Hire Teacher",
+    teachers_list_heading: "Teachers & Status",
+    teachers_loading: "Loading teachers...",
+    teachers_empty: "No teachers yet.",
+    btn_activate: "Set Active",
+    btn_suspend: "Suspend",
+    apps_heading: "Student Applications (18+)",
+    apps_loading: "Loading applications...",
+    apps_empty: "No applications yet.",
+    btn_approve: "Approve",
+    btn_reject: "Reject",
+    ann_post_heading: "Post Academy Announcement",
+    ann_aud_all: "Students & Teachers",
+    ann_aud_students: "Students Only",
+    ann_aud_teachers: "Teachers Only",
+    ph_ann_title: "Announcement title",
+    ph_ann_body: "Write announcement...",
+    btn_post_ann: "Post Announcement",
+    ann_list_heading: "Published Academy Announcements",
+    ann_loading: "Loading announcements...",
+    ann_empty: "No announcements published yet.",
+    btn_delete_ann: "Delete",
+    contact_title: "Contact Us",
+    contact_sub: "Contact the academy for admission inquiries or student support (18+):",
+    btn_call: "Call",
+    btn_whatsapp: "WhatsApp"
+  },
+  ar: {
+    lang_label: "اختر اللغة / Zaɓi Yare / اللغة:",
+    nav_home: "الرئيسية",
+    nav_about: "عن الأكاديمية",
+    nav_courses: "الدروس",
+    nav_admission: "التسجيل",
+    nav_founder: "لوحة المؤسس (Founder)",
+    nav_contact: "تواصل معنا",
+    fnd_panel_title: "دخول ولوحة تحكم المؤسس (Founder)",
+    fnd_panel_sub: "سجّل الدخول بحساب المؤسس لمتابعة الأكاديمية، وتعيين المعلمين، ومراجعة طلبات الكبار (18+)، ونشر الإعلانات.",
+    ph_fnd_email: "البريد الإلكتروني للمؤسس",
+    ph_password: "كلمة المرور",
+    btn_login: "تسجيل الدخول",
+    btn_logout: "تسجيل الخروج",
+    fnd_badge: "لوحة تحكم المؤسس",
+    stat_apps_lbl: "الطلبات (18+)",
+    stat_teachers_lbl: "المعلمون",
+    stat_lessons_lbl: "الدروس",
+    hire_heading: "تعيين معلم جديد",
+    ph_hire_user_id: "معرف مستخدم المعلم (UUID) في profiles",
+    ph_hire_course: "المقرر / التخصص",
+    ph_hire_langs: "لغات التدريس (مثال: ha,ar)",
+    btn_hire_teacher: "تعيين المعلم",
+    teachers_list_heading: "قائمة المعلمين وحالتهم",
+    teachers_loading: "جاري تحميل المعلمين...",
+    teachers_empty: "لا يوجد معلمون حالياً.",
+    btn_activate: "تفعيل (Active)",
+    btn_suspend: "إيقاف (Suspend)",
+    apps_heading: "طلبات تسجيل الطلاب (18+)",
+    apps_loading: "جاري تحميل الطلبات...",
+    apps_empty: "لا توجد طلبات حالياً.",
+    btn_approve: "قبول (Approve)",
+    btn_reject: "رفض (Reject)",
+    ann_post_heading: "نشر إعلان للأكاديمية",
+    ann_aud_all: "الطلاب والمعلمون",
+    ann_aud_students: "الطلاب فقط",
+    ann_aud_teachers: "المعلمون فقط",
+    ph_ann_title: "عنوان الإعلان",
+    ph_ann_body: "اكتب نص الإعلان...",
+    btn_post_ann: "نشر الإعلان",
+    ann_list_heading: "إعلانات إدارة الأكاديمية المنشورة",
+    ann_loading: "جاري تحميل الإعلانات...",
+    ann_empty: "لا توجد إعلانات منشورة حالياً.",
+    btn_delete_ann: "حذف الإعلان",
+    contact_title: "تواصل معنا",
+    contact_sub: "للتواصل مع الأكاديمية بشأن التسجيل أو دعم الطلاب (18+):",
+    btn_call: "اتصال",
+    btn_whatsapp: "واتساب"
+  }
+};
+
+let currentLang = localStorage.getItem("mishkat_lang") || "ha";
+
+function t(key) {
+  return (I18N[currentLang] && I18N[currentLang][key]) || I18N.ha[key] || key;
+}
+
+function setLanguage(lang) {
+  if (!I18N[lang]) lang = "ha";
+  currentLang = lang;
+  localStorage.setItem("mishkat_lang", lang);
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+
+  document.querySelectorAll(".lang-switcher").forEach(sel => {
+    sel.value = lang;
+  });
+
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+    const key = el.getAttribute("data-i18n");
+    if (I18N[lang][key]) {
+      el.textContent = I18N[lang][key];
+    }
+  });
+
+  document.getElementById("founder-email").placeholder = t("ph_fnd_email");
+  document.getElementById("founder-password").placeholder = t("ph_password");
+  const setPh = (id, key) => {
+    const el = document.getElementById(id);
+    if (el) el.placeholder = t(key);
+  };
+  setPh("hire-user-id", "ph_hire_user_id");
+  setPh("hire-course", "ph_hire_course");
+  setPh("hire-langs", "ph_hire_langs");
+  setPh("ann-title", "ph_ann_title");
+  setPh("ann-body", "ph_ann_body");
+}
+
+async function isFounderUser(userId) {
+  const { data, error } = await db
+    .from("profiles")
+    .select("role, is_active")
+    .eq("id", userId)
+    .maybeSingle();
+
+  if (!error && data) {
+    return String(data.role || "").toLowerCase() === "founder" && data.is_active !== false;
+  }
+
+  const { data: rpcCheck } = await db.rpc("is_founder_or_admin");
+  return Boolean(rpcCheck);
+}
+
+async function founderLogin() {
+  const email = document.getElementById("founder-email").value.trim();
+  const password = document.getElementById("founder-password").value;
+  const msg = document.getElementById("founder-message");
+
+  const { error } = await db.auth.signInWithPassword({ email, password });
+  if (error) {
+    msg.textContent = error.message;
+    return;
+  }
+
+  await loadFounderDashboard();
+}
+
+async function loadFounderDashboard() {
+  const msg = document.getElementById("founder-message");
+  const { data: { user } } = await db.auth.getUser();
+
+  if (!user) {
+    msg.textContent = "Please login first.";
+    return;
+  }
+
+  const allowed = await isFounderUser(user.id);
+  if (!allowed) {
+    msg.textContent = "Access denied: Founder account required.";
+    await db.auth.signOut();
+    return;
+  }
+
+  document.getElementById("founder-login").style.display = "none";
+  document.getElementById("founder-dashboard").style.display = "block";
+  msg.textContent = "Welcome to the Founder dashboard.";
+
+  await Promise.all([
+    loadStats(),
+    loadTeachers(),
+    loadApplications(),
+    loadAnnouncements()
+  ]);
+}
+
+async function loadStats() {
+  const [appsRes, teachersRes, lessonsRes] = await Promise.all([
+    db.from("student_enrollments").select("id", { count: "exact", head: true }),
+    db.from("teachers").select("user_id", { count: "exact", head: true }),
+    db.from("lessons").select("id", { count: "exact", head: true })
+  ]);
+
+  if (!appsRes.error) document.getElementById("stat-apps").textContent = appsRes.count ?? 0;
+  if (!teachersRes.error) document.getElementById("stat-teachers").textContent = teachersRes.count ?? 0;
+  if (!lessonsRes.error) document.getElementById("stat-lessons").textContent = lessonsRes.count ?? 0;
+}
+
+async function hireTeacher() {
+  const msg = document.getElementById("hire-teacher-message");
+  const userId = document.getElementById("hire-user-id").value.trim();
+  const course = document.getElementById("hire-course").value.trim();
+  const langsRaw = document.getElementById("hire-langs").value.trim();
+  const langs = langsRaw ? langsRaw.split(",").map(s => s.trim()).filter(Boolean) : ["ha"];
+
+  if (!userId || !course) {
+    msg.textContent = "Please enter teacher User ID (UUID) and course/specialization.";
+    return;
+  }
+
+  msg.textContent = "Hiring teacher...";
+
+  const { error } = await db.rpc("hire_teacher", {
+    p_teacher_user_id: userId,
+    p_specialization: course,
+    p_languages: langs
+  });
+
+  if (error) {
+    msg.textContent = "Error: " + error.message;
+    return;
+  }
+
+  msg.textContent = "Teacher hired successfully.";
+  document.getElementById("hire-user-id").value = "";
+  document.getElementById("hire-course").value = "";
+  document.getElementById("hire-langs").value = "";
+  await Promise.all([loadTeachers(), loadStats()]);
+}
+
+async function loadTeachers() {
+  const container = document.getElementById("founder-teachers-list");
+  container.textContent = t("teachers_loading");
+
+  const { data, error } = await db
+    .from("teachers")
+    .select("user_id, specialization, teaching_languages, status, hired_at, profiles(full_name, email)")
+    .order("hired_at", { ascending: false });
+
+  if (error) {
+    container.textContent = "Error: " + error.message;
+    return;
+  }
+
+  if (!data || !data.length) {
+    container.textContent = t("teachers_empty");
+    return;
+  }
+
+  container.innerHTML = "";
+  data.forEach(teacher => {
+    const card = document.createElement("div");
+    card.className = "app-card";
+
+    const name = teacher.profiles?.full_name || teacher.user_id;
+    const email = teacher.profiles?.email ? " (" + teacher.profiles.email + ")" : "";
+    const langs = Array.isArray(teacher.teaching_languages) ? teacher.teaching_languages.join(", ") : "";
+
+    const p = document.createElement("p");
+    p.style.margin = "0 0 8px 0";
+    p.innerHTML =
+      "<b>" + name + "</b>" + email + "<br>" +
+      "Specialization: " + (teacher.specialization || "") +
+      (langs ? " | Langs: " + langs : "") +
+      " | Status: <b>" + (teacher.status || "active") + "</b>";
+
+    const group = document.createElement("div");
+    group.className = "btn-group";
+
+    const activeBtn = document.createElement("button");
+    activeBtn.type = "button";
+    activeBtn.className = "action-btn";
+    activeBtn.textContent = t("btn_activate");
+    activeBtn.onclick = () => setTeacherStatus(teacher.user_id, "active");
+
+    const suspendBtn = document.createElement("button");
+    suspendBtn.type = "button";
+    suspendBtn.className = "danger-btn";
+    suspendBtn.textContent = t("btn_suspend");
+    suspendBtn.onclick = () => setTeacherStatus(teacher.user_id, "suspended");
+
+    group.append(activeBtn, suspendBtn);
+    card.append(p, group);
+    container.appendChild(card);
+  });
+}
+
+async function setTeacherStatus(teacherUserId, newStatus) {
+  const { error } = await db.rpc("update_teacher_status", {
+    p_teacher_user_id: teacherUserId,
+    p_status: newStatus
+  });
+  if (error) {
+    alert("Error: " + error.message);
+    return;
+  }
+  await loadTeachers();
+}
+
+async function loadApplications() {
+  const container = document.getElementById("founder-applications-list");
+  container.textContent = t("apps_loading");
+
+  const { data, error } = await db
+    .from("student_enrollments")
+    .select("*")
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    container.textContent = "Error: " + error.message;
+    return;
+  }
+
+  if (!data || !data.length) {
+    container.textContent = t("apps_empty");
+    return;
+  }
+
+  container.innerHTML = "";
+  data.forEach(app => {
+    const card = document.createElement("div");
+    card.className = "app-card";
+
+    const p = document.createElement("p");
+    p.style.margin = "0 0 8px 0";
+    p.innerHTML =
+      "<b>" + (app.full_name || "") + "</b> (" + (app.email || "No email") + ")<br>" +
+      "Phone: " + (app.phone || "") + " | Age: 18+ | Track: " + (app.track_name || app.course || "") +
+      " | Study Language: " + (app.course_language || app.language || "") +
+      (app.student_id ? " | Student ID: <b>" + app.student_id + "</b>" : "") + "<br>" +
+      "Status: <b>" + (app.status || "pending") + "</b>";
+
+    const group = document.createElement("div");
+    group.className = "btn-group";
+
+    const approveBtn = document.createElement("button");
+    approveBtn.type = "button";
+    approveBtn.className = "action-btn";
+    approveBtn.textContent = t("btn_approve");
+    approveBtn.onclick = () => reviewApplication(app.id, "approve");
+
+    const rejectBtn = document.createElement("button");
+    rejectBtn.type = "button";
+    rejectBtn.className = "danger-btn";
+    rejectBtn.textContent = t("btn_reject");
+    rejectBtn.onclick = () => reviewApplication(app.id, "reject");
+
+    group.append(approveBtn, rejectBtn);
+    card.append(p, group);
+    container.appendChild(card);
+  });
+}
+
+async function reviewApplication(appId, actionType) {
+  let res;
+  if (actionType === "approve") {
+    res = await db.rpc("approve_student_admission", {
+      p_enrollment_id: appId,
+      p_note: "Approved by Founder"
+    });
+  } else {
+    res = await db.rpc("set_student_enrollment_status", {
+      p_enrollment_id: appId,
+      p_new_status: "rejected",
+      p_reason: "Rejected by Founder"
+    });
+  }
+
+  if (res.error) {
+    alert("Error: " + res.error.message);
+    return;
+  }
+  await Promise.all([loadApplications(), loadStats()]);
+}
+
+function getAudienceText(audience) {
+  if (audience === "students") return t("ann_aud_students");
+  if (audience === "teachers") return t("ann_aud_teachers");
+  return t("ann_aud_all");
+}
+
+async function postAnnouncement() {
+  const msg = document.getElementById("ann-message");
+  const title = document.getElementById("ann-title").value.trim();
+  const body = document.getElementById("ann-body").value.trim();
+  const audience = document.getElementById("ann-audience").value || "all";
+
+  if (!title || !body) {
+    msg.textContent = "Please enter both title and announcement text.";
+    return;
+  }
+
+  const { data: { user }, error: userErr } = await db.auth.getUser();
+  if (userErr || !user) {
+    msg.textContent = "Please login first.";
+    return;
+  }
+
+  msg.textContent = "Publishing announcement...";
+
+  const { error } = await db
+    .from("announcements")
+    .insert([
+      {
+        title,
+        body,
+        audience,
+        is_published: true,
+        created_by: user.id
+      }
+    ]);
+
+  if (error) {
+    msg.textContent = "Error: " + error.message;
+    return;
+  }
+
+  msg.textContent = "Announcement published!";
+  document.getElementById("ann-title").value = "";
+  document.getElementById("ann-body").value = "";
+  await loadAnnouncements();
+}
+
+async function loadAnnouncements() {
+  const container = document.getElementById("founder-announcements-list");
+  if (!container) return;
+  container.textContent = t("ann_loading");
+
+  const { data, error } = await db
+    .from("announcements")
+    .select("id, title, body, audience, created_at")
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    container.textContent = "Error: " + error.message;
+    return;
+  }
+
+  if (!data || !data.length) {
+    container.textContent = t("ann_empty");
+    return;
+  }
+
+  container.innerHTML = "";
+  data.forEach(item => {
+    const card = document.createElement("div");
+    card.className = "app-card";
+
+    const titleEl = document.createElement("div");
+    titleEl.style.fontWeight = "bold";
+    titleEl.style.color = "#073D32";
+    titleEl.textContent = item.title || "";
+
+    const metaEl = document.createElement("small");
+    metaEl.style.display = "block";
+    metaEl.style.margin = "4px 0 6px 0";
+    metaEl.style.color = "#4a5d54";
+    const dateStr = item.created_at ? new Date(item.created_at).toLocaleString() : "";
+    metaEl.textContent = getAudienceText(item.audience) + (dateStr ? " • " + dateStr : "");
+
+    const bodyEl = document.createElement("p");
+    bodyEl.style.margin = "0 0 8px 0";
+    bodyEl.textContent = item.body || "";
+
+    const group = document.createElement("div");
+    group.className = "btn-group";
+
+    const delBtn = document.createElement("button");
+    delBtn.type = "button";
+    delBtn.className = "danger-btn";
+    delBtn.textContent = t("btn_delete_ann");
+    delBtn.onclick = () => deleteAnnouncement(item.id);
+
+    group.appendChild(delBtn);
+    card.append(titleEl, metaEl, bodyEl, group);
+    container.appendChild(card);
+  });
+}
+
+async function deleteAnnouncement(id) {
+  const { error } = await db
+    .from("announcements")
+    .delete()
+    .eq("id", id);
+
+  if (error) {
+    alert("Error: " + error.message);
+    return;
+  }
+
+  await loadAnnouncements();
+}
+
+async function founderLogout() {
+  await db.auth.signOut();
+  document.getElementById("founder-dashboard").style.display = "none";
+  document.getElementById("founder-login").style.display = "block";
+  document.getElementById("founder-message").textContent = "You have logged out.";
+}
+
+setLanguage(currentLang);
+
+db.auth.getSession().then(async ({ data }) => {
+  if (data.session) {
+    await loadFounderDashboard();
+  }
+});
+</script>
+</body>
+</html>
+rwa.",
+    ph_fnd_email: "Imel ɗin Founder",
+    ph_password: "Kalmar sirri (Password)",
+    btn_login: "Shiga (Login)",
+    btn_logout: "Fita (Logout)",
+    fnd_badge: "Dashboard na Founder",
+    stat_apps_lbl: "Rajista (18+)",
+    stat_teachers_lbl: "Malamai",
+    stat_lessons_lbl: "Darussa",
+    hire_heading: "Ɗaukar Sabon Mallami (Hire Teacher)",
+    ph_hire_user_id: "User ID (UUID) ɗin malami a profiles",
+    ph_hire_course: "Kwas / Fannin da zai koyar (Specialization)",
+    ph_hire_langs: "Harsunan koyarwa (misali: ha,ar)",
+    btn_hire_teacher: "Ɗauki Mallami",
+    teachers_list_heading: "Jerin Malamai & Matsayinsu",
+    teachers_loading: "Ana ɗora jerin malamai...",
+    teachers_empty: "Babu malamai a yanzu.",
+    btn_activate: "Maida Active",
+    btn_suspend: "Dakatar (Suspend)",
+    apps_heading: "Rajistar Ɗalibai (Student Applications - 18+)",
+    apps_loading: "Ana ɗora rajista...",
+    apps_empty: "Babu rajista a yanzu.",
+    btn_approve: "Amince (Approve)",
+    btn_reject: "Ƙi (Reject)",
+    ann_post_heading: "Buga Sanarwar Makaranta (Post Announcement)",
+    ann_aud_all: "Ɗalibai da Malamai",
+    ann_aud_students: "Ɗalibai Kaɗai",
+    ann_aud_teachers: "Malamai Kaɗai",
+    ph_ann_title: "Taken sanarwa (Title)",
+    ph_ann_body: "Rubuta sanarwar...",
+    btn_post_ann: "Buga Sanarwa",
+    ann_list_heading: "Sanarwar Hukumar Makaranta Da Aka Buga",
+    ann_loading: "Ana ɗora sanarwa...",
+    ann_empty: "Babu sanarwa da aka buga a yanzu.",
+    btn_delete_ann: "Goge Sanarwa",
+    contact_title: "Tuntuɓe Mu",
+    contact_sub: "Don tuntuɓar makaranta kan rajista ko tallafin ɗalibai (18+):",
+    btn_call: "Kira",
+    btn_whatsapp: "WhatsApp"
+  },
+  en: {
+    lang_label: "Choose Language / Zaɓi Yare / اللغة:",
+    nav_home: "Home",
+    nav_about: "About Us",
+    nav_courses: "Courses",
+    nav_admission: "Admission",
     nav_
