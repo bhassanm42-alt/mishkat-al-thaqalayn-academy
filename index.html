@@ -160,11 +160,11 @@ header h2{color:#D4AF37;margin:6px 0 2px 0;font-size:22px}
 
   <form id="studentForm" novalidate>
     <div id="field-wrap-photo">
-      <label for="student-photo-input" data-i18n="lbl_student_photo">Ƙaramin Hoton Ɗalibi (Max 2MB)</label><br>
+      <label for="student-photo-input" data-i18n="lbl_student_photo">Hoton Ɗalibi (Kowane irin Image)</label><br>
       <div class="photo-upload-box" id="photo-box-ui">
         <img id="photo-preview" class="student-avatar" alt="Student Photo Preview" style="display:none;margin:0 auto 8px;">
-        <input id="student-photo-input" name="photo" type="file" accept="image/jpeg,image/png,image/webp" style="max-width:100%;">
-        <p style="margin:6px 0 0;font-size:12px;color:#555;" data-i18n="photo_hint">Zaɓi ƙaramin hoto mai haske (JPG ko PNG, bai wuce 2MB ba).</p>
+        <input id="student-photo-input" name="photo" type="file" accept="image/*" style="max-width:100%;">
+        <p style="margin:6px 0 0;font-size:12px;color:#555;" data-i18n="photo_hint">Ana iya amfani da kowane irin hoto (image) mai haske.</p>
       </div>
       <small id="err-photo" class="app-field-err"></small>
     </div>
@@ -572,9 +572,9 @@ const I18N = {
     btn_whatsapp: "WhatsApp",
     reg_title: "Rajistar Ɗalibai",
     reg_desc: "Rajista a Mishkat Al-Thaqalayn Academy.",
-    lbl_student_photo: "Ƙaramin Hoton Ɗalibi (Max 2MB)",
-    photo_hint: "Zaɓi ƙaramin hoto mai haske (JPG ko PNG, bai wuce 2MB ba).",
-    photo_too_large: "Girman hoton ya wuce 2MB. Zaɓi ƙaramin hoto.",
+    lbl_student_photo: "Hoton Ɗalibi (Kowane irin Image)",
+    photo_hint: "Ana iya amfani da kowane irin hoto (image) mai haske.",
+    photo_not_image: "Da fatan za a zaɓi fayil ɗin hoto (image) kawai.",
     photo_upload_err: "Ba a iya ɗora hoton ba: ",
     lbl_full_name: "Cikakken Suna",
     lbl_gender: "Jinsi",
@@ -750,9 +750,9 @@ const I18N = {
     btn_whatsapp: "WhatsApp",
     reg_title: "Student Registration",
     reg_desc: "Registration at Mishkat Al-Thaqalayn Academy.",
-    lbl_student_photo: "Student Passport Photo (Max 2MB)",
-    photo_hint: "Select a clear small photo (JPG or PNG, max 2MB).",
-    photo_too_large: "Photo size exceeds 2MB. Please choose a smaller image.",
+    lbl_student_photo: "Student Photo (Any Image)",
+    photo_hint: "Any clear image file can be selected.",
+    photo_not_image: "Please select a valid image file.",
     photo_upload_err: "Failed to upload photo: ",
     lbl_full_name: "Full Name",
     lbl_gender: "Gender",
@@ -928,9 +928,9 @@ const I18N = {
     btn_whatsapp: "واتساب",
     reg_title: "تسجيل الطلاب",
     reg_desc: "التسجيل في أكاديمية مشكاة الثقلين.",
-    lbl_student_photo: "صورة شخصية صغيرة للطالب (بحد أقصى 2MB)",
-    photo_hint: "اختر صورة شخصية واضحة (JPG أو PNG، لا تتجاوز 2MB).",
-    photo_too_large: "حجم الصورة يتجاوز 2MB. يرجى اختيار صورة أصغر.",
+    lbl_student_photo: "صورة الطالب (أي ملف صورة)",
+    photo_hint: "يمكن اختيار أي ملف صورة واضح.",
+    photo_not_image: "يرجى اختيار ملف صورة صالح.",
     photo_upload_err: "تعذر رفع الصورة: ",
     lbl_full_name: "الاسم الكامل",
     lbl_gender: "الجنس",
@@ -1017,7 +1017,7 @@ const I18N = {
     lesson_updated: "تم تحديث الدرس!",
     lesson_published: "تم نشر الدرس!",
     lessons_empty: "لم يتم نشر أي دروس بعد.",
-    confirm_delete_lesson: "هل تريد حذف هذا الدرس؟",
+    confirm_delete_lesson: "هل تريد حذف هذا الدرس?",
     teacher_active_note: "حالتك نشطة (ACTIVE): يمكنك نشر الدروس مباشرة.",
     teacher_suspended_note: "حساب الأستاذ موقوف (SUSPENDED). لا يمكنك نشر دروس جديدة حتى يتم تفعيله.",
     apps_heading: "طلبات تسجيل الطلاب",
@@ -1317,6 +1317,12 @@ const APP_FIELD_MAP = {
   agree_rules: { input: agreeRulesInput, box: document.getElementById("field-wrap-agree_rules"), err: document.getElementById("err-agree_rules") }
 };
 
+function isImageFile(file) {
+  if (!file) return false;
+  if (file.type && file.type.toLowerCase().startsWith("image/")) return true;
+  return /\.(jpe?g|png|webp|gif|bmp|heic|heif|avif|svg)$/i.test(file.name || "");
+}
+
 function clearFieldError(fieldKey) {
   const item = APP_FIELD_MAP[fieldKey];
   if (!item) return;
@@ -1387,8 +1393,8 @@ photoInput.addEventListener("change", () => {
     photoPreview.removeAttribute("src");
     return;
   }
-  if (file.size > 2 * 1024 * 1024) {
-    showFieldError("photo", t("photo_too_large"));
+  if (!isImageFile(file)) {
+    showFieldError("photo", t("photo_not_image"));
     photoInput.value = "";
     photoPreview.style.display = "none";
     return;
@@ -1438,8 +1444,8 @@ form.addEventListener("submit", async (event) => {
     showFieldError("language", "Da fatan za a zaɓi yaren karatu.");
     return;
   }
-  if (photoFile && photoFile.size > 2 * 1024 * 1024) {
-    showFieldError("photo", t("photo_too_large"));
+  if (photoFile && !isImageFile(photoFile)) {
+    showFieldError("photo", t("photo_not_image"));
     return;
   }
   if (!agreeRulesInput.checked) {
@@ -1455,12 +1461,15 @@ form.addEventListener("submit", async (event) => {
     let photoUrl = null;
 
     if (photoFile) {
-      const ext = (photoFile.name.split('.').pop() || 'jpg').toLowerCase();
+      const ext = (photoFile.name.split('.').pop() || 'img').toLowerCase().replace(/[^a-z0-9]/g, '') || 'img';
       const filePath = `applications/${Date.now()}_${Math.random().toString(36).slice(2, 8)}.${ext}`;
 
       const { error: uploadErr } = await db.storage
         .from('student-photos')
-        .upload(filePath, photoFile, { contentType: photoFile.type, upsert: false });
+        .upload(filePath, photoFile, {
+          contentType: photoFile.type || `image/${ext}`,
+          upsert: false
+        });
 
       if (uploadErr) {
         showFieldError("photo", t('photo_upload_err') + uploadErr.message);
