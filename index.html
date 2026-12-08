@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ha">
 <head>
@@ -20,6 +19,9 @@ h2{color:#073D32}
 .card{background:#f5f5ef;padding:25px;border-bottom:3px solid #D4AF37;flex:1;min-width:200px}
 .dark{background:#073D32;color:white}
 .dark h2{color:#D4AF37}
+.lesson-box{text-align:left;background:#f5f7f6;padding:14px;border-radius:8px;border-left:4px solid #073D32;margin:12px 0}
+.action-btn{background:#073D32;color:#fff;border:0;padding:10px 16px;border-radius:6px;cursor:pointer}
+.gold-link{display:inline-block;margin-top:8px;background:#D4AF37;color:#073D32;padding:8px 14px;border-radius:5px;text-decoration:none;font-weight:bold}
 @media(max-width:600px){.hero h1{font-size:28px}nav a{display:inline-block}}
 </style>
 </head>
@@ -54,15 +56,15 @@ h2{color:#073D32}
 </section>
 <section class="dark" id="admission">
 <h2>Shiga Makaranta</h2>
-<p>Rajista kyauta ce. Ana shirya cikakken tsarin rajista.</p>
+<p>Rajista kyauta ce. Cike fom ɗin rajista a ƙasa domin neman shiga.</p>
 </section>
 <section>
 <h2>Student Portal</h2>
-<p>Wurin ɗalibai don samun darussa da bayanan karatu. Ana kan ginawa.</p>
+<p>Wurin ɗalibai don samun darussa da bayanan karatu.</p>
 <h2>Guardian Portal</h2>
 <p>Wurin iyaye don kula da karatun yaransu. Ana kan ginawa.</p>
 <h2>Admin Dashboard</h2>
-<p>Wurin gudanar da makaranta. Ana kan ginawa.</p>
+<p>Wurin gudanar da makaranta.</p>
 </section>
 <section id="contact">
 <h2>Tuntuɓe Mu</h2>
@@ -188,7 +190,7 @@ form.addEventListener("submit", async (event) => {
 
   <p id="student-message"></p>
 
-  <div id="student-dashboard" style="display:none;">
+  <div id="student-dashboard" style="display:none;text-align:left;">
     <h3>My Student Profile</h3>
     <p><b>Student Number:</b> <span id="my-student-number"></span></p>
     <p><b>Full Name:</b> <span id="my-student-name"></span></p>
@@ -197,7 +199,12 @@ form.addEventListener("submit", async (event) => {
     <p><b>Country:</b> <span id="my-student-country"></span></p>
     <p><b>Status:</b> <span id="my-student-status"></span></p>
 
-    <button type="button" onclick="studentLogout()">Logout</button>
+    <hr>
+    <h3>Darussana da Online Class</h3>
+    <div id="student-lessons">Ana ɗora darussa...</div>
+
+    <br>
+    <button type="button" class="action-btn" onclick="studentLogout()">Logout</button>
   </div>
 
 </section>
@@ -214,9 +221,32 @@ form.addEventListener("submit", async (event) => {
     <button onclick="staffLogin()" style="padding:12px 20px;">Login</button>
   </div>
 
-  <div id="staff-dashboard" style="display:none;">
+  <div id="staff-dashboard" style="display:none;text-align:left;">
     <p id="staff-role"></p>
     <button onclick="staffLogout()">Logout</button>
+
+    <hr>
+    <h3>Saka Sabon Darasi / Link na Online Class</h3>
+    <form id="lessonForm">
+      <label>Taken Darasi / Maudu'i</label><br>
+      <input id="lesson-title" required placeholder="Misali: Darasi na 1 - Tauhidi" style="width:100%;padding:10px;margin:6px 0 12px;"><br>
+
+      <label>Kwas (Course)</label><br>
+      <input id="lesson-course" required placeholder="Misali: Ilimin Musulunci" style="width:100%;padding:10px;margin:6px 0 12px;"><br>
+
+      <label>Link ɗin Online Class (Google Meet, Zoom, YouTube, ko PDF)</label><br>
+      <input id="lesson-link" type="url" placeholder="https://..." style="width:100%;padding:10px;margin:6px 0 12px;"><br>
+
+      <label>Bayani ko Lokacin Karatu (optional)</label><br>
+      <input id="lesson-note" placeholder="Misali: Lahadi 8:00 na dare" style="width:100%;padding:10px;margin:6px 0 12px;"><br>
+
+      <button type="submit" class="action-btn">Aika Darasi</button>
+      <p id="lesson-message"></p>
+    </form>
+
+    <div id="staff-lessons-list"></div>
+
+    <hr>
     <h3>Student Applications</h3>
 
 <p style="background:#e8f5e9;padding:12px;border-radius:8px;">
@@ -312,11 +342,70 @@ async function loadStudentDashboard() {
 
   document.getElementById('my-student-name').textContent = student.full_name || '';
   document.getElementById('my-student-email').textContent = student.email || '';
-  document.getElementById('my-student-course').textContent = student.course || ''
+  document.getElementById('my-student-course').textContent = student.course || '';
   document.getElementById('my-student-country').textContent = student.country || '';
   document.getElementById('my-student-status').textContent = student.status || '';
 
   msg.textContent = 'Welcome to your student dashboard.';
+  await loadStudentLessons(student.course);
+}
+
+async function loadStudentLessons(studentCourse) {
+  const container = document.getElementById('student-lessons');
+  container.textContent = 'Ana ɗora darussa...';
+
+  const { data, error } = await db
+    .from('lessons')
+    .select('*')
+    .order('created_at', { ascending: false });
+
+  if (error) {
+    container.textContent = 'Ba a iya ɗora darussa ba: ' + error.message;
+    return;
+  }
+
+  const normalizedCourse = (studentCourse || '').trim().toLowerCase();
+  const matched = (data || []).filter(l =>
+    !normalizedCourse ||
+    !l.course ||
+    l.course.trim().toLowerCase().includes(normalizedCourse) ||
+    normalizedCourse.includes(l.course.trim().toLowerCase())
+  );
+
+  const listToShow = matched.length > 0 ? matched : (data || []);
+
+  if (!listToShow.length) {
+    container.textContent = 'Babu darussa da aka ɗora a yanzu.';
+    return;
+  }
+
+  container.innerHTML = '';
+  listToShow.forEach(lesson => {
+    const box = document.createElement('div');
+    box.className = 'lesson-box';
+
+    const title = document.createElement('h4');
+    title.style.margin = '0 0 6px 0';
+    title.textContent = lesson.title;
+
+    const meta = document.createElement('p');
+    meta.style.margin = '0 0 6px 0';
+    meta.textContent = 'Kwas: ' + lesson.course + (lesson.schedule_note ? ' | ' + lesson.schedule_note : '');
+
+    box.append(title, meta);
+
+    if (lesson.class_link) {
+      const link = document.createElement('a');
+      link.href = lesson.class_link;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.className = 'gold-link';
+      link.textContent = 'Shiga Online Class / Buɗe Darasi';
+      box.appendChild(link);
+    }
+
+    container.appendChild(box);
+  });
 }
 
 async function studentLogout() {
@@ -355,6 +444,7 @@ async function staffLogout() {
 let currentStaffRole = null;
 let knownPendingApplicationIds = null;
 let applicationRefreshTimer = null;
+
 async function loadStaffDashboard() {
   const { data: userData } = await db.auth.getUser();
 
@@ -379,8 +469,9 @@ currentStaffRole = roleData.role;
   document.getElementById('staff-role').textContent =
     'Your role: ' + roleData.role;
 
+  await loadStaffLessons();
   await loadApplications();
-await loadStudents();
+  await loadStudents();
 
 if (applicationRefreshTimer) {
   clearInterval(applicationRefreshTimer);
@@ -390,6 +481,69 @@ applicationRefreshTimer = setInterval(() => {
   loadApplications();
 }, 20000);
 }
+
+document.getElementById('lessonForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const msg = document.getElementById('lesson-message');
+  const { data: { user } } = await db.auth.getUser();
+
+  const payload = {
+    title: document.getElementById('lesson-title').value.trim(),
+    course: document.getElementById('lesson-course').value.trim(),
+    class_link: document.getElementById('lesson-link').value.trim() || null,
+    schedule_note: document.getElementById('lesson-note').value.trim() || null,
+    created_by: user ? user.id : null
+  };
+
+  msg.textContent = 'Ana aikawa...';
+  const { error } = await db.from('lessons').insert([payload]);
+
+  if (error) {
+    msg.textContent = 'Kuskure: ' + error.message;
+  } else {
+    msg.textContent = 'An ɗora darasi cikin nasara!';
+    e.target.reset();
+    await loadStaffLessons();
+  }
+});
+
+async function loadStaffLessons() {
+  const box = document.getElementById('staff-lessons-list');
+  const { data, error } = await db
+    .from('lessons')
+    .select('*')
+    .order('created_at', { ascending: false });
+
+  if (error) {
+    box.textContent = error.message;
+    return;
+  }
+
+  if (!data || !data.length) {
+    box.textContent = 'Babu darussa a yanzu.';
+    return;
+  }
+
+  box.innerHTML = '';
+  data.forEach(lesson => {
+    const row = document.createElement('div');
+    row.className = 'lesson-box';
+    row.textContent = lesson.title + ' (' + lesson.course + ')' + (lesson.class_link ? ' — ' + lesson.class_link : '');
+
+    const delBtn = document.createElement('button');
+    delBtn.textContent = 'Goge';
+    delBtn.style.marginLeft = '10px';
+    delBtn.onclick = async () => {
+      if (!confirm('Goge wannan darasin?')) return;
+      const { error: delErr } = await db.from('lessons').delete().eq('id', lesson.id);
+      if (!delErr) await loadStaffLessons();
+    };
+
+    row.appendChild(delBtn);
+    box.appendChild(row);
+  });
+}
+
 async function loadApplications() {
   const list = document.getElementById('application-list');
   list.textContent = 'Loading applications...';
@@ -612,4 +766,3 @@ db.auth.getSession().then(async ({ data }) => {
 
 </body>
 </html>
-
