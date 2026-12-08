@@ -34,6 +34,7 @@ h2{color:#073D32}
 .dark{background:#073D32;color:white}
 .dark h2{color:#D4AF37}
 .lesson-box{text-align:start;background:#f5f7f6;padding:14px;border-radius:8px;border-inline-start:4px solid #073D32;margin:12px 0}
+.announcement-box{text-align:start;background:#fffdf5;padding:14px;border-radius:8px;border:1px solid #e6d38a;border-inline-start:4px solid #D4AF37;margin:12px 0}
 .action-btn{background:#073D32;color:#fff;border:0;padding:10px 16px;border-radius:6px;cursor:pointer}
 .gold-link{display:inline-block;margin-top:8px;background:#D4AF37;color:#073D32;padding:8px 14px;border-radius:5px;text-decoration:none;font-weight:bold}
 .role-badge{display:inline-block;background:#073D32;color:#D4AF37;padding:4px 12px;border-radius:20px;font-size:13px;font-weight:bold;text-transform:uppercase}
@@ -212,6 +213,10 @@ h2{color:#073D32}
     <p><b data-i18n="stu_status_lbl">Status:</b> <span id="my-student-status"></span></p>
 
     <hr>
+    <h3 data-i18n="announcements_heading">Sanarwar Makaranta (Announcements)</h3>
+    <div id="student-announcements">Ana ɗora sanarwa...</div>
+
+    <hr>
     <h3 data-i18n="stu_lessons_heading">Darussana da Online Class</h3>
     <div id="student-lessons">Ana ɗora darussa...</div>
 
@@ -268,6 +273,23 @@ h2{color:#073D32}
     </div>
 
     <div id="supervision-banner" class="supervision-note" style="display:none;"></div>
+
+    <!-- ANNOUNCEMENTS SECTION (VISIBLE TO ALL STAFF; FORM FOR FOUNDER & ADMIN) -->
+    <hr>
+    <h3 data-i18n="announcements_heading">Sanarwar Makaranta (Announcements)</h3>
+    <div id="staff-announcement-form-wrap" style="display:none;background:#f5f7f6;padding:14px;border-radius:10px;margin-bottom:12px;">
+      <form id="announcementForm">
+        <label data-i18n="lbl_ann_title">Taken Sanarwa</label><br>
+        <input id="ann-title" required placeholder="Misali: Canjin lokacin Live Class" style="width:100%;padding:10px;margin:6px 0 10px;"><br>
+
+        <label data-i18n="lbl_ann_body">Saƙon Sanarwa</label><br>
+        <textarea id="ann-body" required style="width:100%;padding:10px;margin:6px 0 10px;"></textarea><br>
+
+        <button type="submit" class="action-btn" data-i18n="btn_post_ann">Aika Sanarwa</button>
+        <p id="ann-message"></p>
+      </form>
+    </div>
+    <div id="staff-announcements-list">Ana ɗora sanarwa...</div>
 
     <!-- 1. FOUNDER ONLY: DAUKAR SABON MALLAMI -->
     <div id="founder-hire-section" style="display:none;background:#f5f7f6;padding:16px;border-radius:10px;margin-top:16px;border:1px solid #D4AF37;">
@@ -408,6 +430,14 @@ const I18N = {
     stu_course_lbl: "Kwas:",
     stu_country_lbl: "Ƙasa:",
     stu_status_lbl: "Matsayi:",
+    announcements_heading: "Sanarwar Makaranta (Announcements)",
+    lbl_ann_title: "Taken Sanarwa",
+    lbl_ann_body: "Saƙon Sanarwa",
+    btn_post_ann: "Aika Sanarwa",
+    ann_loading: "Ana ɗora sanarwa...",
+    ann_empty: "Babu sanarwa a yanzu.",
+    ann_posting: "Ana aika sanarwa...",
+    ann_posted: "An wallafa sanarwa cikin nasara!",
     stu_lessons_heading: "Darussana da Online Class",
     staff_login_title: "Shiga na Mallami / Admin / Founder",
     staff_login_sub: "Shiga da asusun ma'aikaci (Mallami, Admin, ko Founder).",
@@ -509,6 +539,14 @@ const I18N = {
     stu_course_lbl: "Course:",
     stu_country_lbl: "Country:",
     stu_status_lbl: "Status:",
+    announcements_heading: "Academy Announcements",
+    lbl_ann_title: "Announcement Title",
+    lbl_ann_body: "Announcement Message",
+    btn_post_ann: "Post Announcement",
+    ann_loading: "Loading announcements...",
+    ann_empty: "No announcements yet.",
+    ann_posting: "Posting announcement...",
+    ann_posted: "Announcement published!",
     stu_lessons_heading: "My Lessons & Online Class",
     staff_login_title: "Teacher / Admin / Founder Login",
     staff_login_sub: "Sign in with your staff account (Teacher, Admin, or Founder).",
@@ -610,6 +648,14 @@ const I18N = {
     stu_course_lbl: "المقرر:",
     stu_country_lbl: "الدولة:",
     stu_status_lbl: "الحالة:",
+    announcements_heading: "إعلانات الأكاديمية (Announcements)",
+    lbl_ann_title: "عنوان الإعلان",
+    lbl_ann_body: "نص الإعلان",
+    btn_post_ann: "نشر الإعلان",
+    ann_loading: "جاري تحميل الإعلانات...",
+    ann_empty: "لا توجد إعلانات حالياً.",
+    ann_posting: "جاري نشر الإعلان...",
+    ann_posted: "تم نشر الإعلان بنجاح!",
     stu_lessons_heading: "دروسي والفصول المباشرة",
     staff_login_title: "دخول الأستاذ / الإدارة / المؤسس",
     staff_login_sub: "سجّل الدخول بحساب الهيئة الإدارية أو التعليمية.",
@@ -703,10 +749,97 @@ function setLanguage(lang) {
     renderTeachers();
     renderStudents();
     loadStaffLessons();
+    loadAnnouncements('staff-announcements-list', true);
     if (['founder', 'admin'].includes(currentStaffRole)) {
       loadApplications();
     }
+  } else if (document.getElementById('student-dashboard').style.display === 'block') {
+    loadAnnouncements('student-announcements', false);
   }
+}
+
+document.getElementById('announcementForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  if (!['founder', 'admin'].includes(currentStaffRole)) return;
+
+  const msg = document.getElementById('ann-message');
+  const title = document.getElementById('ann-title').value.trim();
+  const body = document.getElementById('ann-body').value.trim();
+  if (!title || !body) return;
+
+  msg.textContent = t('ann_posting');
+
+  const { error } = await db.from('announcements').insert([{
+    title,
+    body,
+    created_by: currentUserId
+  }]);
+
+  if (error) {
+    msg.textContent = 'Error: ' + error.message;
+    return;
+  }
+
+  e.target.reset();
+  msg.textContent = t('ann_posted');
+  await loadAnnouncements('staff-announcements-list', true);
+});
+
+async function loadAnnouncements(targetId, canDelete) {
+  const box = document.getElementById(targetId);
+  if (!box) return;
+  box.textContent = t('ann_loading');
+
+  const { data, error } = await db
+    .from('announcements')
+    .select('*')
+    .order('created_at', { ascending: false });
+
+  if (error) {
+    box.textContent = 'Error: ' + error.message;
+    return;
+  }
+
+  if (!data || !data.length) {
+    box.textContent = t('ann_empty');
+    return;
+  }
+
+  box.innerHTML = '';
+  data.forEach(ann => {
+    const card = document.createElement('div');
+    card.className = 'announcement-box';
+
+    const h4 = document.createElement('h4');
+    h4.style.margin = '0 0 6px 0';
+    h4.style.color = '#073D32';
+    h4.textContent = ann.title || '';
+
+    const p = document.createElement('p');
+    p.style.margin = '0 0 6px 0';
+    p.textContent = ann.body || '';
+
+    const meta = document.createElement('small');
+    meta.style.color = '#555';
+    meta.textContent = ann.created_at ? new Date(ann.created_at).toLocaleString() : '';
+
+    card.append(h4, p, meta);
+
+    if (canDelete && ['founder', 'admin'].includes(currentStaffRole)) {
+      const delBtn = document.createElement('button');
+      delBtn.type = 'button';
+      delBtn.textContent = t('delete_btn');
+      delBtn.style.marginInlineStart = '12px';
+      delBtn.onclick = async () => {
+        if (!confirm('Delete?')) return;
+        const { error: delErr } = await db.from('announcements').delete().eq('id', ann.id);
+        if (!delErr) await loadAnnouncements(targetId, canDelete);
+      };
+      card.appendChild(delBtn);
+    }
+
+    box.appendChild(card);
+  });
 }
 
 const form = document.getElementById("studentForm");
@@ -822,6 +955,7 @@ async function loadStudentDashboard() {
   document.getElementById('my-student-status').textContent = student.status || '';
 
   msg.textContent = 'Welcome to your student dashboard.';
+  await loadAnnouncements('student-announcements', false);
   await loadStudentLessons(student.course);
 }
 
@@ -924,6 +1058,8 @@ async function staffLogout() {
   cancelLessonEdit();
   document.getElementById('teacher-search').value = '';
   document.getElementById('student-search').value = '';
+  document.getElementById('staff-announcement-form-wrap').style.display = 'none';
+  document.getElementById('staff-announcements-list').textContent = '';
   document.getElementById('staff-lessons-list').textContent = '';
   document.getElementById('application-list').textContent = '';
   document.getElementById('student-list').textContent = '';
@@ -965,9 +1101,11 @@ function configureDashboardByRole(role) {
   const banner = document.getElementById('supervision-banner');
   const hireSec = document.getElementById('founder-hire-section');
   const adminSec = document.getElementById('admin-management-section');
+  const annFormWrap = document.getElementById('staff-announcement-form-wrap');
 
   badge.textContent = role + ' dashboard';
   document.getElementById('staff-role').textContent = t('role_prefix') + role;
+  annFormWrap.style.display = ['founder', 'admin'].includes(role) ? 'block' : 'none';
 
   if (role === 'founder') {
     title.textContent = t('founder_title');
@@ -1018,6 +1156,7 @@ async function loadStaffDashboard() {
 
   configureDashboardByRole(currentStaffRole);
 
+  await loadAnnouncements('staff-announcements-list', true);
   await loadStaffLessons();
 
   if (currentStaffRole === 'founder') {
