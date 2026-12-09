@@ -611,6 +611,7 @@ const I18N = {
     opt_gender_female: "Mace",
     lbl_email: "Imel",
     must_enter_email: "Da fatan za a rubuta sahihin adireshin imel (dole ne).",
+    email_already_applied: "An riga da an yi apply (rajista) da wannan imel ɗin. Ba zai yiwu a sake yin wani apply da wannan imel ɗin ba.",
     lbl_phone: "Lambar Waya",
     must_enter_phone: "Da fatan za a rubuta lambar waya.",
     lbl_country: "Ƙasa",
@@ -821,6 +822,7 @@ const I18N = {
     opt_gender_female: "Female",
     lbl_email: "Email",
     must_enter_email: "Please enter a valid email address (required).",
+    email_already_applied: "An application has already been submitted with this email address. You cannot submit another application using the same email.",
     lbl_phone: "Phone Number",
     must_enter_phone: "Please enter your phone number.",
     lbl_country: "Country",
@@ -1031,6 +1033,7 @@ const I18N = {
     opt_gender_female: "أنثى",
     lbl_email: "البريد الإلكتروني",
     must_enter_email: "يرجى إدخال بريد إلكتروني صحيح (مطلوب).",
+    email_already_applied: "تم التقديم مسبقاً باستخدام هذا البريد الإلكتروني. لا يمكن إرسال طلب تسجيل آخر بنفس البريد الإلكتروني.",
     lbl_phone: "رقم الهاتف",
     must_enter_phone: "يرجى إدخال رقم الهاتف.",
     lbl_country: "الدولة",
@@ -1533,6 +1536,30 @@ function showFieldError(fieldKey, messageText) {
   formMsg.textContent = "⚠️ " + messageText;
 }
 
+async function hasExistingApplicationWithEmail(normalizedEmail) {
+  const { data: appRows, error: appErr } = await db
+    .from("student_applications")
+    .select("id")
+    .ilike("email", normalizedEmail)
+    .limit(1);
+
+  if (!appErr && Array.isArray(appRows) && appRows.length > 0) {
+    return true;
+  }
+
+  const { data: stuRows, error: stuErr } = await db
+    .from("students")
+    .select("student_id")
+    .ilike("email", normalizedEmail)
+    .limit(1);
+
+  if (!stuErr && Array.isArray(stuRows) && stuRows.length > 0) {
+    return true;
+  }
+
+  return false;
+}
+
 Object.entries(APP_FIELD_MAP).forEach(([key, item]) => {
   if (item.input) {
     const evt = (key === "gender" || key === "language" || key === "agree_rules" || key === "photo") ? "change" : "input";
@@ -1627,7 +1654,15 @@ form.addEventListener("submit", async (event) => {
   msg.style.color = "#073D32";
   msg.textContent = t("submitting_app");
 
+  const normalizedEmail = emailVal.toLowerCase();
+
   try {
+    const alreadyApplied = await hasExistingApplicationWithEmail(normalizedEmail);
+    if (alreadyApplied) {
+      showFieldError("email", t("email_already_applied"));
+      return;
+    }
+
     let photoUrl = null;
 
     if (photoFile) {
@@ -1656,7 +1691,7 @@ form.addEventListener("submit", async (event) => {
     const payload = {
       full_name: fullName,
       gender,
-      email: emailVal.toLowerCase(),
+      email: normalizedEmail,
       phone: phoneVal,
       country: countryVal,
       age_group: "18_plus",
@@ -1673,7 +1708,9 @@ form.addEventListener("submit", async (event) => {
 
     if (error) {
       const errText = (error.message || "").toLowerCase();
-      if (errText.includes("email")) {
+      if (errText.includes("duplicate") || errText.includes("unique")) {
+        showFieldError("email", t("email_already_applied"));
+      } else if (errText.includes("email")) {
         showFieldError("email", error.message);
       } else if (errText.includes("phone")) {
         showFieldError("phone", error.message);
@@ -3143,21 +3180,35 @@ async function approveApplication(id, btnEl) {
         throw new Error(error.message);
       }
 
-      const generatedId = 'MTA-' + Math.floor(100000 + Math.random() * 900000);
+      const normalizedEmail = (appRow.email || '').trim().toLowerCase();
+      const { data: existingStu } = await db
+        .from('students')
+        .select('student_id')
+        .ilike('email', normalizedEmail)
+        .maybeSingle();
 
-      const { error: insertErr } = await db.from('students').insert([{
-        student_id: generatedId,
-        full_name: appRow.full_name,
-        email: appRow.email,
-        phone: appRow.phone,
-        country: appRow.country,
-        course: appRow.course || 'General',
-        photo_url: appRow.photo_url || null,
-        status: 'active'
-      }]);
+      let assignedId = existingStu && existingStu.student_id ? String(existingStu.student_id) : '';
 
-      if (insertErr && !insertErr.message.toLowerCase().includes('duplicate')) {
-        throw new Error(insertErr.message);
+      if (!assignedId) {
+        const { data: insertedStu, error: insertErr } = await db
+          .from('students')
+          .insert([{
+            full_name: appRow.full_name,
+            email: normalizedEmail,
+            phone: appRow.phone,
+            country: appRow.country,
+            course: appRow.course || 'General',
+            photo_url: appRow.photo_url || null,
+            status: 'active',
+            admitted_at: new Date().toISOString()
+          }])
+          .select('student_id')
+          .maybeSingle();
+
+        if (insertErr && !insertErr.message.toLowerCase().includes('duplicate')) {
+          throw new Error(insertErr.message);
+        }
+        assignedId = (insertedStu && insertedStu.student_id) ? String(insertedStu.student_id) : 'Admitted';
       }
 
       const { error: updErr } = await db
@@ -3170,10 +3221,10 @@ async function approveApplication(id, btnEl) {
       }
 
       data = {
-        message: 'An amince da ' + (appRow.full_name || 'ɗalibi') + ' (' + generatedId + ')!',
-        email: appRow.email || '',
+        message: 'An amince da ' + (appRow.full_name || 'ɗalibi') + ' (' + assignedId + ')!',
+        email: normalizedEmail,
         subject: 'Admission Approved - Mishkat Al-Thaqalayn Academy',
-        body: 'Assalamu Alaikum ' + (appRow.full_name || '') + ',\n\nAn karɓi rajistarka a Mishkat Al-Thaqalayn Academy.\nStudent ID: ' + generatedId
+        body: 'Assalamu Alaikum ' + (appRow.full_name || '') + ',\n\nAn karɓi rajistarka a Mishkat Al-Thaqalayn Academy.\nStudent ID: ' + assignedId
       };
     }
 
