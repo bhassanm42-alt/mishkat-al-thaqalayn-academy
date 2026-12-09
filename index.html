@@ -1808,7 +1808,7 @@ async function loadStudentAttendanceHistory() {
 
   const items = data.map(row => {
     const title = row.lesson_title || row.course || 'Class';
-    return `${title} (${row.attendance_date || formatDate(row.created_at, false)})`;
+    return `${title} (${(row.attendance_date || '').slice(0, 10) || formatDate(row.created_at, false)})`;
   });
   histEl.textContent = t('att_history_label') + items.join(' • ');
 }
@@ -2963,7 +2963,7 @@ function renderAttendanceRecords() {
   const dateFilter = (document.getElementById('attendance-date-filter')?.value || '').trim();
 
   const filtered = loadedAttendance.filter(rec => {
-    const matchDate = !dateFilter || (rec.attendance_date || '') === dateFilter;
+    const matchDate = !dateFilter || (rec.attendance_date || '').slice(0, 10) === dateFilter;
     const matchQuery = !query ||
       (rec.student_name || '').toLowerCase().includes(query) ||
       (rec.student_id || '').toLowerCase().includes(query) ||
@@ -3008,7 +3008,7 @@ function renderAttendanceRecords() {
     meta.textContent =
       'Lesson: ' + (rec.lesson_title || '-') +
       ' | Course: ' + (rec.course || '-') +
-      ' | Date: ' + (rec.attendance_date || '-') +
+      ' | Date: ' + ((rec.attendance_date || '').slice(0, 10) || '-') +
       ' | Time: ' + formatDate(rec.created_at, true);
 
     card.append(headerRow, meta);
