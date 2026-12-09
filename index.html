@@ -493,7 +493,7 @@ header h2{color:#D4AF37;margin:6px 0 2px 0;font-size:22px}
         <strong id="pending-count">0</strong>
       </p>
 
-      <p id="application-notice" style="color:#087443;"></p>
+      <p id="application-notice" style="color:#087443;font-weight:bold;"></p>
 
       <div id="application-list">Ana ɗora rajista...</div>
 
@@ -2709,6 +2709,7 @@ async function loadApplications() {
     );
 
     if (newApplications.length > 0) {
+      document.getElementById('application-notice').style.color = '#087443';
       document.getElementById('application-notice').textContent =
         t('new_apps_alert_pre') + newApplications.length + t('new_apps_alert_post');
     }
@@ -2755,15 +2756,17 @@ async function loadApplications() {
       if (['founder', 'admin'].includes(currentStaffRole)) {
         const button = document.createElement('button');
         button.type = 'button';
+        button.className = 'action-btn';
         button.textContent = t('approve_btn');
-        button.style.padding = '10px';
-        button.onclick = () => approveApplication(app.id);
+        button.style.padding = '10px 16px';
+        button.onclick = () => approveApplication(app.id, button);
         item.appendChild(button);
 
         const rejectButton = document.createElement('button');
         rejectButton.type = 'button';
+        rejectButton.className = 'student-remove-btn';
         rejectButton.textContent = t('reject_btn');
-        rejectButton.style.padding = '10px';
+        rejectButton.style.padding = '10px 16px';
         rejectButton.style.marginInlineStart = '10px';
         rejectButton.onclick = () => rejectApplication(app.id);
         item.appendChild(rejectButton);
@@ -3106,44 +3109,107 @@ async function removeStudent(studentId, studentName) {
   await loadStudents();
 }
 
-async function approveApplication(id) {
+async function approveApplication(id, btnEl) {
   if (!['founder', 'admin'].includes(currentStaffRole)) {
     alert(t('staff_access_denied'));
     return;
   }
-  if (!confirm(t('confirm_approve'))) return;
 
-  const { data, error } = await db.rpc(
-    'approve_student_application',
-    { p_application_id: id }
-  );
-
+  const noticeEl = document.getElementById('application-notice');
   const staffMsgEl = document.getElementById('staff-message');
-  if (error) {
-    staffMsgEl.textContent = error.message;
-  } else if (data && typeof data === 'object') {
-    const mailtoUrl =
-      'mailto:' + encodeURIComponent(data.email || '') +
-      '?subject=' + encodeURIComponent(data.subject || '') +
-      '&body=' + encodeURIComponent(data.body || '');
+  const originalText = btnEl ? btnEl.textContent : t('approve_btn');
 
-    staffMsgEl.innerHTML = '';
-    const txt = document.createElement('span');
-    txt.textContent = (data.message || '') + ' ' + t('email_sent_notice') + (data.email || '') + ' ';
-
-    const mailBtn = document.createElement('a');
-    mailBtn.href = mailtoUrl;
-    mailBtn.className = 'gold-link';
-    mailBtn.style.marginTop = '4px';
-    mailBtn.textContent = t('send_email_now_btn');
-
-    staffMsgEl.append(txt, mailBtn);
-  } else {
-    staffMsgEl.textContent = data;
+  if (btnEl) {
+    btnEl.disabled = true;
+    btnEl.textContent = 'Ana amincewa...';
   }
+  noticeEl.style.color = '#073D32';
+  noticeEl.textContent = 'Ana amincewa da ɗalibi...';
 
-  await loadApplications();
-  await loadStudents();
+  try {
+    let { data, error } = await db.rpc(
+      'approve_student_application',
+      { p_application_id: id }
+    );
+
+    if (error) {
+      const { data: appRow, error: fetchErr } = await db
+        .from('student_applications')
+        .select('*')
+        .eq('id', id)
+        .single();
+
+      if (fetchErr || !appRow) {
+        throw new Error(error.message);
+      }
+
+      const generatedId = 'MTA-' + Math.floor(100000 + Math.random() * 900000);
+
+      const { error: insertErr } = await db.from('students').insert([{
+        student_id: generatedId,
+        full_name: appRow.full_name,
+        email: appRow.email,
+        phone: appRow.phone,
+        country: appRow.country,
+        course: appRow.course || 'General',
+        photo_url: appRow.photo_url || null,
+        status: 'active'
+      }]);
+
+      if (insertErr && !insertErr.message.toLowerCase().includes('duplicate')) {
+        throw new Error(insertErr.message);
+      }
+
+      const { error: updErr } = await db
+        .from('student_applications')
+        .update({ status: 'approved' })
+        .eq('id', id);
+
+      if (updErr) {
+        throw new Error(updErr.message);
+      }
+
+      data = {
+        message: 'An amince da ' + (appRow.full_name || 'ɗalibi') + ' (' + generatedId + ')!',
+        email: appRow.email || '',
+        subject: 'Admission Approved - Mishkat Al-Thaqalayn Academy',
+        body: 'Assalamu Alaikum ' + (appRow.full_name || '') + ',\n\nAn karɓi rajistarka a Mishkat Al-Thaqalayn Academy.\nStudent ID: ' + generatedId
+      };
+    }
+
+    noticeEl.style.color = '#087443';
+    if (data && typeof data === 'object') {
+      const mailtoUrl =
+        'mailto:' + encodeURIComponent(data.email || '') +
+        '?subject=' + encodeURIComponent(data.subject || '') +
+        '&body=' + encodeURIComponent(data.body || '');
+
+      noticeEl.innerHTML = '';
+      const txt = document.createElement('span');
+      txt.textContent = (data.message || 'An amince!') + ' ' + t('email_sent_notice') + (data.email || '') + ' ';
+
+      const mailBtn = document.createElement('a');
+      mailBtn.href = mailtoUrl;
+      mailBtn.className = 'gold-link';
+      mailBtn.style.marginTop = '4px';
+      mailBtn.textContent = t('send_email_now_btn');
+
+      noticeEl.append(txt, mailBtn);
+      staffMsgEl.textContent = data.message || '';
+    } else {
+      noticeEl.textContent = '✅ ' + (data || 'An amince da ɗalibi!');
+    }
+
+    await loadApplications();
+    await loadStudents();
+  } catch (err) {
+    noticeEl.style.color = '#b91c1c';
+    noticeEl.textContent = '⚠️ Kuskure: ' + (err.message || err);
+    if (btnEl) {
+      btnEl.disabled = false;
+      btnEl.textContent = originalText;
+    }
+  }
 }
 
 async function rejectApplication(id) {
