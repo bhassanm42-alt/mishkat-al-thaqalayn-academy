@@ -187,8 +187,8 @@ header h2{color:#D4AF37;margin:6px 0 2px 0;font-size:22px}
     </div>
 
     <div id="field-wrap-email" style="margin-top:14px;">
-      <label for="app-email" data-i18n="lbl_email_opt">Imel (ba dole ba)</label><br>
-      <input id="app-email" name="email" type="email" class="app-input"><br>
+      <label for="app-email" data-i18n="lbl_email">Imel</label><br>
+      <input id="app-email" name="email" type="email" class="app-input" required><br>
       <small id="err-email" class="app-field-err"></small>
     </div>
 
@@ -609,8 +609,8 @@ const I18N = {
     must_choose_gender: "Da fatan za a zaɓi jinsi.",
     opt_gender_male: "Namiji",
     opt_gender_female: "Mace",
-    lbl_email_opt: "Imel (ba dole ba)",
-    invalid_email_fmt: "Da fatan za a rubuta sahihin adireshin imel ko a bar shi babu komai.",
+    lbl_email: "Imel",
+    must_enter_email: "Da fatan za a rubuta sahihin adireshin imel (dole ne).",
     lbl_phone: "Lambar Waya",
     must_enter_phone: "Da fatan za a rubuta lambar waya.",
     lbl_country: "Ƙasa",
@@ -627,6 +627,8 @@ const I18N = {
     submitting_app: "Ana aikawa...",
     app_failed: "Aika rajista bai yi nasara ba. Duba bayananka sannan ka sake gwadawa.",
     app_success: "An aika rajista cikin nasara!",
+    email_sent_notice: "An shirya saƙon karɓa zuwa imel ɗin ɗalibi: ",
+    send_email_now_btn: "📧 Tura Imel Yanzu",
     stu_panel_title: "Shiga & Dashboard na Ɗalibi",
     stu_panel_sub: "Shiga ko ka buɗe sabon asusun ɗalibi.",
     btn_login: "Shiga (Login)",
@@ -817,8 +819,8 @@ const I18N = {
     must_choose_gender: "Please select your gender.",
     opt_gender_male: "Male",
     opt_gender_female: "Female",
-    lbl_email_opt: "Email (optional)",
-    invalid_email_fmt: "Please enter a valid email address or leave it blank.",
+    lbl_email: "Email",
+    must_enter_email: "Please enter a valid email address (required).",
     lbl_phone: "Phone Number",
     must_enter_phone: "Please enter your phone number.",
     lbl_country: "Country",
@@ -835,6 +837,8 @@ const I18N = {
     submitting_app: "Submitting...",
     app_failed: "Submission failed. Please check your details and try again.",
     app_success: "Application submitted successfully!",
+    email_sent_notice: "Acceptance email prepared for student: ",
+    send_email_now_btn: "📧 Send Email Now",
     stu_panel_title: "Student Login & Dashboard",
     stu_panel_sub: "Login or create your student account.",
     btn_login: "Login",
@@ -1025,8 +1029,8 @@ const I18N = {
     must_choose_gender: "يرجى اختيار الجنس.",
     opt_gender_male: "ذكر",
     opt_gender_female: "أنثى",
-    lbl_email_opt: "البريد الإلكتروني (اختياري)",
-    invalid_email_fmt: "يرجى إدخال بريد إلكتروني صحيح أو تركه فارغاً.",
+    lbl_email: "البريد الإلكتروني",
+    must_enter_email: "يرجى إدخال بريد إلكتروني صحيح (مطلوب).",
     lbl_phone: "رقم الهاتف",
     must_enter_phone: "يرجى إدخال رقم الهاتف.",
     lbl_country: "الدولة",
@@ -1043,6 +1047,8 @@ const I18N = {
     submitting_app: "جاري الإرسال...",
     app_failed: "فشل إرسال الطلب. يرجى التحقق من البيانات والمحاولة مرة أخرى.",
     app_success: "تم إرسال طلب التسجيل بنجاح!",
+    email_sent_notice: "تم تجهيز رسالة القبول لبريد الطالب: ",
+    send_email_now_btn: "📧 إرسال البريد الآن",
     stu_panel_title: "دخول ولوحة تحكم الطالب",
     stu_panel_sub: "سجّل الدخول أو أنشئ حساب الطالب الخاص بك.",
     btn_login: "تسجيل الدخول",
@@ -1596,8 +1602,8 @@ form.addEventListener("submit", async (event) => {
     showFieldError("gender", t("must_choose_gender"));
     return;
   }
-  if (emailVal && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal)) {
-    showFieldError("email", t("invalid_email_fmt"));
+  if (!emailVal || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal)) {
+    showFieldError("email", t("must_enter_email"));
     return;
   }
   if (!phoneVal) {
@@ -1650,7 +1656,7 @@ form.addEventListener("submit", async (event) => {
     const payload = {
       full_name: fullName,
       gender,
-      email: emailVal || null,
+      email: emailVal.toLowerCase(),
       phone: phoneVal,
       country: countryVal,
       age_group: "18_plus",
@@ -3112,8 +3118,29 @@ async function approveApplication(id) {
     { p_application_id: id }
   );
 
-  document.getElementById('staff-message').textContent =
-    error ? error.message : data;
+  const staffMsgEl = document.getElementById('staff-message');
+  if (error) {
+    staffMsgEl.textContent = error.message;
+  } else if (data && typeof data === 'object') {
+    const mailtoUrl =
+      'mailto:' + encodeURIComponent(data.email || '') +
+      '?subject=' + encodeURIComponent(data.subject || '') +
+      '&body=' + encodeURIComponent(data.body || '');
+
+    staffMsgEl.innerHTML = '';
+    const txt = document.createElement('span');
+    txt.textContent = (data.message || '') + ' ' + t('email_sent_notice') + (data.email || '') + ' ';
+
+    const mailBtn = document.createElement('a');
+    mailBtn.href = mailtoUrl;
+    mailBtn.className = 'gold-link';
+    mailBtn.style.marginTop = '4px';
+    mailBtn.textContent = t('send_email_now_btn');
+
+    staffMsgEl.append(txt, mailBtn);
+  } else {
+    staffMsgEl.textContent = data;
+  }
 
   await loadApplications();
   await loadStudents();
