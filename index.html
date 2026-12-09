@@ -32,6 +32,13 @@ header h2{color:#D4AF37;margin:6px 0 2px 0;font-size:22px}
 .menu-choice.active{background:#073D32;color:#D4AF37;border-color:#D4AF37}
 .menu-choice.active small{color:#f5f5ef}
 
+.staff-sub-menu-wrap{background:#f5f7f6;border:1px solid #cbd5d0;border-radius:12px;padding:14px;margin:14px 0}
+.staff-sub-menu-title{margin:0 0 10px 0;color:#073D32;font-size:16px}
+.staff-sub-menu-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px}
+.staff-sub-btn{background:#fff;color:#073D32;border:2px solid #073D32;border-radius:9px;padding:10px 8px;font-weight:bold;font-size:13px;cursor:pointer;text-align:center;transition:0.15s}
+.staff-sub-btn.active{background:#073D32;color:#D4AF37;border-color:#D4AF37}
+.staff-sub-panel{display:none;margin-top:14px;padding-top:12px;border-top:1px solid #dce4e0}
+
 .info-section{max-width:900px;margin:18px auto 26px auto;padding:22px 18px;background:#fff;border-radius:12px;box-shadow:0 4px 14px rgba(0,0,0,0.05);text-align:center}
 .info-section h2{color:#073D32;margin-top:0}
 .cards{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;margin-top:14px}
@@ -439,169 +446,190 @@ header h2{color:#D4AF37;margin:6px 0 2px 0;font-size:22px}
 
     <div id="supervision-banner" class="supervision-note" style="display:none;"></div>
 
-    <hr>
-    <h3 data-i18n="announcements_heading">Sanarwar Makaranta</h3>
-    <div id="staff-announcement-form-wrap" style="display:none;background:#f5f7f6;padding:14px;border-radius:10px;margin-bottom:12px;">
-      <form id="announcementForm">
-        <label data-i18n="lbl_ann_title">Taken Sanarwa</label><br>
-        <input id="ann-title" required placeholder="Misali: Canjin lokacin Live Class" style="width:100%;padding:10px;margin:6px 0 10px;"><br>
+    <nav id="staff-sub-menu" class="staff-sub-menu-wrap" aria-label="Admin & Founder Menu">
+      <h4 class="staff-sub-menu-title" data-i18n="staff_menu_heading">Menu na Gudanarwa — Zaɓi Sashe</h4>
+      <div class="staff-sub-menu-grid">
+        <button type="button" id="subbtn-announcements" class="staff-sub-btn" onclick="openStaffSubSection('announcements')" data-i18n="sub_menu_announcements">📢 Sanarwa</button>
+        <button type="button" id="subbtn-hire" class="staff-sub-btn" onclick="openStaffSubSection('hire')" data-i18n="sub_menu_hire">👨‍🏫 Ɗaukar Mallami &amp; Class</button>
+        <button type="button" id="subbtn-lessons" class="staff-sub-btn" onclick="openStaffSubSection('lessons')" data-i18n="sub_menu_lessons">📚 Darussa / Online Class</button>
+        <button type="button" id="subbtn-classes" class="staff-sub-btn" onclick="openStaffSubSection('classes')" data-i18n="sub_menu_classes">🏫 Ajujuwa &amp; Ɗalibai</button>
+        <button type="button" id="subbtn-apps" class="staff-sub-btn" onclick="openStaffSubSection('apps')"><span data-i18n="sub_menu_apps">📝 Rajistar Ɗalibai</span> (<span id="pending-count">0</span>)</button>
+        <button type="button" id="subbtn-students" class="staff-sub-btn" onclick="openStaffSubSection('students')" data-i18n="sub_menu_students">🎓 Ɗaliban Rajista</button>
+        <button type="button" id="subbtn-attendance" class="staff-sub-btn" onclick="openStaffSubSection('attendance')"><span data-i18n="sub_menu_attendance">📋 Attendance</span> (<span id="attendance-count">0</span>)</button>
+      </div>
+    </nav>
 
-        <label data-i18n="lbl_ann_body">Saƙon Sanarwa</label><br>
-        <textarea id="ann-body" required style="width:100%;padding:10px;margin:6px 0 10px;"></textarea><br>
+    <div id="subpanel-announcements" class="staff-sub-panel">
+      <h3 data-i18n="announcements_heading">Sanarwar Makaranta</h3>
+      <div id="staff-announcement-form-wrap" style="display:none;background:#f5f7f6;padding:14px;border-radius:10px;margin-bottom:12px;">
+        <form id="announcementForm">
+          <label data-i18n="lbl_ann_title">Taken Sanarwa</label><br>
+          <input id="ann-title" required placeholder="Misali: Canjin lokacin Live Class" style="width:100%;padding:10px;margin:6px 0 10px;"><br>
 
-        <button type="submit" class="action-btn" data-i18n="btn_post_ann">Aika Sanarwa</button>
-        <p id="ann-message"></p>
-      </form>
+          <label data-i18n="lbl_ann_body">Saƙon Sanarwa</label><br>
+          <textarea id="ann-body" required style="width:100%;padding:10px;margin:6px 0 10px;"></textarea><br>
+
+          <button type="submit" class="action-btn" data-i18n="btn_post_ann">Aika Sanarwa</button>
+          <p id="ann-message"></p>
+        </form>
+      </div>
+      <div id="staff-announcements-list">Ana ɗora sanarwa...</div>
     </div>
-    <div id="staff-announcements-list">Ana ɗora sanarwa...</div>
 
-    <div id="staff-hire-section" style="display:none;background:#f5f7f6;padding:16px;border-radius:10px;margin-top:16px;border:1px solid #D4AF37;">
-      <h3 style="margin-top:0;" data-i18n="hire_heading">Ɗaukar Sabon Mallami (Founder &amp; Admin)</h3>
-      <p style="font-size:14px;" data-i18n="hire_desc">Saka bayanan sabon Mallami domin ba shi matsayin teacher kai tsaye (Founder da Admin na da wannan dama).</p>
-      <form id="hireTeacherForm">
-        <label data-i18n="lbl_teacher_name">Sunan Mallami (Full Name)</label><br>
-        <input id="teacher-name" required placeholder="Misali: Malam Yusuf Hassan" style="width:100%;padding:10px;margin:6px 0 12px;"><br>
+    <div id="subpanel-hire" class="staff-sub-panel">
+      <div id="staff-hire-section" style="display:none;background:#f5f7f6;padding:16px;border-radius:10px;border:1px solid #D4AF37;">
+        <h3 style="margin-top:0;" data-i18n="hire_heading">Ɗaukar Sabon Mallami (Founder &amp; Admin)</h3>
+        <p style="font-size:14px;" data-i18n="hire_desc">Saka bayanan sabon Mallami domin ba shi matsayin teacher kai tsaye (Founder da Admin na da wannan dama).</p>
+        <form id="hireTeacherForm">
+          <label data-i18n="lbl_teacher_name">Sunan Mallami (Full Name)</label><br>
+          <input id="teacher-name" required placeholder="Misali: Malam Yusuf Hassan" style="width:100%;padding:10px;margin:6px 0 12px;"><br>
 
-        <label data-i18n="lbl_teacher_email">Imel ɗin Mallami (Email)</label><br>
-        <input id="teacher-email" type="email" required placeholder="mallami@example.com" style="width:100%;padding:10px;margin:6px 0 12px;"><br>
+          <label data-i18n="lbl_teacher_email">Imel ɗin Mallami (Email)</label><br>
+          <input id="teacher-email" type="email" required placeholder="mallami@example.com" style="width:100%;padding:10px;margin:6px 0 12px;"><br>
 
-        <label data-i18n="lbl_teacher_phone">Lambar Waya (Phone - ba dole ba)</label><br>
-        <input id="teacher-phone" placeholder="080..." style="width:100%;padding:10px;margin:6px 0 12px;"><br>
+          <label data-i18n="lbl_teacher_phone">Lambar Waya (Phone - ba dole ba)</label><br>
+          <input id="teacher-phone" placeholder="080..." style="width:100%;padding:10px;margin:6px 0 12px;"><br>
 
-        <label data-i18n="lbl_teacher_course">Kwas / Darasin da Zai Koyar (Course / Class)</label><br>
-        <select id="teacher-course" required style="width:100%;padding:10px;margin:6px 0 12px;background:#fff;">
+          <label data-i18n="lbl_teacher_course">Kwas / Darasin da Zai Koyar (Course / Class)</label><br>
+          <select id="teacher-course" required style="width:100%;padding:10px;margin:6px 0 12px;background:#fff;">
+            <option value="" data-i18n="opt_choose">Zaɓi</option>
+            <option value="Islamic Studies" data-i18n="opt_course_islamic">Ilimin Musulunci (Religious studies according to the teachings of Ahlulbayt A.S.)</option>
+            <option value="Arabic Language" data-i18n="opt_course_arabic">Harshen Larabci (Learning Arabic and understanding classical and modern texts)</option>
+            <option value="General" data-i18n="opt_course_general">General (Duka Ajujuwan Biyu — Ilimin Musulunci da Harshen Larabci)</option>
+          </select><br>
+
+          <label for="teacher-subject" data-i18n="lbl_teacher_subject">Subject / Maudu'in Da Zai Karantar</label><br>
+          <input id="teacher-subject" required placeholder="Misali: Fiqh / Nahwu / Balagha / Tafsir" style="width:100%;padding:10px;margin:6px 0 12px;background:#fff;"><br>
+
+          <button type="submit" class="action-btn" data-i18n="btn_hire_teacher">Ɗauki Mallami</button>
+          <p id="hire-teacher-message"></p>
+        </form>
+
+        <div style="background:#fff;padding:14px;border-radius:10px;border:1px solid #cbd5d0;margin-top:14px;">
+          <h4 style="margin:0 0 8px 0;color:#073D32;" data-i18n="assign_teacher_class_heading">🏫 Saka Mallami Cikin Class &amp; Sabunta Subject</h4>
+          <p style="margin:0 0 10px 0;font-size:13px;color:#4a5d55;" data-i18n="assign_teacher_class_desc">Zaɓi Mallami, class ɗin da zai koyar (duk class ɗin da aka saka shi a ciki, a nan ne kaɗai zai iya ɗora darasi), da subject ɗinsa.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
+            <select id="quick-teacher-select" style="flex:1;min-width:190px;padding:10px;border:1px solid #bbb;border-radius:6px;background:#fff;">
+              <option value="" data-i18n="opt_choose_teacher">Zaɓi Mallami...</option>
+            </select>
+            <select id="quick-teacher-course-select" style="flex:1;min-width:190px;padding:10px;border:1px solid #bbb;border-radius:6px;background:#fff;">
+              <option value="Islamic Studies" data-i18n="opt_course_islamic">Ilimin Musulunci</option>
+              <option value="Arabic Language" data-i18n="opt_course_arabic">Harshen Larabci</option>
+              <option value="General" data-i18n="opt_course_general">General (Duka Ajujuwan Biyu)</option>
+            </select>
+            <input id="quick-teacher-subject-input" placeholder="Subject (misali: Fiqh, Nahwu)" style="flex:1;min-width:180px;padding:10px;border:1px solid #bbb;border-radius:6px;background:#fff;">
+            <button type="button" class="action-btn" onclick="handleQuickTeacherClassAssign()" data-i18n="btn_assign_teacher_class">Saka Mallami A Class</button>
+          </div>
+          <p id="teacher-class-assign-message" style="font-weight:bold;margin:8px 0 0 0;"></p>
+        </div>
+
+        <h4 data-i18n="teachers_list_heading">Jerin Malamai</h4>
+        <input id="teacher-search" type="search" class="search-input" placeholder="Binciki mallami ta suna, kwas, subject, imel, ko matsayi..." oninput="renderTeachers()">
+        <div id="teachers-list">Ana ɗora malamai...</div>
+      </div>
+    </div>
+
+    <div id="subpanel-lessons" class="staff-sub-panel">
+      <h3 id="lesson-form-heading" data-i18n="lesson_form_new">Saka Sabon Darasi / Link na Online Class</h3>
+      <div id="teacher-status-note" class="supervision-note" style="display:none;"></div>
+      <form id="lessonForm">
+        <input type="hidden" id="lesson-edit-id">
+
+        <label data-i18n="lbl_lesson_title">Taken Darasi / Maudu'i</label><br>
+        <input id="lesson-title" required placeholder="Misali: Darasi na 1 - Tauhidi" style="width:100%;padding:10px;margin:6px 0 12px;"><br>
+
+        <label data-i18n="lbl_lesson_course">Kwas / Aji</label><br>
+        <select id="lesson-course" required style="width:100%;padding:10px;margin:6px 0 12px;background:#fff;">
           <option value="" data-i18n="opt_choose">Zaɓi</option>
           <option value="Islamic Studies" data-i18n="opt_course_islamic">Ilimin Musulunci (Religious studies according to the teachings of Ahlulbayt A.S.)</option>
           <option value="Arabic Language" data-i18n="opt_course_arabic">Harshen Larabci (Learning Arabic and understanding classical and modern texts)</option>
-          <option value="General" data-i18n="opt_course_general">General (Duka Ajujuwan Biyu — Ilimin Musulunci da Harshen Larabci)</option>
         </select><br>
 
-        <label for="teacher-subject" data-i18n="lbl_teacher_subject">Subject / Maudu'in Da Zai Karantar</label><br>
-        <input id="teacher-subject" required placeholder="Misali: Fiqh / Nahwu / Balagha / Tafsir" style="width:100%;padding:10px;margin:6px 0 12px;background:#fff;"><br>
+        <label data-i18n="lbl_lesson_link">Link ɗin Online Class (Google Meet, Zoom, YouTube, ko PDF)</label><br>
+        <input id="lesson-link" type="url" placeholder="https://..." style="width:100%;padding:10px;margin:6px 0 12px;"><br>
 
-        <button type="submit" class="action-btn" data-i18n="btn_hire_teacher">Ɗauki Mallami</button>
-        <p id="hire-teacher-message"></p>
+        <label data-i18n="lbl_lesson_note">Bayani ko Lokacin Karatu (ba dole ba)</label><br>
+        <input id="lesson-note" placeholder="Misali: Lahadi 8:00 na dare" style="width:100%;padding:10px;margin:6px 0 12px;"><br>
+
+        <button type="submit" id="lesson-submit-btn" class="action-btn" data-i18n="btn_send_lesson">Aika Darasi</button>
+        <button type="button" id="lesson-cancel-edit" onclick="cancelLessonEdit()" style="display:none;margin-inline-start:8px;padding:10px 14px;border-radius:6px;cursor:pointer;" data-i18n="btn_cancel_edit">Soke Gyara</button>
+        <p id="lesson-message"></p>
       </form>
 
-      <div style="background:#fff;padding:14px;border-radius:10px;border:1px solid #cbd5d0;margin-top:14px;">
-        <h4 style="margin:0 0 8px 0;color:#073D32;" data-i18n="assign_teacher_class_heading">🏫 Saka Mallami Cikin Class &amp; Sabunta Subject</h4>
-        <p style="margin:0 0 10px 0;font-size:13px;color:#4a5d55;" data-i18n="assign_teacher_class_desc">Zaɓi Mallami, class ɗin da zai koyar (duk class ɗin da aka saka shi a ciki, a nan ne kaɗai zai iya ɗora darasi), da subject ɗinsa.</p>
-        <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
-          <select id="quick-teacher-select" style="flex:1;min-width:190px;padding:10px;border:1px solid #bbb;border-radius:6px;background:#fff;">
-            <option value="" data-i18n="opt_choose_teacher">Zaɓi Mallami...</option>
-          </select>
-          <select id="quick-teacher-course-select" style="flex:1;min-width:190px;padding:10px;border:1px solid #bbb;border-radius:6px;background:#fff;">
-            <option value="Islamic Studies" data-i18n="opt_course_islamic">Ilimin Musulunci</option>
-            <option value="Arabic Language" data-i18n="opt_course_arabic">Harshen Larabci</option>
-            <option value="General" data-i18n="opt_course_general">General (Duka Ajujuwan Biyu)</option>
-          </select>
-          <input id="quick-teacher-subject-input" placeholder="Subject (misali: Fiqh, Nahwu)" style="flex:1;min-width:180px;padding:10px;border:1px solid #bbb;border-radius:6px;background:#fff;">
-          <button type="button" class="action-btn" onclick="handleQuickTeacherClassAssign()" data-i18n="btn_assign_teacher_class">Saka Mallami A Class</button>
-        </div>
-        <p id="teacher-class-assign-message" style="font-weight:bold;margin:8px 0 0 0;"></p>
-      </div>
-
-      <h4 data-i18n="teachers_list_heading">Jerin Malamai</h4>
-      <input id="teacher-search" type="search" class="search-input" placeholder="Binciki mallami ta suna, kwas, subject, imel, ko matsayi..." oninput="renderTeachers()">
-      <div id="teachers-list">Ana ɗora malamai...</div>
+      <div id="staff-lessons-list"></div>
     </div>
 
-    <hr>
-    <h3 id="lesson-form-heading" data-i18n="lesson_form_new">Saka Sabon Darasi / Link na Online Class</h3>
-    <div id="teacher-status-note" class="supervision-note" style="display:none;"></div>
-    <form id="lessonForm">
-      <input type="hidden" id="lesson-edit-id">
-
-      <label data-i18n="lbl_lesson_title">Taken Darasi / Maudu'i</label><br>
-      <input id="lesson-title" required placeholder="Misali: Darasi na 1 - Tauhidi" style="width:100%;padding:10px;margin:6px 0 12px;"><br>
-
-      <label data-i18n="lbl_lesson_course">Kwas / Aji</label><br>
-      <select id="lesson-course" required style="width:100%;padding:10px;margin:6px 0 12px;background:#fff;">
-        <option value="" data-i18n="opt_choose">Zaɓi</option>
-        <option value="Islamic Studies" data-i18n="opt_course_islamic">Ilimin Musulunci (Religious studies according to the teachings of Ahlulbayt A.S.)</option>
-        <option value="Arabic Language" data-i18n="opt_course_arabic">Harshen Larabci (Learning Arabic and understanding classical and modern texts)</option>
-      </select><br>
-
-      <label data-i18n="lbl_lesson_link">Link ɗin Online Class (Google Meet, Zoom, YouTube, ko PDF)</label><br>
-      <input id="lesson-link" type="url" placeholder="https://..." style="width:100%;padding:10px;margin:6px 0 12px;"><br>
-
-      <label data-i18n="lbl_lesson_note">Bayani ko Lokacin Karatu (ba dole ba)</label><br>
-      <input id="lesson-note" placeholder="Misali: Lahadi 8:00 na dare" style="width:100%;padding:10px;margin:6px 0 12px;"><br>
-
-      <button type="submit" id="lesson-submit-btn" class="action-btn" data-i18n="btn_send_lesson">Aika Darasi</button>
-      <button type="button" id="lesson-cancel-edit" onclick="cancelLessonEdit()" style="display:none;margin-inline-start:8px;padding:10px 14px;border-radius:6px;cursor:pointer;" data-i18n="btn_cancel_edit">Soke Gyara</button>
-      <p id="lesson-message"></p>
-    </form>
-
-    <div id="staff-lessons-list"></div>
-
     <div id="admin-management-section" style="display:none;">
-      <hr>
-      <h3 data-i18n="classes_section_heading">🏫 Ajujuwan Darussa Biyu &amp; Saka Ɗalibai (Classes &amp; Enrollment)</h3>
-      <p style="font-size:14px;" data-i18n="classes_section_desc">Aji biyu na makarantar: Ilimin Musulunci (Ahlulbayt A.S.) da Harshen Larabci. Ɗaliban da ke "General" na cikin ajujuwan biyu, kuma kana iya saka ɗalibi a kowane aji.</p>
-      <div class="classes-grid">
-        <div class="class-room-card">
-          <h4 style="margin:0 0 6px 0;color:#073D32;" data-i18n="class_islamic_title">Aji 1: Ilimin Musulunci (Ahlulbayt A.S.)</h4>
-          <p style="margin:0 0 8px 0;font-size:13px;" data-i18n="course_1_desc">Religious studies according to the teachings of Ahlulbayt (A.S.).</p>
-          <p style="margin:0 0 8px 0;font-weight:bold;"><span data-i18n="class_students_count_lbl">Adadin Ɗalibai:</span> <span id="class-islamic-count">0</span></p>
-          <div id="class-islamic-students" style="font-size:13px;">Ana ɗora ɗalibai...</div>
+      <div id="subpanel-classes" class="staff-sub-panel">
+        <h3 data-i18n="classes_section_heading">🏫 Ajujuwan Darussa Biyu &amp; Saka Ɗalibai (Classes &amp; Enrollment)</h3>
+        <p style="font-size:14px;" data-i18n="classes_section_desc">Aji biyu na makarantar: Ilimin Musulunci (Ahlulbayt A.S.) da Harshen Larabci. Ɗaliban da ke "General" na cikin ajujuwan biyu, kuma kana iya saka ɗalibi a kowane aji.</p>
+        <div class="classes-grid">
+          <div class="class-room-card">
+            <h4 style="margin:0 0 6px 0;color:#073D32;" data-i18n="class_islamic_title">Aji 1: Ilimin Musulunci (Ahlulbayt A.S.)</h4>
+            <p style="margin:0 0 8px 0;font-size:13px;" data-i18n="course_1_desc">Religious studies according to the teachings of Ahlulbayt (A.S.).</p>
+            <p style="margin:0 0 8px 0;font-weight:bold;"><span data-i18n="class_students_count_lbl">Adadin Ɗalibai:</span> <span id="class-islamic-count">0</span></p>
+            <div id="class-islamic-students" style="font-size:13px;">Ana ɗora ɗalibai...</div>
+          </div>
+          <div class="class-room-card arabic-room">
+            <h4 style="margin:0 0 6px 0;color:#073D32;" data-i18n="class_arabic_title">Aji 2: Harshen Larabci (Arabic Texts)</h4>
+            <p style="margin:0 0 8px 0;font-size:13px;" data-i18n="course_2_desc">Learning Arabic and understanding classical and modern texts.</p>
+            <p style="margin:0 0 8px 0;font-weight:bold;"><span data-i18n="class_students_count_lbl">Adadin Ɗalibai:</span> <span id="class-arabic-count">0</span></p>
+            <div id="class-arabic-students" style="font-size:13px;">Ana ɗora ɗalibai...</div>
+          </div>
         </div>
-        <div class="class-room-card arabic-room">
-          <h4 style="margin:0 0 6px 0;color:#073D32;" data-i18n="class_arabic_title">Aji 2: Harshen Larabci (Arabic Texts)</h4>
-          <p style="margin:0 0 8px 0;font-size:13px;" data-i18n="course_2_desc">Learning Arabic and understanding classical and modern texts.</p>
-          <p style="margin:0 0 8px 0;font-weight:bold;"><span data-i18n="class_students_count_lbl">Adadin Ɗalibai:</span> <span id="class-arabic-count">0</span></p>
-          <div id="class-arabic-students" style="font-size:13px;">Ana ɗora ɗalibai...</div>
+
+        <div style="background:#f5f7f6;padding:14px;border-radius:10px;border:1px solid #cbd5d0;margin-top:12px;">
+          <h4 style="margin:0 0 8px 0;color:#073D32;" data-i18n="quick_add_to_class_heading">➕ Saka Ɗalibi Cikin Aji (Add Student to Class)</h4>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
+            <select id="quick-class-student-select" style="flex:1;min-width:200px;padding:10px;border:1px solid #bbb;border-radius:6px;background:#fff;">
+              <option value="" data-i18n="opt_choose_student">Zaɓi Ɗalibi...</option>
+            </select>
+            <select id="quick-class-course-select" style="flex:1;min-width:200px;padding:10px;border:1px solid #bbb;border-radius:6px;background:#fff;">
+              <option value="Islamic Studies" data-i18n="opt_course_islamic">Ilimin Musulunci</option>
+              <option value="Arabic Language" data-i18n="opt_course_arabic">Harshen Larabci</option>
+              <option value="General" data-i18n="opt_course_general">General (Duka Ajujuwan Biyu)</option>
+            </select>
+            <button type="button" class="action-btn" onclick="handleQuickClassAssign()" data-i18n="btn_add_to_class">Saka A Aji</button>
+          </div>
+          <p id="class-assign-message" style="font-weight:bold;margin:8px 0 0 0;"></p>
         </div>
       </div>
 
-      <div style="background:#f5f7f6;padding:14px;border-radius:10px;border:1px solid #cbd5d0;margin-top:12px;">
-        <h4 style="margin:0 0 8px 0;color:#073D32;" data-i18n="quick_add_to_class_heading">➕ Saka Ɗalibi Cikin Aji (Add Student to Class)</h4>
-        <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
-          <select id="quick-class-student-select" style="flex:1;min-width:200px;padding:10px;border:1px solid #bbb;border-radius:6px;background:#fff;">
-            <option value="" data-i18n="opt_choose_student">Zaɓi Ɗalibi...</option>
-          </select>
-          <select id="quick-class-course-select" style="flex:1;min-width:200px;padding:10px;border:1px solid #bbb;border-radius:6px;background:#fff;">
-            <option value="Islamic Studies" data-i18n="opt_course_islamic">Ilimin Musulunci</option>
-            <option value="Arabic Language" data-i18n="opt_course_arabic">Harshen Larabci</option>
-            <option value="General" data-i18n="opt_course_general">General (Duka Ajujuwan Biyu)</option>
-          </select>
-          <button type="button" class="action-btn" onclick="handleQuickClassAssign()" data-i18n="btn_add_to_class">Saka A Aji</button>
+      <div id="subpanel-apps" class="staff-sub-panel">
+        <h3 data-i18n="apps_heading">Rajistar Ɗalibai</h3>
+
+        <p style="background:#e8f5e9;padding:12px;border-radius:8px;">
+          <span data-i18n="new_apps_lbl">Sabbin Rajista:</span>
+          <strong id="pending-count-card">0</strong>
+        </p>
+
+        <p id="application-notice" style="color:#087443;font-weight:bold;"></p>
+
+        <div id="application-list">Ana ɗora rajista...</div>
+
+        <div id="rejected-application-list" style="margin-top:14px;"></div>
+      </div>
+
+      <div id="subpanel-students" class="staff-sub-panel">
+        <h3 data-i18n="reg_students_heading">Ɗaliban da Aka Yi Wa Rajista</h3>
+        <input id="student-search" type="search" class="search-input" placeholder="Binciki ɗalibi ta suna, Student ID, kwas, ko ƙasa..." oninput="renderStudents()">
+        <div id="student-list">Ana ɗora ɗalibai...</div>
+      </div>
+
+      <div id="subpanel-attendance" class="staff-sub-panel">
+        <h3 data-i18n="att_admin_heading">📋 Attendance / Halartar Ɗalibai (Founder &amp; Admin)</h3>
+        <p style="background:#e6f4ea;padding:12px;border-radius:8px;">
+          <span data-i18n="att_total_lbl">Adadin Waɗanda Suka Halarta:</span>
+          <strong id="attendance-count-card">0</strong>
+        </p>
+        <div class="attendance-toolbar">
+          <input id="attendance-date-filter" type="date" aria-label="Filter attendance by date" onchange="renderAttendanceRecords()">
+          <button type="button" class="student-action-btn" onclick="document.getElementById('attendance-date-filter').value='';renderAttendanceRecords();" data-i18n="att_all_dates_btn">Duka Ranakun</button>
+          <button type="button" class="action-btn" onclick="loadAttendanceRecords()" data-i18n="att_refresh_btn">Sabunta Jerin</button>
         </div>
-        <p id="class-assign-message" style="font-weight:bold;margin:8px 0 0 0;"></p>
+        <input id="attendance-search" type="search" class="search-input" placeholder="Binciki attendance ta sunan ɗalibi, Student ID, darasi, ko kwas..." oninput="renderAttendanceRecords()">
+        <div id="attendance-list">Ana ɗora attendance...</div>
       </div>
-
-      <hr>
-      <h3 data-i18n="apps_heading">Rajistar Ɗalibai</h3>
-
-      <p style="background:#e8f5e9;padding:12px;border-radius:8px;">
-        <span data-i18n="new_apps_lbl">Sabbin Rajista:</span>
-        <strong id="pending-count">0</strong>
-      </p>
-
-      <p id="application-notice" style="color:#087443;font-weight:bold;"></p>
-
-      <div id="application-list">Ana ɗora rajista...</div>
-
-      <div id="rejected-application-list" style="margin-top:14px;"></div>
-
-      <hr>
-      <h3 data-i18n="reg_students_heading">Ɗaliban da Aka Yi Wa Rajista</h3>
-      <input id="student-search" type="search" class="search-input" placeholder="Binciki ɗalibi ta suna, Student ID, kwas, ko ƙasa..." oninput="renderStudents()">
-      <div id="student-list">Ana ɗora ɗalibai...</div>
-
-      <hr>
-      <h3 data-i18n="att_admin_heading">📋 Attendance / Halartar Ɗalibai (Founder &amp; Admin)</h3>
-      <p style="background:#e6f4ea;padding:12px;border-radius:8px;">
-        <span data-i18n="att_total_lbl">Adadin Waɗanda Suka Halarta:</span>
-        <strong id="attendance-count">0</strong>
-      </p>
-      <div class="attendance-toolbar">
-        <input id="attendance-date-filter" type="date" aria-label="Filter attendance by date" onchange="renderAttendanceRecords()">
-        <button type="button" class="student-action-btn" onclick="document.getElementById('attendance-date-filter').value='';renderAttendanceRecords();" data-i18n="att_all_dates_btn">Duka Ranakun</button>
-        <button type="button" class="action-btn" onclick="loadAttendanceRecords()" data-i18n="att_refresh_btn">Sabunta Jerin</button>
-      </div>
-      <input id="attendance-search" type="search" class="search-input" placeholder="Binciki attendance ta sunan ɗalibi, Student ID, darasi, ko kwas..." oninput="renderAttendanceRecords()">
-      <div id="attendance-list">Ana ɗora attendance...</div>
     </div>
   </div>
 </section>
@@ -662,6 +690,14 @@ const I18N = {
     menu_info_sub: "Abubuwan sani",
     menu_contact_title: "📞 Tuntuɓe Mu",
     menu_contact_sub: "Waya & WhatsApp",
+    staff_menu_heading: "Menu na Gudanarwa — Zaɓi Sashe",
+    sub_menu_announcements: "📢 Sanarwa",
+    sub_menu_hire: "👨‍🏫 Ɗaukar Mallami & Class",
+    sub_menu_lessons: "📚 Darussa / Online Class",
+    sub_menu_classes: "🏫 Ajujuwa & Ɗalibai",
+    sub_menu_apps: "📝 Rajistar Ɗalibai",
+    sub_menu_students: "🎓 Ɗaliban Rajista",
+    sub_menu_attendance: "📋 Attendance",
     about_title: "Game da Makaranta",
     about_desc: "Manufarmu ita ce sauƙaƙa samun ilimin Musulunci ga maza da mata, cikin Hausa da Larabci.",
     courses_title: "Darussan Makaranta",
@@ -902,6 +938,14 @@ const I18N = {
     menu_info_sub: "What to know",
     menu_contact_title: "📞 Contact Us",
     menu_contact_sub: "Call & WhatsApp",
+    staff_menu_heading: "Management Menu — Choose a Section",
+    sub_menu_announcements: "📢 Announcements",
+    sub_menu_hire: "👨‍🏫 Hire Teacher & Class",
+    sub_menu_lessons: "📚 Lessons / Online Class",
+    sub_menu_classes: "🏫 Classes & Students",
+    sub_menu_apps: "📝 Applications",
+    sub_menu_students: "🎓 Registered Students",
+    sub_menu_attendance: "📋 Attendance",
     about_title: "About the Academy",
     about_desc: "Our mission is to make Islamic education accessible for men and women, in Hausa and Arabic.",
     courses_title: "Academy Courses",
@@ -1142,6 +1186,14 @@ const I18N = {
     menu_info_sub: "ما ينبغي معرفته",
     menu_contact_title: "📞 تواصل معنا",
     menu_contact_sub: "اتصال وواتساب",
+    staff_menu_heading: "قائمة الإدارة — اختر القسم",
+    sub_menu_announcements: "📢 الإعلانات",
+    sub_menu_hire: "👨‍🏫 تعيين أستاذ وفصل",
+    sub_menu_lessons: "📚 الدروس والفصول المباشرة",
+    sub_menu_classes: "🏫 الفصول والطلاب",
+    sub_menu_apps: "📝 طلبات التسجيل",
+    sub_menu_students: "🎓 الطلاب المسجلون",
+    sub_menu_attendance: "📋 سجل الحضور",
     about_title: "عن الأكاديمية",
     about_desc: "رسالتنا تيسير طلب العلم الشرعي للرجال والنساء، باللغتين الهوسا والعربية.",
     courses_title: "مقررات الأكاديمية",
@@ -1366,6 +1418,7 @@ const I18N = {
 
 let currentLang = localStorage.getItem('mishkat_lang') || 'ha';
 let currentSection = null;
+let currentStaffSubSection = null;
 let currentStaffRole = null;
 let currentTeacherStatus = 'active';
 let currentTeacherCourse = '';
@@ -1385,6 +1438,66 @@ const SECTION_MAP = {
   admin: 'staff-panel',
   contact: 'contact'
 };
+
+const STAFF_SUB_MAP = {
+  announcements: 'subpanel-announcements',
+  hire: 'subpanel-hire',
+  lessons: 'subpanel-lessons',
+  classes: 'subpanel-classes',
+  apps: 'subpanel-apps',
+  students: 'subpanel-students',
+  attendance: 'subpanel-attendance'
+};
+
+function setPendingCountDisplay(val) {
+  const txt = String(val ?? 0);
+  const el1 = document.getElementById('pending-count');
+  const el2 = document.getElementById('pending-count-card');
+  if (el1) el1.textContent = txt;
+  if (el2) el2.textContent = txt;
+}
+
+function setAttendanceCountDisplay(val) {
+  const txt = String(val ?? 0);
+  const el1 = document.getElementById('attendance-count');
+  const el2 = document.getElementById('attendance-count-card');
+  if (el1) el1.textContent = txt;
+  if (el2) el2.textContent = txt;
+}
+
+function openStaffSubSection(subKey, allowCloseIfSame = true) {
+  const targetId = STAFF_SUB_MAP[subKey];
+  if (!targetId) return;
+
+  if (allowCloseIfSame && currentStaffSubSection === subKey) {
+    currentStaffSubSection = null;
+    Object.entries(STAFF_SUB_MAP).forEach(([k, id]) => {
+      const panel = document.getElementById(id);
+      if (panel) panel.style.display = 'none';
+      const btn = document.getElementById('subbtn-' + k);
+      if (btn) btn.classList.remove('active');
+    });
+    return;
+  }
+
+  currentStaffSubSection = subKey;
+  Object.entries(STAFF_SUB_MAP).forEach(([k, id]) => {
+    const panel = document.getElementById(id);
+    if (panel) panel.style.display = (k === subKey) ? 'block' : 'none';
+    const btn = document.getElementById('subbtn-' + k);
+    if (btn) btn.classList.toggle('active', k === subKey);
+  });
+}
+
+function resetStaffSubSections() {
+  currentStaffSubSection = null;
+  Object.entries(STAFF_SUB_MAP).forEach(([k, id]) => {
+    const panel = document.getElementById(id);
+    if (panel) panel.style.display = 'none';
+    const btn = document.getElementById('subbtn-' + k);
+    if (btn) btn.classList.remove('active');
+  });
+}
 
 function normalizeCourseValue(rawCourse) {
   const val = (rawCourse || '').trim().toLowerCase();
@@ -1489,6 +1602,7 @@ function hideStaffSessionView() {
   loadedTeachers = [];
   loadedStudents = [];
   loadedAttendance = [];
+  resetStaffSubSections();
   if (applicationRefreshTimer) {
     clearInterval(applicationRefreshTimer);
     applicationRefreshTimer = null;
@@ -1603,11 +1717,10 @@ async function resendApprovalEmail(portalType) {
 
   if (error) {
     const errLower = (error.message || '').toLowerCase();
+    msgEl.style.color = '#b91c1c';
     if (errLower.includes('already') || errLower.includes('confirmed')) {
-      msgEl.style.color = '#b91c1c';
       msgEl.textContent = '⚠️ ' + t('resend_already_used') + ' (' + error.message + ')';
     } else {
-      msgEl.style.color = '#b91c1c';
       msgEl.textContent = '⚠️ ' + error.message;
     }
     return;
@@ -2377,7 +2490,7 @@ async function staffLogout() {
   document.getElementById('attendance-search').value = '';
   document.getElementById('attendance-date-filter').value = '';
   document.getElementById('attendance-list').textContent = '';
-  document.getElementById('attendance-count').textContent = '0';
+  setAttendanceCountDisplay(0);
   document.getElementById('class-islamic-count').textContent = '0';
   document.getElementById('class-arabic-count').textContent = '0';
   document.getElementById('class-islamic-students').textContent = '';
@@ -2394,7 +2507,7 @@ async function staffLogout() {
   document.getElementById('student-list').textContent = '';
   document.getElementById('teachers-list').textContent = '';
   document.getElementById('application-notice').textContent = '';
-  document.getElementById('pending-count').textContent = '0';
+  setPendingCountDisplay(0);
   document.getElementById('staff-hire-section').style.display = 'none';
   document.getElementById('admin-management-section').style.display = 'none';
   document.getElementById('supervision-banner').style.display = 'none';
@@ -2408,6 +2521,9 @@ async function staffLogout() {
 }
 
 function startLessonEdit(lesson) {
+  if (currentStaffRole && ['founder', 'admin'].includes(currentStaffRole)) {
+    openStaffSubSection('lessons', false);
+  }
   document.getElementById('lesson-edit-id').value = lesson.id;
   document.getElementById('lesson-title').value = lesson.title || '';
   document.getElementById('lesson-course').value = normalizeCourseValue(lesson.course) || '';
@@ -2603,6 +2719,7 @@ async function loadStaffDashboard(preferredTab = 'admin') {
     document.getElementById('staff-login').style.display = 'none';
     document.getElementById('staff-dashboard').style.display = 'block';
     configureDashboardByRole(currentStaffRole);
+    resetStaffSubSections();
     await loadAnnouncements('staff-announcements-list', true);
   }
 
@@ -3225,8 +3342,7 @@ async function loadApplications() {
     app => (app.status || '').trim().toLowerCase() === 'rejected'
   );
 
-  document.getElementById('pending-count').textContent =
-    pendingApplications.length;
+  setPendingCountDisplay(pendingApplications.length);
 
   const currentPendingIds = pendingApplications.map(app => app.id);
 
@@ -3653,7 +3769,6 @@ async function loadAttendanceRecords() {
 
 function renderAttendanceRecords() {
   const list = document.getElementById('attendance-list');
-  const countEl = document.getElementById('attendance-count');
   if (!list) return;
 
   const query = (document.getElementById('attendance-search')?.value || '').trim().toLowerCase();
@@ -3669,9 +3784,7 @@ function renderAttendanceRecords() {
     return matchDate && matchQuery;
   });
 
-  if (countEl) {
-    countEl.textContent = filtered.length;
-  }
+  setAttendanceCountDisplay(filtered.length);
 
   list.innerHTML = '';
 
