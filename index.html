@@ -79,7 +79,7 @@ header h2{color:#D4AF37;margin:6px 0 2px 0;font-size:22px}
 .rules-box{background:#fff;border:1px solid #cbd5d0;border-inline-start:4px solid #073D32;border-radius:8px;padding:12px 14px;margin:8px 0 16px;font-size:14px}
 .rules-label{display:flex;align-items:flex-start;gap:10px;cursor:pointer;margin:0}
 .rules-label input{margin-top:4px;transform:scale(1.15);cursor:pointer;flex-shrink:0}
-.student-action-btn{padding:8px 14px;border-radius:6px;cursor:pointer;font-weight:bold;border:1px solid #073D32;background:#f5f7f6;color:#073D32}
+.student-action-btn{padding:8px 14px;border-radius:6px;cursor:pointer;font-weight:bold;border:1px solid #073D32;background:#f5f7f6;color:#073D32;margin-inline-start:6px}
 .student-remove-btn{padding:8px 14px;border-radius:6px;cursor:pointer;font-weight:bold;border:1px solid #991b1b;background:#fef2f2;color:#991b1b;margin-inline-start:8px}
 .app-input{width:100%;padding:10px;margin:6px 0 4px;border:1px solid #bbb;border-radius:6px;background:#fff}
 .app-field-err{display:none;color:#b91c1c;font-weight:bold;font-size:13px;margin-top:2px}
@@ -89,7 +89,6 @@ header h2{color:#D4AF37;margin:6px 0 2px 0;font-size:22px}
 .class-room-card.general-room{border-top-color:#1b4f72}
 .class-assign-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px;padding-top:10px;border-top:1px dashed #cbd5d0}
 .class-assign-bar select,.class-assign-bar input{padding:8px 10px;border:1px solid #073D32;border-radius:6px;background:#fff;font-weight:bold}
-.class-badge{display:inline-block;background:#e6f4ea;color:#073D32;border:1px solid #073D32;padding:2px 8px;border-radius:12px;font-size:12px;font-weight:bold;margin-inline-end:4px}
 @media(max-width:600px){.hero h1{font-size:26px}}
 </style>
 </head>
@@ -119,7 +118,7 @@ header h2{color:#D4AF37;margin:6px 0 2px 0;font-size:22px}
 
 <div class="hero" id="home">
   <h1><span style="color:#fff" data-i18n="hero_title_1">Haske na ilimi,</span><br><span data-i18n="hero_title_2">Jagora zuwa ga fahimta.</span></h1>
-  <p data-i18n="hero_desc">MAKARANTAR ILIMIN ADDININ MUSULUNCI BISA KOYARWAR AHLULBYTE A.S, CIKIN HARSHEN HAUSA DA LARABCI. DARUSSA ONLINE.</p>
+  <p data-i18n="hero_desc">MAKARANTAR ILIMIN ADDININ MUSULUNCI BISA KOYARWAR AHLULBAYT A.S, CIKIN HARSHEN HAUSA DA LARABCI. DARUSSA ONLINE.</p>
 </div>
 
 <nav class="entry-menu-wrap" id="main-menu" aria-label="Destination Menu">
@@ -690,7 +689,7 @@ const I18N = {
     lang_short: "Yare:",
     hero_title_1: "Haske na ilimi,",
     hero_title_2: "Jagora zuwa ga fahimta.",
-    hero_desc: "MAKARANTAR ILIMIN ADDININ MUSULUNCI BISA KOYARWAR AHLULBYTE A.S, CIKIN HARSHEN HAUSA DA LARABCI. DARUSSA ONLINE.",
+    hero_desc: "MAKARANTAR ILIMIN ADDININ MUSULUNCI BISA KOYARWAR AHLULBAYT A.S, CIKIN HARSHEN HAUSA DA LARABCI. DARUSSA ONLINE.",
     menu_heading: "Menu — Zaɓi Wurin Da Kake So Ka Shiga",
     menu_sub: "Taɓa wurin da kake so a kai ka kai tsaye:",
     menu_apply_title: "📝 Application / Rajista",
@@ -819,6 +818,8 @@ const I18N = {
     stu_signup_done: "An buɗe asusu. Duba imel ɗinka don tabbatar da asusun.",
     stu_login_first: "Da fatan za a fara shiga.",
     stu_not_found: "Ba a sami bayanan ɗalibi ba.",
+    stu_removed_blocked: "An cire/kori wannan asusun daga makaranta. Ba ka da damar shiga (access) ko amfani da wannan account ɗin sai idan Admin ko Founder ya sake ɗaukar ka.",
+    stu_suspended_blocked: "An dakatar da wannan asusun ɗalibi (SUSPENDED). Ba za ka iya shiga darussa ko yi wa kanka attendance ba a yanzu.",
     stu_welcome: "Barka da zuwa dashboard ɗin ɗalibi.",
     stu_logged_out: "Ka fita daga asusun.",
     stu_lessons_loading: "Ana ɗora darussa...",
@@ -854,6 +855,7 @@ const I18N = {
     staff_portal_sub: "مشكاة الثقلين — Dashboard na Gudanarwa",
     staff_signing_in: "Ana shiga...",
     staff_access_denied: "Ba a ba da dama ba: sai Founder, Admin, ko Mallami.",
+    teacher_removed_blocked: "An cire/kori wannan asusun Mallami daga makaranta. Ba ka da damar shiga (access) ko saka darussa sai idan an sake ɗaukar ka.",
     staff_logged_out: "An fita daga dashboard.",
     hire_heading: "Ɗaukar Sabon Mallami (Founder & Admin)",
     hire_desc: "Saka bayanan sabon Mallami domin ba shi matsayin teacher kai tsaye (Founder da Admin na da wannan dama).",
@@ -870,9 +872,12 @@ const I18N = {
     teachers_no_match: "Ba a sami mallamin da ya dace da binciken ba.",
     teachers_empty: "Ba a ɗauki kowane mallami ba tukuna.",
     teacher_status_updated: "An sabunta matsayin mallami zuwa: ",
-    confirm_remove_teacher: "Shin ka tabbata kana son korar wannan Mallami daga makaranta?",
-    teacher_removed: "An kori Mallami cikin nasara.",
+    confirm_remove_teacher: "Shin ka tabbata kana son korar wannan Mallami gaba ɗaya daga makaranta? Zai rasa access na account ɗinsa sai idan an sake ɗaukar shi.",
+    teacher_removed: "An kori Mallami kuma an cire masa access na account ɗinsa.",
     remove_teacher_btn: "Kora",
+    rehire_teacher_btn: "Sake Ɗauka",
+    confirm_rehire_teacher: "Shin ka tabbata kana son sake ɗaukar wannan Mallami da dawo da access na account ɗinsa?",
+    teacher_rehired: "An sake ɗaukar Mallami kuma an dawo da access na account ɗinsa!",
     lesson_form_new: "Saka Sabon Darasi / Link na Online Class",
     lesson_form_edit: "Gyara Darasi",
     lbl_lesson_title: "Taken Darasi / Maudu'i",
@@ -911,9 +916,12 @@ const I18N = {
     student_status_updated: "An sabunta matsayin ɗalibi zuwa: ",
     confirm_suspend_student: "Shin ka tabbata kana son dakatar da wannan ɗalibi?",
     confirm_activate_student: "Shin ka tabbata kana son maido da wannan ɗalibi (active)?",
-    confirm_remove_student: "Shin ka tabbata kana son fitar/goge wannan ɗalibi daga makaranta?",
-    student_removed: "An fitar da ɗalibi daga jerin ɗalibai.",
-    remove_student_btn: "Fitar Da Ɗalibi",
+    confirm_remove_student: "Shin ka tabbata kana son korar wannan ɗalibi? Zai rasa access na account ɗinsa gaba ɗaya sai idan an sake ɗaukar shi.",
+    student_removed: "An kori ɗalibi kuma an cire masa access na account ɗinsa.",
+    remove_student_btn: "Kora Ɗalibi",
+    rehire_student_btn: "Sake Ɗauka",
+    confirm_rehire_student: "Shin ka tabbata kana son sake ɗaukar wannan ɗalibi da dawo da access na account ɗinsa?",
+    student_rehired: "An sake ɗaukar ɗalibi kuma an dawo da access na account ɗinsa!",
     not_provided: "Ba a bayar ba",
     ph_stu_email: "Imel ɗin ɗalibi",
     ph_password: "Kalmar sirri (Password)",
@@ -1070,6 +1078,8 @@ const I18N = {
     stu_signup_done: "Account created. Please check your email and confirm your account.",
     stu_login_first: "Please login first.",
     stu_not_found: "Student record not found.",
+    stu_removed_blocked: "This student account has been removed/dismissed from the academy. You have no access unless re-admitted by Admin or Founder.",
+    stu_suspended_blocked: "This student account is SUSPENDED. You cannot access lessons or mark attendance right now.",
     stu_welcome: "Welcome to your student dashboard.",
     stu_logged_out: "You have logged out.",
     stu_lessons_loading: "Loading lessons...",
@@ -1105,6 +1115,7 @@ const I18N = {
     staff_portal_sub: "مشكاة الثقلين — Management Dashboard",
     staff_signing_in: "Signing in...",
     staff_access_denied: "Access denied: Founder, Admin, or Teacher only.",
+    teacher_removed_blocked: "This teacher account has been removed/dismissed from the academy. You have no access unless re-hired.",
     staff_logged_out: "Logged out.",
     hire_heading: "Hire New Teacher (Founder & Admin)",
     hire_desc: "Enter the new teacher's details to assign the teacher role directly (available to both Founder and Admin).",
@@ -1121,9 +1132,12 @@ const I18N = {
     teachers_no_match: "No matching teachers found.",
     teachers_empty: "No teachers hired yet.",
     teacher_status_updated: "Teacher status updated to: ",
-    confirm_remove_teacher: "Are you sure you want to remove/dismiss this Teacher from the academy?",
-    teacher_removed: "Teacher removed successfully.",
-    remove_teacher_btn: "Remove Teacher",
+    confirm_remove_teacher: "Are you sure you want to dismiss/remove this Teacher? They will lose account access unless re-hired.",
+    teacher_removed: "Teacher dismissed and account access revoked.",
+    remove_teacher_btn: "Dismiss",
+    rehire_teacher_btn: "Re-hire",
+    confirm_rehire_teacher: "Are you sure you want to re-hire this Teacher and restore account access?",
+    teacher_rehired: "Teacher re-hired and account access restored!",
     lesson_form_new: "Add New Lesson / Online Class Link",
     lesson_form_edit: "Edit Lesson",
     lbl_lesson_title: "Lesson Title / Topic",
@@ -1162,9 +1176,12 @@ const I18N = {
     student_status_updated: "Student status updated to: ",
     confirm_suspend_student: "Are you sure you want to suspend this student?",
     confirm_activate_student: "Are you sure you want to activate this student?",
-    confirm_remove_student: "Are you sure you want to remove this student from the academy?",
-    student_removed: "Student removed successfully.",
-    remove_student_btn: "Remove Student",
+    confirm_remove_student: "Are you sure you want to dismiss/remove this student? They will lose account access unless re-admitted.",
+    student_removed: "Student dismissed and account access revoked.",
+    remove_student_btn: "Dismiss Student",
+    rehire_student_btn: "Re-admit",
+    confirm_rehire_student: "Are you sure you want to re-admit this student and restore account access?",
+    student_rehired: "Student re-admitted and account access restored!",
     not_provided: "Not provided",
     ph_stu_email: "Student email",
     ph_password: "Password",
@@ -1321,6 +1338,8 @@ const I18N = {
     stu_signup_done: "تم إنشاء الحساب. يرجى مراجعة بريدك الإلكتروني لتأكيد الحساب.",
     stu_login_first: "يرجى تسجيل الدخول أولاً.",
     stu_not_found: "لم يتم العثور على سجل الطالب.",
+    stu_removed_blocked: "تم فصل/إخراج هذا الحساب من الأكاديمية. لا يمكنك الدخول أو استخدام الحساب إلا إذا تمت إعادة قبولك من الإدارة أو المؤسس.",
+    stu_suspended_blocked: "حساب الطالب موقوف (SUSPENDED). لا يمكنك الوصول إلى الدروس أو تسجيل الحضور حالياً.",
     stu_welcome: "مرحباً بك في لوحة تحكم الطالب.",
     stu_logged_out: "تم تسجيل الخروج.",
     stu_lessons_loading: "جاري تحميل الدروس...",
@@ -1356,6 +1375,7 @@ const I18N = {
     staff_portal_sub: "مشكاة الثقلين — لوحة الإدارة",
     staff_signing_in: "جاري تسجيل الدخول...",
     staff_access_denied: "تم رفض الوصول: للمؤسس أو الإدارة أو الأستاذ فقط.",
+    teacher_removed_blocked: "تم فصل/إخراج حساب الأستاذ هذا من الأكاديمية. لا يمكنك الدخول أو نشر الدروس إلا إذا تمت إعادة تعيينك.",
     staff_logged_out: "تم تسجيل الخروج.",
     hire_heading: "تعيين أستاذ جديد (المؤسس والإدارة)",
     hire_desc: "أدخل بيانات الأستاذ الجديد لمنحه صلاحية التدريس مباشرة (متاح للمؤسس والإدارة).",
@@ -1372,9 +1392,12 @@ const I18N = {
     teachers_no_match: "لا يوجد أساتذة مطابقون للبحث.",
     teachers_empty: "لم يتم تعيين أي أستاذ بعد.",
     teacher_status_updated: "تم تحديث حالة الأستاذ إلى: ",
-    confirm_remove_teacher: "هل أنت متأكد من فصل/طرد هذا الأستاذ من الأكاديمية؟",
-    teacher_removed: "تم فصل الأستاذ بنجاح.",
-    remove_teacher_btn: "فصل الأستاذ",
+    confirm_remove_teacher: "هل أنت متأكد من فصل/طرد هذا الأستاذ؟ سيفقد صلاحية الدخول إلا إذا أعيد تعيينه.",
+    teacher_removed: "تم فصل الأستاذ وإلغاء صلاحية الدخول للحساب.",
+    remove_teacher_btn: "فصل",
+    rehire_teacher_btn: "إعادة تعيين",
+    confirm_rehire_teacher: "هل أنت متأكد من إعادة تعيين هذا الأستاذ واستعادة صلاحية الدخول للحساب؟",
+    teacher_rehired: "تمت إعادة تعيين الأستاذ واستعادة صلاحية الدخول للحساب!",
     lesson_form_new: "إضافة درس جديد / رابط الفصل المباشر",
     lesson_form_edit: "تعديل الدرس",
     lbl_lesson_title: "عنوان الدرس / الموضوع",
@@ -1413,9 +1436,12 @@ const I18N = {
     student_status_updated: "تم تحديث حالة الطالب إلى: ",
     confirm_suspend_student: "هل أنت متأكد من إيقاف هذا الطالب?",
     confirm_activate_student: "هل أنت متأكد من إعادة تفعيل هذا الطالب?",
-    confirm_remove_student: "هل أنت متأكد من إخراج/حذف هذا الطالب من الأكاديمية?",
-    student_removed: "تم إخراج الطالب بنجاح.",
+    confirm_remove_student: "هل أنت متأكد من إخراج/فصل هذا الطالب؟ سيفقد صلاحية الدخول إلا إذا أعيد قبوله.",
+    student_removed: "تم إخراج الطالب وإلغاء صلاحية الدخول للحساب.",
     remove_student_btn: "إخراج الطالب",
+    rehire_student_btn: "إعادة قبول",
+    confirm_rehire_student: "هل أنت متأكد من إعادة قبول هذا الطالب واستعادة صلاحية الدخول للحساب؟",
+    student_rehired: "تمت إعادة قبول الطالب واستعادة صلاحية الدخول للحساب!",
     not_provided: "غير متوفر",
     ph_stu_email: "البريد الإلكتروني للطالب",
     ph_password: "كلمة المرور",
@@ -1670,7 +1696,7 @@ function canManageStudents() {
 
 function canPublishLessons() {
   if (['founder', 'admin'].includes(currentStaffRole)) return true;
-  if (currentStaffRole === 'teacher') return currentTeacherStatus !== 'suspended';
+  if (currentStaffRole === 'teacher') return currentTeacherStatus === 'active';
   return false;
 }
 
@@ -1947,12 +1973,13 @@ async function hasExistingApplicationWithEmail(normalizedEmail) {
 
   const { data: stuRows, error: stuErr } = await db
     .from("students")
-    .select("student_id")
+    .select("student_id, status")
     .ilike("email", normalizedEmail)
     .limit(1);
 
   if (!stuErr && Array.isArray(stuRows) && stuRows.length > 0) {
-    return true;
+    const st = (stuRows[0].status || '').trim().toLowerCase();
+    if (st !== 'removed') return true;
   }
 
   return false;
@@ -2219,6 +2246,21 @@ async function studentLogin() {
 
 async function recordStudentAttendance(lessonId, lessonTitle, courseName) {
   const msgEl = document.getElementById('student-attendance-msg');
+  const { data: { user } } = await db.auth.getUser();
+  if (!user) return;
+
+  const { data: stuRow } = await db
+    .from('students')
+    .select('status')
+    .or(`user_id.eq.${user.id},email.ilike.${user.email}`)
+    .maybeSingle();
+
+  const st = (stuRow && stuRow.status ? stuRow.status : '').trim().toLowerCase();
+  if (!stuRow || st === 'removed' || st === 'suspended') {
+    await forceStudentBlocked(st === 'removed' ? 'stu_removed_blocked' : 'stu_suspended_blocked');
+    return;
+  }
+
   if (msgEl) {
     msgEl.style.color = '#073D32';
     msgEl.textContent = t('att_recording');
@@ -2271,6 +2313,26 @@ async function loadStudentAttendanceHistory() {
   histEl.textContent = t('att_history_label') + items.join(' • ');
 }
 
+async function forceStudentBlocked(i18nKey) {
+  hideStudentSessionView();
+  openSection('student', false);
+  const msg = document.getElementById('student-message');
+  msg.style.color = '#b91c1c';
+  msg.style.fontWeight = 'bold';
+  msg.textContent = '🚫 ' + t(i18nKey);
+  await db.auth.signOut();
+}
+
+async function forceTeacherBlocked(i18nKey) {
+  hideStaffSessionView();
+  openSection('teacher', false);
+  const msg = document.getElementById('teacher-portal-message');
+  msg.style.color = '#b91c1c';
+  msg.style.fontWeight = 'bold';
+  msg.textContent = '🚫 ' + t(i18nKey);
+  await db.auth.signOut();
+}
+
 async function loadStudentDashboard() {
   const msg = document.getElementById('student-message');
   const { data: { user } } = await db.auth.getUser();
@@ -2280,9 +2342,31 @@ async function loadStudentDashboard() {
     return;
   }
 
+  const { data: preCheck } = await db
+    .from('students')
+    .select('*')
+    .or(`user_id.eq.${user.id},email.ilike.${user.email}`)
+    .maybeSingle();
+
+  const preStatus = preCheck && preCheck.status ? preCheck.status.trim().toLowerCase() : null;
+  if (preStatus === 'removed') {
+    await forceStudentBlocked('stu_removed_blocked');
+    return;
+  }
+  if (preStatus === 'suspended') {
+    await forceStudentBlocked('stu_suspended_blocked');
+    return;
+  }
+
   const { error: linkError } = await db.rpc('link_student_account');
 
   if (linkError) {
+    const errLower = (linkError.message || '').toLowerCase();
+    if (errLower.includes('removed') || errLower.includes('dismissed')) {
+      await forceStudentBlocked('stu_removed_blocked');
+      return;
+    }
+    msg.style.color = '#b91c1c';
     msg.textContent = linkError.message;
     await db.auth.signOut();
     return;
@@ -2295,8 +2379,17 @@ async function loadStudentDashboard() {
     .maybeSingle();
 
   if (error || !student) {
-    msg.textContent = error ? error.message : t('stu_not_found');
-    await db.auth.signOut();
+    await forceStudentBlocked('stu_removed_blocked');
+    return;
+  }
+
+  const stuStatus = (student.status || '').trim().toLowerCase();
+  if (stuStatus === 'removed') {
+    await forceStudentBlocked('stu_removed_blocked');
+    return;
+  }
+  if (stuStatus === 'suspended') {
+    await forceStudentBlocked('stu_suspended_blocked');
     return;
   }
 
@@ -2321,6 +2414,7 @@ async function loadStudentDashboard() {
   document.getElementById('my-student-country').textContent = student.country || '';
   document.getElementById('my-student-status').textContent = student.status || '';
 
+  msg.style.color = '#087443';
   msg.textContent = t('stu_welcome');
   await loadStudentAttendanceHistory();
   await loadAnnouncements('student-announcements', false);
@@ -2412,6 +2506,18 @@ async function teacherPortalSignup() {
     return;
   }
 
+  const { data: existingTeacher } = await db
+    .from('teachers')
+    .select('status')
+    .ilike('email', email)
+    .maybeSingle();
+
+  if (existingTeacher && (existingTeacher.status || '').trim().toLowerCase() === 'removed') {
+    msg.style.color = '#b91c1c';
+    msg.textContent = '🚫 ' + t('teacher_removed_blocked');
+    return;
+  }
+
   msg.style.color = '#073D32';
   msg.textContent = t('staff_signing_in');
 
@@ -2434,8 +2540,7 @@ async function teacherPortalSignup() {
       }
       const { error: claimExistingErr } = await db.rpc('claim_teacher_account');
       if (claimExistingErr) {
-        msg.textContent = '⚠️ ' + claimExistingErr.message;
-        await db.auth.signOut();
+        await forceTeacherBlocked('teacher_removed_blocked');
         return;
       }
       hideStudentSessionView();
@@ -2449,23 +2554,7 @@ async function teacherPortalSignup() {
   if (data && data.session) {
     const { error: claimErr } = await db.rpc('claim_teacher_account');
     if (claimErr) {
-      msg.style.color = '#b91c1c';
-      msg.textContent = '⚠️ ' + claimErr.message;
-      await db.auth.signOut();
-      return;
-    }
-    hideStudentSessionView();
-    await loadStaffDashboard('teacher');
-    return;
-  }
-
-  const { data: tryLoginData, error: tryLoginErr } = await db.auth.signInWithPassword({ email, password });
-  if (!tryLoginErr && tryLoginData && tryLoginData.session) {
-    const { error: claimAfterLoginErr } = await db.rpc('claim_teacher_account');
-    if (claimAfterLoginErr) {
-      msg.style.color = '#b91c1c';
-      msg.textContent = '⚠️ ' + claimAfterLoginErr.message;
-      await db.auth.signOut();
+      await forceTeacherBlocked('teacher_removed_blocked');
       return;
     }
     hideStudentSessionView();
@@ -2694,7 +2783,7 @@ async function fetchCurrentTeacherInfo(user) {
   currentTeacherStatus = 'active';
   currentTeacherCourse = '';
   currentTeacherSubject = '';
-  if (!user) return;
+  if (!user) return null;
 
   let query = db.from('teachers').select('*').limit(1);
   if (user.email) {
@@ -2706,6 +2795,7 @@ async function fetchCurrentTeacherInfo(user) {
     if (data.course) currentTeacherCourse = normalizeCourseValue(data.course.trim());
     if (data.subject) currentTeacherSubject = String(data.subject).trim();
   }
+  return data || null;
 }
 
 async function loadStaffDashboard(preferredTab = 'admin') {
@@ -2713,21 +2803,6 @@ async function loadStaffDashboard(preferredTab = 'admin') {
   if (!userData.user) return;
 
   currentUserId = userData.user.id;
-
-  const { error: claimError } = await db.rpc('claim_teacher_account');
-  if (claimError && preferredTab === 'teacher') {
-    const { data: roleCheck } = await db
-      .from('user_roles')
-      .select('role')
-      .eq('user_id', userData.user.id)
-      .maybeSingle();
-    const existingRole = roleCheck && roleCheck.role ? roleCheck.role.trim().toLowerCase() : null;
-    if (!existingRole || !['founder', 'admin', 'teacher'].includes(existingRole)) {
-      document.getElementById('teacher-portal-message').textContent = claimError.message;
-      await db.auth.signOut();
-      return;
-    }
-  }
 
   const { data: roleData, error: roleError } = await db
     .from('user_roles')
@@ -2737,6 +2812,22 @@ async function loadStaffDashboard(preferredTab = 'admin') {
 
   const normalizedRole = roleData && roleData.role ? roleData.role.trim().toLowerCase() : null;
 
+  if (normalizedRole === 'teacher' || preferredTab === 'teacher') {
+    const tInfo = await fetchCurrentTeacherInfo(userData.user);
+    if (tInfo && (tInfo.status || '').trim().toLowerCase() === 'removed') {
+      await forceTeacherBlocked('teacher_removed_blocked');
+      return;
+    }
+    if (!tInfo) {
+      const { error: claimError } = await db.rpc('claim_teacher_account');
+      if (claimError) {
+        await forceTeacherBlocked('teacher_removed_blocked');
+        return;
+      }
+      await fetchCurrentTeacherInfo(userData.user);
+    }
+  }
+
   if (roleError || !normalizedRole || !['founder', 'admin', 'teacher'].includes(normalizedRole)) {
     document.getElementById('staff-message').textContent = t('staff_access_denied');
     document.getElementById('teacher-portal-message').textContent = t('staff_access_denied');
@@ -2744,8 +2835,12 @@ async function loadStaffDashboard(preferredTab = 'admin') {
     return;
   }
 
+  if (normalizedRole === 'teacher' && currentTeacherStatus === 'removed') {
+    await forceTeacherBlocked('teacher_removed_blocked');
+    return;
+  }
+
   currentStaffRole = normalizedRole;
-  await fetchCurrentTeacherInfo(userData.user);
 
   const targetSection = normalizedRole === 'teacher' ? 'teacher' : (preferredTab === 'teacher' ? 'teacher' : 'admin');
   openSection(targetSection, false);
@@ -2830,7 +2925,7 @@ document.getElementById('hireTeacherForm').addEventListener('submit', async (e) 
     error = fallbackRpc.error;
 
     if (!error) {
-      await db.from('teachers').update({ subject }).ilike('email', email);
+      await db.from('teachers').update({ subject, status: 'active', removed_at: null }).ilike('email', email);
     } else {
       const directIns = await db.from('teachers').insert([{
         full_name: fullName,
@@ -2838,10 +2933,13 @@ document.getElementById('hireTeacherForm').addEventListener('submit', async (e) 
         phone,
         course,
         subject,
-        status: 'active'
+        status: 'active',
+        removed_at: null
       }]);
       error = directIns.error;
     }
+  } else {
+    await db.from('teachers').update({ status: 'active', removed_at: null }).ilike('email', email);
   }
 
   if (error) {
@@ -2870,7 +2968,8 @@ function populateTeacherClassDropdown() {
     const opt = document.createElement('option');
     opt.value = tc.id;
     const subjLabel = tc.subject ? ` — ${tc.subject}` : '';
-    opt.textContent = `${tc.full_name || tc.email} [${normalizeCourseValue(tc.course || COURSE_GENERAL)}${subjLabel}]`;
+    const stLabel = (tc.status || '').toLowerCase() === 'removed' ? ' [REMOVED]' : '';
+    opt.textContent = `${tc.full_name || tc.email} [${normalizeCourseValue(tc.course || COURSE_GENERAL)}${subjLabel}]${stLabel}`;
     sel.appendChild(opt);
   });
 
@@ -2988,24 +3087,64 @@ async function removeTeacher(teacherId, teacherName) {
   const msg = document.getElementById('hire-teacher-message');
   if (msg) msg.textContent = '';
 
-  let { error } = await db.rpc('remove_teacher', {
-    p_teacher_id: teacherId
-  });
+  const { error: markErr } = await db
+    .from('teachers')
+    .update({ status: 'removed', removed_at: new Date().toISOString() })
+    .eq('id', teacherId);
+
+  if (markErr) {
+    const rpcRes = await db.rpc('remove_teacher', { p_teacher_id: teacherId });
+    if (rpcRes.error) {
+      if (msg) {
+        msg.style.color = '#b91c1c';
+        msg.textContent = 'Error: ' + markErr.message;
+      }
+      return;
+    }
+  }
+
+  if (msg) {
+    msg.style.color = '#991b1b';
+    msg.textContent = '🚫 ' + t('teacher_removed');
+  }
+  await loadTeachers();
+}
+
+async function rehireTeacher(teacherId, teacherName) {
+  if (!canManageTeachers()) {
+    alert(t('staff_access_denied'));
+    return;
+  }
+
+  const promptText =
+    t('confirm_rehire_teacher') +
+    (teacherName ? '\n' + teacherName : '');
+
+  if (!confirm(promptText)) return;
+
+  const msg = document.getElementById('hire-teacher-message');
+  let { error } = await db.rpc('rehire_teacher', { p_teacher_id: teacherId });
 
   if (error) {
     const fallback = await db
       .from('teachers')
-      .delete()
+      .update({ status: 'active', removed_at: null })
       .eq('id', teacherId);
     error = fallback.error;
   }
 
   if (error) {
-    if (msg) msg.textContent = 'Error: ' + error.message;
+    if (msg) {
+      msg.style.color = '#b91c1c';
+      msg.textContent = 'Error: ' + error.message;
+    }
     return;
   }
 
-  if (msg) msg.textContent = t('teacher_removed') || 'An kori Mallami cikin nasara.';
+  if (msg) {
+    msg.style.color = '#087443';
+    msg.textContent = '✅ ' + t('teacher_rehired');
+  }
   await loadTeachers();
 }
 
@@ -3031,8 +3170,13 @@ function renderTeachers() {
 
   box.innerHTML = '';
   filtered.forEach(tc => {
+    const isRemoved = (tc.status || '').trim().toLowerCase() === 'removed';
     const div = document.createElement('div');
     div.className = 'lesson-box';
+    if (isRemoved) {
+      div.style.borderInlineStartColor = '#991b1b';
+      div.style.background = '#fff5f5';
+    }
 
     const info = document.createElement('p');
     info.style.margin = '0 0 8px 0';
@@ -3042,59 +3186,71 @@ function renderTeachers() {
       (tc.subject ? ' | Subject: ' + tc.subject : '') +
       ' | Email: ' + tc.email +
       (tc.phone ? ' | Phone: ' + tc.phone : '') +
-      ' | Status: ' + tc.status;
+      ' | Status: ' + (tc.status || 'active').toUpperCase();
     div.appendChild(info);
 
     if (canManageTeachers()) {
-      const assignBar = document.createElement('div');
-      assignBar.className = 'class-assign-bar';
+      if (!isRemoved) {
+        const assignBar = document.createElement('div');
+        assignBar.className = 'class-assign-bar';
 
-      const classSelect = document.createElement('select');
-      [
-        { val: COURSE_ISLAMIC, text: t('opt_course_islamic') },
-        { val: COURSE_ARABIC, text: t('opt_course_arabic') },
-        { val: COURSE_GENERAL, text: t('opt_course_general') }
-      ].forEach(optInfo => {
-        const opt = document.createElement('option');
-        opt.value = optInfo.val;
-        opt.textContent = optInfo.text;
-        if (normalizeCourseValue(tc.course) === optInfo.val) {
-          opt.selected = true;
-        }
-        classSelect.appendChild(opt);
-      });
+        const classSelect = document.createElement('select');
+        [
+          { val: COURSE_ISLAMIC, text: t('opt_course_islamic') },
+          { val: COURSE_ARABIC, text: t('opt_course_arabic') },
+          { val: COURSE_GENERAL, text: t('opt_course_general') }
+        ].forEach(optInfo => {
+          const opt = document.createElement('option');
+          opt.value = optInfo.val;
+          opt.textContent = optInfo.text;
+          if (normalizeCourseValue(tc.course) === optInfo.val) {
+            opt.selected = true;
+          }
+          classSelect.appendChild(opt);
+        });
 
-      const subjInput = document.createElement('input');
-      subjInput.value = tc.subject || '';
-      subjInput.placeholder = 'Subject...';
-      subjInput.style.minWidth = '140px';
+        const subjInput = document.createElement('input');
+        subjInput.value = tc.subject || '';
+        subjInput.placeholder = 'Subject...';
+        subjInput.style.minWidth = '140px';
 
-      const assignBtn = document.createElement('button');
-      assignBtn.type = 'button';
-      assignBtn.className = 'action-btn';
-      assignBtn.textContent = t('btn_assign_teacher_class');
-      assignBtn.onclick = () => assignTeacherToClass(tc.id, classSelect.value, subjInput.value, tc.full_name);
+        const assignBtn = document.createElement('button');
+        assignBtn.type = 'button';
+        assignBtn.className = 'action-btn';
+        assignBtn.textContent = t('btn_assign_teacher_class');
+        assignBtn.onclick = () => assignTeacherToClass(tc.id, classSelect.value, subjInput.value, tc.full_name);
 
-      assignBar.append(classSelect, subjInput, assignBtn);
-      div.appendChild(assignBar);
+        assignBar.append(classSelect, subjInput, assignBtn);
+        div.appendChild(assignBar);
+      }
 
       const actionRow = document.createElement('div');
       actionRow.style.marginTop = '8px';
 
-      const nextStatus = tc.status === 'suspended' ? 'active' : 'suspended';
-      const statusBtn = document.createElement('button');
-      statusBtn.type = 'button';
-      statusBtn.className = 'student-action-btn';
-      statusBtn.textContent = tc.status === 'suspended' ? t('activate_btn') : t('suspend_btn');
-      statusBtn.onclick = () => changeTeacherStatus(tc.id, nextStatus);
-      actionRow.appendChild(statusBtn);
+      if (isRemoved) {
+        const rehireBtn = document.createElement('button');
+        rehireBtn.type = 'button';
+        rehireBtn.className = 'action-btn';
+        rehireBtn.textContent = t('rehire_teacher_btn');
+        rehireBtn.onclick = () => rehireTeacher(tc.id, tc.full_name);
+        actionRow.appendChild(rehireBtn);
+      } else {
+        const nextStatus = tc.status === 'suspended' ? 'active' : 'suspended';
+        const statusBtn = document.createElement('button');
+        statusBtn.type = 'button';
+        statusBtn.className = 'student-action-btn';
+        statusBtn.style.marginInlineStart = '0';
+        statusBtn.textContent = tc.status === 'suspended' ? t('activate_btn') : t('suspend_btn');
+        statusBtn.onclick = () => changeTeacherStatus(tc.id, nextStatus);
+        actionRow.appendChild(statusBtn);
 
-      const fireBtn = document.createElement('button');
-      fireBtn.type = 'button';
-      fireBtn.className = 'student-remove-btn';
-      fireBtn.textContent = t('remove_teacher_btn') || 'Kora';
-      fireBtn.onclick = () => removeTeacher(tc.id, tc.full_name);
-      actionRow.appendChild(fireBtn);
+        const fireBtn = document.createElement('button');
+        fireBtn.type = 'button';
+        fireBtn.className = 'student-remove-btn';
+        fireBtn.textContent = t('remove_teacher_btn') || 'Kora';
+        fireBtn.onclick = () => removeTeacher(tc.id, tc.full_name);
+        actionRow.appendChild(fireBtn);
+      }
 
       div.appendChild(actionRow);
     }
@@ -3539,6 +3695,7 @@ function renderClassesOverview() {
 
   if (!islamicListEl || !arabicListEl || !generalListEl) return;
 
+  const activeStudents = loadedStudents.filter(s => (s.status || '').trim().toLowerCase() !== 'removed');
   const prevSelectedStudent = quickSelectEl ? quickSelectEl.value : '';
 
   if (quickSelectEl) {
@@ -3548,7 +3705,7 @@ function renderClassesOverview() {
     defaultOpt.textContent = t('opt_choose_student');
     quickSelectEl.appendChild(defaultOpt);
 
-    loadedStudents.forEach(st => {
+    activeStudents.forEach(st => {
       if (!st.student_id) return;
       const opt = document.createElement('option');
       opt.value = st.student_id;
@@ -3561,9 +3718,9 @@ function renderClassesOverview() {
     }
   }
 
-  const islamicStudents = loadedStudents.filter(st => getStudentClassBucket(st) === COURSE_ISLAMIC);
-  const arabicStudents = loadedStudents.filter(st => getStudentClassBucket(st) === COURSE_ARABIC);
-  const generalStudents = loadedStudents.filter(st => getStudentClassBucket(st) === COURSE_GENERAL);
+  const islamicStudents = activeStudents.filter(st => getStudentClassBucket(st) === COURSE_ISLAMIC);
+  const arabicStudents = activeStudents.filter(st => getStudentClassBucket(st) === COURSE_ARABIC);
+  const generalStudents = activeStudents.filter(st => getStudentClassBucket(st) === COURSE_GENERAL);
 
   if (islamicCountEl) islamicCountEl.textContent = islamicStudents.length;
   if (arabicCountEl) arabicCountEl.textContent = arabicStudents.length;
@@ -3704,8 +3861,13 @@ function renderStudents() {
   }
 
   filtered.forEach(student => {
+    const normStatus = (student.status || '').trim().toLowerCase();
+    const isRemoved = normStatus === 'removed';
+    const isSuspended = normStatus === 'suspended';
+
     const item = document.createElement('div');
-    item.style.border = '1px solid #ccc';
+    item.style.border = isRemoved ? '1px solid #e5c4c4' : '1px solid #ccc';
+    item.style.background = isRemoved ? '#fff5f5' : '#fff';
     item.style.padding = '12px';
     item.style.marginBottom = '10px';
     item.style.borderRadius = '8px';
@@ -3728,7 +3890,7 @@ function renderStudents() {
       ['Email', student.email],
       ['Phone', student.phone],
       ['Country', student.country],
-      ['Status', student.status],
+      ['Status', (student.status || 'active').toUpperCase()],
       ['Admission Date', admittedStr || t('not_provided')]
     ];
 
@@ -3739,7 +3901,7 @@ function renderStudents() {
     });
 
     if (canManageStudents() && student.student_id) {
-      if (!alreadyInClass) {
+      if (!isRemoved && !alreadyInClass) {
         const assignBar = document.createElement('div');
         assignBar.className = 'class-assign-bar';
 
@@ -3768,22 +3930,32 @@ function renderStudents() {
       const actionRow = document.createElement('div');
       actionRow.style.marginTop = '8px';
 
-      const isSuspended = (student.status || '').trim().toLowerCase() === 'suspended';
-      const nextStatus = isSuspended ? 'active' : 'suspended';
+      if (isRemoved) {
+        const rehireBtn = document.createElement('button');
+        rehireBtn.type = 'button';
+        rehireBtn.className = 'action-btn';
+        rehireBtn.textContent = t('rehire_student_btn');
+        rehireBtn.onclick = () => rehireStudent(student.student_id, student.full_name);
+        actionRow.appendChild(rehireBtn);
+      } else {
+        const nextStatus = isSuspended ? 'active' : 'suspended';
 
-      const statusBtn = document.createElement('button');
-      statusBtn.type = 'button';
-      statusBtn.className = 'student-action-btn';
-      statusBtn.textContent = isSuspended ? t('activate_btn') : t('suspend_btn');
-      statusBtn.onclick = () => changeStudentStatus(student.student_id, nextStatus, student.full_name);
+        const statusBtn = document.createElement('button');
+        statusBtn.type = 'button';
+        statusBtn.className = 'student-action-btn';
+        statusBtn.style.marginInlineStart = '0';
+        statusBtn.textContent = isSuspended ? t('activate_btn') : t('suspend_btn');
+        statusBtn.onclick = () => changeStudentStatus(student.student_id, nextStatus, student.full_name);
 
-      const removeBtn = document.createElement('button');
-      removeBtn.type = 'button';
-      removeBtn.className = 'student-remove-btn';
-      removeBtn.textContent = t('remove_student_btn');
-      removeBtn.onclick = () => removeStudent(student.student_id, student.full_name);
+        const removeBtn = document.createElement('button');
+        removeBtn.type = 'button';
+        removeBtn.className = 'student-remove-btn';
+        removeBtn.textContent = t('remove_student_btn');
+        removeBtn.onclick = () => removeStudent(student.student_id, student.full_name);
 
-      actionRow.append(statusBtn, removeBtn);
+        actionRow.append(statusBtn, removeBtn);
+      }
+
       item.appendChild(actionRow);
     }
 
@@ -3935,24 +4107,52 @@ async function removeStudent(studentId, studentName) {
   if (!confirm(t('confirm_remove_student') + (studentName ? '\n' + studentName + ' (' + studentId + ')' : ''))) return;
 
   const msg = document.getElementById('staff-message');
-  let { error } = await db.rpc('remove_student', {
-    p_student_id: studentId
-  });
+  const { error: markErr } = await db
+    .from('students')
+    .update({ status: 'removed', removed_at: new Date().toISOString() })
+    .eq('student_id', studentId);
+
+  if (markErr) {
+    const rpcRes = await db.rpc('remove_student', { p_student_id: studentId });
+    if (rpcRes.error) {
+      msg.style.color = '#b91c1c';
+      msg.textContent = 'Error: ' + markErr.message;
+      return;
+    }
+  }
+
+  msg.style.color = '#991b1b';
+  msg.textContent = '🚫 ' + t('student_removed');
+  await loadStudents();
+}
+
+async function rehireStudent(studentId, studentName) {
+  if (!canManageStudents()) {
+    alert(t('staff_access_denied'));
+    return;
+  }
+
+  if (!confirm(t('confirm_rehire_student') + (studentName ? '\n' + studentName + ' (' + studentId + ')' : ''))) return;
+
+  const msg = document.getElementById('staff-message');
+  let { error } = await db.rpc('rehire_student', { p_student_id: studentId });
 
   if (error) {
     const fallback = await db
       .from('students')
-      .delete()
+      .update({ status: 'active', removed_at: null })
       .eq('student_id', studentId);
     error = fallback.error;
   }
 
   if (error) {
+    msg.style.color = '#b91c1c';
     msg.textContent = 'Error: ' + error.message;
     return;
   }
 
-  msg.textContent = t('student_removed');
+  msg.style.color = '#087443';
+  msg.textContent = '✅ ' + t('student_rehired');
   await loadStudents();
 }
 
