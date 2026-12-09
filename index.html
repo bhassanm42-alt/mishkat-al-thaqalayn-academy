@@ -69,6 +69,7 @@ header h2{color:#D4AF37;margin:6px 0 2px 0;font-size:22px}
 .attendance-toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0}
 .attendance-toolbar input[type="date"]{padding:9px 12px;border:1px solid #bbb;border-radius:6px;background:#fff}
 .action-btn{background:#073D32;color:#fff;border:0;padding:10px 16px;border-radius:6px;cursor:pointer;font-weight:bold}
+.action-btn:disabled{opacity:0.6;cursor:not-allowed}
 .resend-btn{padding:10px 14px;border-radius:6px;cursor:pointer;font-weight:bold;border:1px solid #073D32;background:#fff8e1;color:#073D32;margin-inline-start:8px;margin-top:6px}
 .gold-link{display:inline-block;margin-top:8px;background:#D4AF37;color:#073D32;padding:8px 14px;border-radius:5px;text-decoration:none;font-weight:bold}
 .role-badge{display:inline-block;background:#073D32;color:#D4AF37;padding:4px 12px;border-radius:20px;font-size:13px;font-weight:bold;text-transform:uppercase}
@@ -190,7 +191,7 @@ header h2{color:#D4AF37;margin:6px 0 2px 0;font-size:22px}
 
       <div id="field-wrap-full_name" style="margin-top:14px;">
         <label for="app-full-name" data-i18n="lbl_full_name">Cikakken Suna</label><br>
-        <input id="app-full-name" name="full_name" class="app-input" required><br>
+        <input id="app-full-name" name="full_name" type="text" class="app-input" required><br>
         <small id="err-full_name" class="app-field-err"></small>
       </div>
 
@@ -223,13 +224,13 @@ header h2{color:#D4AF37;margin:6px 0 2px 0;font-size:22px}
 
       <div id="field-wrap-phone" style="margin-top:14px;">
         <label for="app-phone" data-i18n="lbl_phone">Lambar Waya</label><br>
-        <input id="app-phone" name="phone" class="app-input" required><br>
+        <input id="app-phone" name="phone" type="tel" class="app-input" required><br>
         <small id="err-phone" class="app-field-err"></small>
       </div>
 
       <div id="field-wrap-country" style="margin-top:14px;">
         <label for="app-country" data-i18n="lbl_country">Ƙasa</label><br>
-        <input id="app-country" name="country" class="app-input" required><br>
+        <input id="app-country" name="country" type="text" class="app-input" required><br>
         <small id="err-country" class="app-field-err"></small>
       </div>
 
@@ -374,10 +375,10 @@ header h2{color:#D4AF37;margin:6px 0 2px 0;font-size:22px}
       <form id="teacherLessonForm">
         <input type="hidden" id="t-lesson-edit-id">
 
-        <label data-i18n="lbl_lesson_title">Taken Darasi / Maudu'i</label><br>
-        <input id="t-lesson-title" required placeholder="Misali: Darasi na 1 - Tauhidi" style="width:100%;padding:10px;margin:6px 0 12px;"><br>
+        <label for="t-lesson-title" data-i18n="lbl_lesson_title">Taken Darasi / Maudu'i</label><br>
+        <input id="t-lesson-title" type="text" required placeholder="Misali: Darasi na 1 - Tauhidi" style="width:100%;padding:10px;margin:6px 0 12px;"><br>
 
-        <label data-i18n="lbl_lesson_course">Kwas / Class Ɗin Da Aka Saka Ka</label><br>
+        <label for="t-lesson-course" data-i18n="lbl_lesson_course">Kwas / Class Ɗin Da Aka Saka Ka</label><br>
         <select id="t-lesson-course" required style="width:100%;padding:10px;margin:6px 0 12px;background:#fff;">
           <option value="" data-i18n="opt_choose">Zaɓi</option>
           <option value="Islamic Studies" data-i18n="opt_course_islamic">Islamic — Ilimin Musulunci (Ahlulbayt A.S.)</option>
@@ -385,11 +386,11 @@ header h2{color:#D4AF37;margin:6px 0 2px 0;font-size:22px}
           <option value="General" data-i18n="opt_course_general">General — Duka Ajujuwan Biyu (Islamic da Arabic)</option>
         </select><br>
 
-        <label data-i18n="lbl_lesson_link">Link ɗin Online Class (Google Meet, Zoom, YouTube, ko PDF)</label><br>
+        <label for="t-lesson-link" data-i18n="lbl_lesson_link">Link ɗin Online Class (Google Meet, Zoom, YouTube, ko PDF)</label><br>
         <input id="t-lesson-link" type="url" placeholder="https://..." style="width:100%;padding:10px;margin:6px 0 12px;"><br>
 
-        <label data-i18n="lbl_lesson_note">Bayani ko Lokacin Karatu (ba dole ba)</label><br>
-        <input id="t-lesson-note" placeholder="Misali: Lahadi 8:00 na dare" style="width:100%;padding:10px;margin:6px 0 12px;"><br>
+        <label for="t-lesson-note" data-i18n="lbl_lesson_note">Bayani ko Lokacin Karatu (ba dole ba)</label><br>
+        <input id="t-lesson-note" type="text" placeholder="Misali: Lahadi 8:00 na dare" style="width:100%;padding:10px;margin:6px 0 12px;"><br>
 
         <button type="submit" id="t-lesson-submit-btn" class="action-btn" style="background:#1b4f72;" data-i18n="btn_send_lesson">Aika Darasi</button>
         <button type="button" id="t-lesson-cancel-edit" onclick="cancelTeacherLessonEdit()" style="display:none;margin-inline-start:8px;padding:10px 14px;border-radius:6px;cursor:pointer;" data-i18n="btn_cancel_edit">Soke Gyara</button>
@@ -469,10 +470,10 @@ header h2{color:#D4AF37;margin:6px 0 2px 0;font-size:22px}
         <h3 data-i18n="announcements_heading">Sanarwar Makaranta</h3>
         <div id="staff-announcement-form-wrap" style="display:none;background:#f5f7f6;padding:14px;border-radius:10px;margin-bottom:12px;">
           <form id="announcementForm">
-            <label data-i18n="lbl_ann_title">Taken Sanarwa</label><br>
-            <input id="ann-title" required placeholder="Misali: Canjin lokacin Live Class" style="width:100%;padding:10px;margin:6px 0 10px;"><br>
+            <label for="ann-title" data-i18n="lbl_ann_title">Taken Sanarwa</label><br>
+            <input id="ann-title" type="text" required placeholder="Misali: Canjin lokacin Live Class" style="width:100%;padding:10px;margin:6px 0 10px;"><br>
 
-            <label data-i18n="lbl_ann_body">Saƙon Sanarwa</label><br>
+            <label for="ann-body" data-i18n="lbl_ann_body">Saƙon Sanarwa</label><br>
             <textarea id="ann-body" required style="width:100%;padding:10px;margin:6px 0 10px;"></textarea><br>
 
             <button type="submit" class="action-btn" data-i18n="btn_post_ann">Aika Sanarwa</button>
@@ -487,16 +488,16 @@ header h2{color:#D4AF37;margin:6px 0 2px 0;font-size:22px}
           <h3 style="margin-top:0;" data-i18n="hire_heading">Ɗaukar Sabon Mallami (Founder &amp; Admin)</h3>
           <p style="font-size:14px;" data-i18n="hire_desc">Saka bayanan sabon Mallami domin ba shi matsayin teacher kai tsaye (Founder da Admin na da wannan dama).</p>
           <form id="hireTeacherForm">
-            <label data-i18n="lbl_teacher_name">Sunan Mallami (Full Name)</label><br>
-            <input id="teacher-name" required placeholder="Misali: Malam Yusuf Hassan" style="width:100%;padding:10px;margin:6px 0 12px;"><br>
+            <label for="teacher-name" data-i18n="lbl_teacher_name">Sunan Mallami (Full Name)</label><br>
+            <input id="teacher-name" type="text" required placeholder="Misali: Malam Yusuf Hassan" style="width:100%;padding:10px;margin:6px 0 12px;"><br>
 
-            <label data-i18n="lbl_teacher_email">Imel ɗin Mallami (Email)</label><br>
+            <label for="teacher-email" data-i18n="lbl_teacher_email">Imel ɗin Mallami (Email)</label><br>
             <input id="teacher-email" type="email" required placeholder="mallami@example.com" style="width:100%;padding:10px;margin:6px 0 12px;"><br>
 
-            <label data-i18n="lbl_teacher_phone">Lambar Waya (Phone - ba dole ba)</label><br>
-            <input id="teacher-phone" placeholder="080..." style="width:100%;padding:10px;margin:6px 0 12px;"><br>
+            <label for="teacher-phone" data-i18n="lbl_teacher_phone">Lambar Waya (Phone - ba dole ba)</label><br>
+            <input id="teacher-phone" type="tel" placeholder="080..." style="width:100%;padding:10px;margin:6px 0 12px;"><br>
 
-            <label data-i18n="lbl_teacher_course">Kwas / Darasin da Zai Koyar (Course / Class)</label><br>
+            <label for="teacher-course" data-i18n="lbl_teacher_course">Kwas / Darasin da Zai Koyar (Course / Class)</label><br>
             <select id="teacher-course" required style="width:100%;padding:10px;margin:6px 0 12px;background:#fff;">
               <option value="" data-i18n="opt_choose">Zaɓi</option>
               <option value="Islamic Studies" data-i18n="opt_course_islamic">Islamic — Ilimin Musulunci (Ahlulbayt A.S.)</option>
@@ -505,7 +506,7 @@ header h2{color:#D4AF37;margin:6px 0 2px 0;font-size:22px}
             </select><br>
 
             <label for="teacher-subject" data-i18n="lbl_teacher_subject">Subject / Maudu'in Da Zai Karantar</label><br>
-            <input id="teacher-subject" required placeholder="Misali: Fiqh / Nahwu / Balagha / Tafsir" style="width:100%;padding:10px;margin:6px 0 12px;background:#fff;"><br>
+            <input id="teacher-subject" type="text" required placeholder="Misali: Fiqh / Nahwu / Balagha / Tafsir" style="width:100%;padding:10px;margin:6px 0 12px;background:#fff;"><br>
 
             <button type="submit" class="action-btn" data-i18n="btn_hire_teacher">Ɗauki Mallami</button>
             <p id="hire-teacher-message"></p>
@@ -515,15 +516,15 @@ header h2{color:#D4AF37;margin:6px 0 2px 0;font-size:22px}
             <h4 style="margin:0 0 8px 0;color:#073D32;" data-i18n="assign_teacher_class_heading">🏫 Saka Mallami Cikin Class &amp; Sabunta Subject</h4>
             <p style="margin:0 0 10px 0;font-size:13px;color:#4a5d55;" data-i18n="assign_teacher_class_desc">Zaɓi Mallami, class ɗin da zai koyar (duk class ɗin da aka saka shi a ciki, a nan ne kaɗai zai iya ɗora darasi), da subject ɗinsa.</p>
             <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
-              <select id="quick-teacher-select" style="flex:1;min-width:190px;padding:10px;border:1px solid #bbb;border-radius:6px;background:#fff;">
+              <select id="quick-teacher-select" aria-label="Select Teacher" style="flex:1;min-width:190px;padding:10px;border:1px solid #bbb;border-radius:6px;background:#fff;">
                 <option value="" data-i18n="opt_choose_teacher">Zaɓi Mallami...</option>
               </select>
-              <select id="quick-teacher-course-select" style="flex:1;min-width:190px;padding:10px;border:1px solid #bbb;border-radius:6px;background:#fff;">
+              <select id="quick-teacher-course-select" aria-label="Select Teacher Class" style="flex:1;min-width:190px;padding:10px;border:1px solid #bbb;border-radius:6px;background:#fff;">
                 <option value="Islamic Studies" data-i18n="opt_course_islamic">Islamic</option>
                 <option value="Arabic Language" data-i18n="opt_course_arabic">Arabic</option>
                 <option value="General" data-i18n="opt_course_general">General</option>
               </select>
-              <input id="quick-teacher-subject-input" placeholder="Subject (misali: Fiqh, Nahwu)" style="flex:1;min-width:180px;padding:10px;border:1px solid #bbb;border-radius:6px;background:#fff;">
+              <input id="quick-teacher-subject-input" type="text" placeholder="Subject (misali: Fiqh, Nahwu)" style="flex:1;min-width:180px;padding:10px;border:1px solid #bbb;border-radius:6px;background:#fff;">
               <button type="button" class="action-btn" onclick="handleQuickTeacherClassAssign()" data-i18n="btn_assign_teacher_class">Saka Mallami A Class</button>
             </div>
             <p id="teacher-class-assign-message" style="font-weight:bold;margin:8px 0 0 0;"></p>
@@ -541,10 +542,10 @@ header h2{color:#D4AF37;margin:6px 0 2px 0;font-size:22px}
         <form id="lessonForm">
           <input type="hidden" id="lesson-edit-id">
 
-          <label data-i18n="lbl_lesson_title">Taken Darasi / Maudu'i</label><br>
-          <input id="lesson-title" required placeholder="Misali: Darasi na 1 - Tauhidi" style="width:100%;padding:10px;margin:6px 0 12px;"><br>
+          <label for="lesson-title" data-i18n="lbl_lesson_title">Taken Darasi / Maudu'i</label><br>
+          <input id="lesson-title" type="text" required placeholder="Misali: Darasi na 1 - Tauhidi" style="width:100%;padding:10px;margin:6px 0 12px;"><br>
 
-          <label data-i18n="lbl_lesson_course">Kwas / Aji</label><br>
+          <label for="lesson-course" data-i18n="lbl_lesson_course">Kwas / Aji</label><br>
           <select id="lesson-course" required style="width:100%;padding:10px;margin:6px 0 12px;background:#fff;">
             <option value="" data-i18n="opt_choose">Zaɓi</option>
             <option value="Islamic Studies" data-i18n="opt_course_islamic">Islamic — Ilimin Musulunci (Ahlulbayt A.S.)</option>
@@ -552,11 +553,11 @@ header h2{color:#D4AF37;margin:6px 0 2px 0;font-size:22px}
             <option value="General" data-i18n="opt_course_general">General — Duka Ajujuwan Biyu (Islamic da Arabic)</option>
           </select><br>
 
-          <label data-i18n="lbl_lesson_link">Link ɗin Online Class (Google Meet, Zoom, YouTube, ko PDF)</label><br>
+          <label for="lesson-link" data-i18n="lbl_lesson_link">Link ɗin Online Class (Google Meet, Zoom, YouTube, ko PDF)</label><br>
           <input id="lesson-link" type="url" placeholder="https://..." style="width:100%;padding:10px;margin:6px 0 12px;"><br>
 
-          <label data-i18n="lbl_lesson_note">Bayani ko Lokacin Karatu (ba dole ba)</label><br>
-          <input id="lesson-note" placeholder="Misali: Lahadi 8:00 na dare" style="width:100%;padding:10px;margin:6px 0 12px;"><br>
+          <label for="lesson-note" data-i18n="lbl_lesson_note">Bayani ko Lokacin Karatu (ba dole ba)</label><br>
+          <input id="lesson-note" type="text" placeholder="Misali: Lahadi 8:00 na dare" style="width:100%;padding:10px;margin:6px 0 12px;"><br>
 
           <button type="submit" id="lesson-submit-btn" class="action-btn" data-i18n="btn_send_lesson">Aika Darasi</button>
           <button type="button" id="lesson-cancel-edit" onclick="cancelLessonEdit()" style="display:none;margin-inline-start:8px;padding:10px 14px;border-radius:6px;cursor:pointer;" data-i18n="btn_cancel_edit">Soke Gyara</button>
@@ -594,10 +595,10 @@ header h2{color:#D4AF37;margin:6px 0 2px 0;font-size:22px}
           <div style="background:#f5f7f6;padding:14px;border-radius:10px;border:1px solid #cbd5d0;margin-top:12px;">
             <h4 style="margin:0 0 8px 0;color:#073D32;" data-i18n="quick_add_to_class_heading">➕ Add Student to Class</h4>
             <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
-              <select id="quick-class-student-select" style="flex:1;min-width:200px;padding:10px;border:1px solid #bbb;border-radius:6px;background:#fff;">
+              <select id="quick-class-student-select" aria-label="Select Student" style="flex:1;min-width:200px;padding:10px;border:1px solid #bbb;border-radius:6px;background:#fff;">
                 <option value="" data-i18n="opt_choose_student">Zaɓi Ɗalibi...</option>
               </select>
-              <select id="quick-class-course-select" style="flex:1;min-width:200px;padding:10px;border:1px solid #bbb;border-radius:6px;background:#fff;">
+              <select id="quick-class-course-select" aria-label="Select Class" style="flex:1;min-width:200px;padding:10px;border:1px solid #bbb;border-radius:6px;background:#fff;">
                 <option value="Islamic Studies" data-i18n="opt_course_islamic">Islamic</option>
                 <option value="Arabic Language" data-i18n="opt_course_arabic">Arabic</option>
                 <option value="General" data-i18n="opt_course_general">General</option>
@@ -1760,6 +1761,26 @@ function setLanguage(lang) {
   }
 }
 
+async function findStudentRecordByAuthUser(user, columns = '*') {
+  if (!user) return null;
+  const { data: byUid } = await db
+    .from('students')
+    .select(columns)
+    .eq('user_id', user.id)
+    .maybeSingle();
+  if (byUid) return byUid;
+
+  if (user.email) {
+    const { data: byEmail } = await db
+      .from('students')
+      .select(columns)
+      .ilike('email', user.email.trim().toLowerCase())
+      .maybeSingle();
+    if (byEmail) return byEmail;
+  }
+  return null;
+}
+
 async function resendApprovalEmail(portalType) {
   const isTeacher = portalType === 'teacher';
   const emailEl = document.getElementById(isTeacher ? 'teacher-login-email' : 'student-email');
@@ -1807,6 +1828,7 @@ document.getElementById('announcementForm').addEventListener('submit', async (e)
   const body = document.getElementById('ann-body').value.trim();
   if (!title || !body) return;
 
+  msg.style.color = '#073D32';
   msg.textContent = t('ann_posting');
 
   const { error } = await db.from('announcements').insert([{
@@ -1816,11 +1838,13 @@ document.getElementById('announcementForm').addEventListener('submit', async (e)
   }]);
 
   if (error) {
+    msg.style.color = '#b91c1c';
     msg.textContent = 'Error: ' + error.message;
     return;
   }
 
   e.target.reset();
+  msg.style.color = '#087443';
   msg.textContent = t('ann_posted');
   await loadAnnouncements('staff-announcements-list', true);
   await loadAnnouncements('teacher-announcements-list', false);
@@ -1875,7 +1899,11 @@ async function loadAnnouncements(targetId, canDelete) {
         if (!confirm(t('confirm_delete_ann'))) return;
         const { error: delErr } = await db.from('announcements').delete().eq('id', ann.id);
         if (delErr) {
-          document.getElementById('ann-message').textContent = 'Error: ' + delErr.message;
+          const annMsg = document.getElementById('ann-message');
+          if (annMsg) {
+            annMsg.style.color = '#b91c1c';
+            annMsg.textContent = 'Error: ' + delErr.message;
+          }
           return;
         }
         await loadAnnouncements(targetId, canDelete);
@@ -1932,6 +1960,10 @@ function clearFieldError(fieldKey) {
 
 function clearAllApplicationErrors() {
   Object.keys(APP_FIELD_MAP).forEach(clearFieldError);
+  const formMsg = document.getElementById("formMessage");
+  if (formMsg) {
+    formMsg.dataset.hasError = "0";
+  }
 }
 
 function showFieldError(fieldKey, messageText) {
@@ -1956,6 +1988,7 @@ function showFieldError(fieldKey, messageText) {
       setTimeout(() => item.input.focus({ preventScroll: true }), 150);
     }
   }
+  formMsg.dataset.hasError = "1";
   formMsg.style.color = "#b91c1c";
   formMsg.textContent = "⚠️ " + messageText;
 }
@@ -1991,8 +2024,9 @@ Object.entries(APP_FIELD_MAP).forEach(([key, item]) => {
     item.input.addEventListener(evt, () => {
       clearFieldError(key);
       const formMsg = document.getElementById("formMessage");
-      if (formMsg.style.color === "rgb(185, 28, 28)") {
+      if (formMsg && formMsg.dataset.hasError === "1") {
         formMsg.textContent = "";
+        formMsg.dataset.hasError = "0";
       }
     });
   }
@@ -2014,6 +2048,7 @@ photoInput.addEventListener("change", () => {
     return;
   }
   msg.textContent = "";
+  msg.dataset.hasError = "0";
   const reader = new FileReader();
   reader.onload = (ev) => {
     photoPreview.src = ev.target.result;
@@ -2096,29 +2131,26 @@ form.addEventListener("submit", async (event) => {
     }
 
     let photoUrl = null;
+    const ext = (photoFile.name.split('.').pop() || 'img').toLowerCase().replace(/[^a-z0-9]/g, '') || 'img';
+    const filePath = `applications/${Date.now()}_${Math.random().toString(36).slice(2, 8)}.${ext}`;
 
-    if (photoFile) {
-      const ext = (photoFile.name.split('.').pop() || 'img').toLowerCase().replace(/[^a-z0-9]/g, '') || 'img';
-      const filePath = `applications/${Date.now()}_${Math.random().toString(36).slice(2, 8)}.${ext}`;
+    const { error: uploadErr } = await db.storage
+      .from('student-photos')
+      .upload(filePath, photoFile, {
+        contentType: photoFile.type || `image/${ext}`,
+        upsert: false
+      });
 
-      const { error: uploadErr } = await db.storage
-        .from('student-photos')
-        .upload(filePath, photoFile, {
-          contentType: photoFile.type || `image/${ext}`,
-          upsert: false
-        });
-
-      if (uploadErr) {
-        showFieldError("photo", t('photo_upload_err') + uploadErr.message);
-        return;
-      }
-
-      const { data: pubData } = db.storage
-        .from('student-photos')
-        .getPublicUrl(filePath);
-
-      photoUrl = pubData ? pubData.publicUrl : null;
+    if (uploadErr) {
+      showFieldError("photo", t('photo_upload_err') + uploadErr.message);
+      return;
     }
+
+    const { data: pubData } = db.storage
+      .from('student-photos')
+      .getPublicUrl(filePath);
+
+    photoUrl = pubData ? pubData.publicUrl : null;
 
     const payload = {
       full_name: fullName,
@@ -2167,6 +2199,7 @@ form.addEventListener("submit", async (event) => {
       } else if (errText.includes("photo_url")) {
         showFieldError("photo", error.message);
       } else {
+        msg.dataset.hasError = "1";
         msg.style.color = "#b91c1c";
         msg.textContent = "⚠️ " + t('app_failed') + " (" + error.message + ")";
         msg.scrollIntoView({ behavior: "smooth", block: "center" });
@@ -2181,6 +2214,7 @@ form.addEventListener("submit", async (event) => {
     photoPreview.style.display = "none";
     photoPreview.removeAttribute("src");
   } catch (err) {
+    msg.dataset.hasError = "1";
     msg.style.color = "#b91c1c";
     msg.textContent = "⚠️ " + (err && err.message ? err.message : t('app_failed'));
   } finally {
@@ -2194,7 +2228,7 @@ async function studentSignup() {
   const password = document.getElementById('student-password').value;
   const msg = document.getElementById('student-message');
 
-  if (!email || password.length < 6) {
+  if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || password.length < 6) {
     msg.style.color = '#b91c1c';
     msg.textContent = '⚠️ ' + t('stu_invalid_creds');
     return;
@@ -2229,6 +2263,12 @@ async function studentLogin() {
   const password = document.getElementById('student-password').value;
   const msg = document.getElementById('student-message');
 
+  if (!email || !password) {
+    msg.style.color = '#b91c1c';
+    msg.textContent = '⚠️ ' + t('stu_invalid_creds');
+    return;
+  }
+
   const { error } = await db.auth.signInWithPassword({ email, password });
 
   if (error) {
@@ -2249,12 +2289,7 @@ async function recordStudentAttendance(lessonId, lessonTitle, courseName) {
   const { data: { user } } = await db.auth.getUser();
   if (!user) return;
 
-  const { data: stuRow } = await db
-    .from('students')
-    .select('status')
-    .or(`user_id.eq.${user.id},email.ilike.${user.email}`)
-    .maybeSingle();
-
+  const stuRow = await findStudentRecordByAuthUser(user, 'status');
   const st = (stuRow && stuRow.status ? stuRow.status : '').trim().toLowerCase();
   if (!stuRow || st === 'removed' || st === 'suspended') {
     await forceStudentBlocked(st === 'removed' ? 'stu_removed_blocked' : 'stu_suspended_blocked');
@@ -2342,12 +2377,7 @@ async function loadStudentDashboard() {
     return;
   }
 
-  const { data: preCheck } = await db
-    .from('students')
-    .select('*')
-    .or(`user_id.eq.${user.id},email.ilike.${user.email}`)
-    .maybeSingle();
-
+  const preCheck = await findStudentRecordByAuthUser(user, '*');
   const preStatus = preCheck && preCheck.status ? preCheck.status.trim().toLowerCase() : null;
   if (preStatus === 'removed') {
     await forceStudentBlocked('stu_removed_blocked');
@@ -2372,13 +2402,8 @@ async function loadStudentDashboard() {
     return;
   }
 
-  const { data: student, error } = await db
-    .from('students')
-    .select('*')
-    .eq('user_id', user.id)
-    .maybeSingle();
-
-  if (error || !student) {
+  const student = await findStudentRecordByAuthUser(user, '*');
+  if (!student) {
     await forceStudentBlocked('stu_removed_blocked');
     return;
   }
@@ -2500,7 +2525,7 @@ async function teacherPortalSignup() {
   const password = document.getElementById('teacher-login-password').value;
   const msg = document.getElementById('teacher-portal-message');
 
-  if (!email || password.length < 6) {
+  if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || password.length < 6) {
     msg.style.color = '#b91c1c';
     msg.textContent = '⚠️ ' + t('stu_invalid_creds');
     return;
@@ -2572,6 +2597,12 @@ async function teacherPortalLogin() {
   const password = document.getElementById('teacher-login-password').value;
   const msg = document.getElementById('teacher-portal-message');
 
+  if (!email || !password) {
+    msg.style.color = '#b91c1c';
+    msg.textContent = '⚠️ ' + t('stu_invalid_creds');
+    return;
+  }
+
   msg.style.color = '#073D32';
   msg.textContent = t('staff_signing_in');
 
@@ -2592,6 +2623,12 @@ async function staffLogin() {
   const email = document.getElementById('staff-email').value.trim().toLowerCase();
   const password = document.getElementById('staff-password').value;
   const msg = document.getElementById('staff-message');
+
+  if (!email || !password) {
+    msg.style.color = '#b91c1c';
+    msg.textContent = '⚠️ ' + t('stu_invalid_creds');
+    return;
+  }
 
   msg.style.color = '#073D32';
   msg.textContent = t('staff_signing_in');
@@ -2675,6 +2712,11 @@ function cancelLessonEdit() {
   document.getElementById('lesson-form-heading').textContent = t('lesson_form_new');
   document.getElementById('lesson-submit-btn').textContent = t('btn_send_lesson');
   document.getElementById('lesson-cancel-edit').style.display = 'none';
+  const msg = document.getElementById('lesson-message');
+  if (msg) {
+    msg.style.color = '#24352e';
+    msg.textContent = '';
+  }
 }
 
 function startTeacherLessonEdit(lesson) {
@@ -2701,6 +2743,11 @@ function cancelTeacherLessonEdit() {
   document.getElementById('teacher-lesson-heading').textContent = t('lesson_form_new');
   document.getElementById('t-lesson-submit-btn').textContent = t('btn_send_lesson');
   document.getElementById('t-lesson-cancel-edit').style.display = 'none';
+  const msg = document.getElementById('t-lesson-message');
+  if (msg) {
+    msg.style.color = '#24352e';
+    msg.textContent = '';
+  }
 }
 
 function formatTeacherStatusNote() {
@@ -2783,13 +2830,15 @@ async function fetchCurrentTeacherInfo(user) {
   currentTeacherStatus = 'active';
   currentTeacherCourse = '';
   currentTeacherSubject = '';
-  if (!user) return null;
+  if (!user || !user.email) return null;
 
-  let query = db.from('teachers').select('*').limit(1);
-  if (user.email) {
-    query = db.from('teachers').select('*').ilike('email', user.email).limit(1);
-  }
-  const { data } = await query.maybeSingle();
+  const { data } = await db
+    .from('teachers')
+    .select('*')
+    .ilike('email', user.email.trim().toLowerCase())
+    .limit(1)
+    .maybeSingle();
+
   if (data) {
     if (data.status) currentTeacherStatus = data.status.trim().toLowerCase();
     if (data.course) currentTeacherCourse = normalizeCourseValue(data.course.trim());
@@ -2818,7 +2867,7 @@ async function loadStaffDashboard(preferredTab = 'admin') {
       await forceTeacherBlocked('teacher_removed_blocked');
       return;
     }
-    if (!tInfo) {
+    if (!tInfo && normalizedRole === 'teacher') {
       const { error: claimError } = await db.rpc('claim_teacher_account');
       if (claimError) {
         await forceTeacherBlocked('teacher_removed_blocked');
@@ -2829,7 +2878,9 @@ async function loadStaffDashboard(preferredTab = 'admin') {
   }
 
   if (roleError || !normalizedRole || !['founder', 'admin', 'teacher'].includes(normalizedRole)) {
+    document.getElementById('staff-message').style.color = '#b91c1c';
     document.getElementById('staff-message').textContent = t('staff_access_denied');
+    document.getElementById('teacher-portal-message').style.color = '#b91c1c';
     document.getElementById('teacher-portal-message').textContent = t('staff_access_denied');
     await db.auth.signOut();
     return;
@@ -3015,7 +3066,10 @@ async function assignTeacherToClass(teacherId, targetCourse, subjectVal, teacher
       assignMsg.style.color = '#b91c1c';
       assignMsg.textContent = '⚠️ Error: ' + error.message;
     }
-    if (hireMsg) hireMsg.textContent = 'Error: ' + error.message;
+    if (hireMsg) {
+      hireMsg.style.color = '#b91c1c';
+      hireMsg.textContent = 'Error: ' + error.message;
+    }
     return;
   }
 
@@ -3210,6 +3264,7 @@ function renderTeachers() {
         });
 
         const subjInput = document.createElement('input');
+        subjInput.type = 'text';
         subjInput.value = tc.subject || '';
         subjInput.placeholder = 'Subject...';
         subjInput.style.minWidth = '140px';
@@ -3271,9 +3326,12 @@ async function changeTeacherStatus(teacherId, newStatus) {
     p_status: newStatus
   });
 
-  msg.textContent = error
-    ? 'Error: ' + error.message
-    : t('teacher_status_updated') + newStatus;
+  if (msg) {
+    msg.style.color = error ? '#b91c1c' : '#087443';
+    msg.textContent = error
+      ? 'Error: ' + error.message
+      : t('teacher_status_updated') + newStatus;
+  }
 
   if (!error) {
     await loadTeachers();
@@ -3285,6 +3343,7 @@ document.getElementById('teacherLessonForm').addEventListener('submit', async (e
   const msg = document.getElementById('t-lesson-message');
 
   if (!canPublishLessons()) {
+    msg.style.color = '#b91c1c';
     msg.textContent = t('teacher_suspended_note');
     return;
   }
@@ -3333,9 +3392,9 @@ document.getElementById('teacherLessonForm').addEventListener('submit', async (e
     msg.style.color = '#b91c1c';
     msg.textContent = 'Error: ' + result.error.message;
   } else {
-    msg.style.color = '#087443';
     const doneText = editId ? t('lesson_updated') : t('lesson_published');
     cancelTeacherLessonEdit();
+    msg.style.color = '#087443';
     msg.textContent = doneText;
     await loadStaffLessons();
   }
@@ -3346,6 +3405,7 @@ document.getElementById('lessonForm').addEventListener('submit', async (e) => {
   const msg = document.getElementById('lesson-message');
 
   if (!canPublishLessons()) {
+    msg.style.color = '#b91c1c';
     msg.textContent = t('teacher_suspended_note');
     return;
   }
@@ -3394,9 +3454,9 @@ document.getElementById('lessonForm').addEventListener('submit', async (e) => {
     msg.style.color = '#b91c1c';
     msg.textContent = 'Error: ' + result.error.message;
   } else {
-    msg.style.color = '#087443';
     const doneText = editId ? t('lesson_updated') : t('lesson_published');
     cancelLessonEdit();
+    msg.style.color = '#087443';
     msg.textContent = doneText;
     await loadStaffLessons();
   }
@@ -3676,10 +3736,12 @@ async function deleteRejectedApplication(id, applicantName) {
   }
 
   if (error) {
+    msg.style.color = '#b91c1c';
     msg.textContent = 'Error: ' + error.message;
     return;
   }
 
+  msg.style.color = '#087443';
   msg.textContent = t('rejected_deleted');
   await loadApplications();
 }
@@ -3779,7 +3841,10 @@ async function assignStudentToClass(studentId, targetCourse, studentName) {
       classMsg.style.color = '#b91c1c';
       classMsg.textContent = '⚠️ Error: ' + error.message;
     }
-    if (staffMsg) staffMsg.textContent = 'Error: ' + error.message;
+    if (staffMsg) {
+      staffMsg.style.color = '#b91c1c';
+      staffMsg.textContent = 'Error: ' + error.message;
+    }
     return;
   }
 
@@ -4090,10 +4155,12 @@ async function changeStudentStatus(studentId, newStatus, studentName) {
   }
 
   if (error) {
+    msg.style.color = '#b91c1c';
     msg.textContent = 'Error: ' + error.message;
     return;
   }
 
+  msg.style.color = '#087443';
   msg.textContent = t('student_status_updated') + newStatus;
   await loadStudents();
 }
@@ -4284,18 +4351,28 @@ async function approveApplication(id, btnEl) {
       const normalizedEmail = (appRow.email || '').trim().toLowerCase();
       studentEmail = normalizedEmail;
 
-      const { data: existingStu } = await db
+      const { data: byAppId } = await db
         .from('students')
         .select('student_id')
-        .or(`application_id.eq.${id},email.ilike.${normalizedEmail}`)
+        .eq('application_id', id)
         .maybeSingle();
 
-      assignedId = existingStu && existingStu.student_id ? String(existingStu.student_id) : '';
+      const { data: byEmail } = byAppId
+        ? { data: byAppId }
+        : await db
+            .from('students')
+            .select('student_id')
+            .ilike('email', normalizedEmail)
+            .maybeSingle();
+
+      assignedId = byEmail && byEmail.student_id ? String(byEmail.student_id) : '';
 
       if (!assignedId) {
+        const generatedStuId = 'MT-' + Date.now().toString().slice(-6);
         const { data: insertedStu, error: insertErr } = await db
           .from('students')
           .insert([{
+            student_id: generatedStuId,
             application_id: id,
             full_name: appRow.full_name,
             email: normalizedEmail,
@@ -4312,7 +4389,7 @@ async function approveApplication(id, btnEl) {
         if (insertErr && !insertErr.message.toLowerCase().includes('duplicate')) {
           throw new Error(insertErr.message);
         }
-        assignedId = (insertedStu && insertedStu.student_id) ? String(insertedStu.student_id) : 'Admitted';
+        assignedId = (insertedStu && insertedStu.student_id) ? String(insertedStu.student_id) : generatedStuId;
       }
 
       const { error: updErr } = await db
@@ -4425,8 +4502,9 @@ async function rejectApplication(id) {
     { p_application_id: id }
   );
 
-  document.getElementById('staff-message').textContent =
-    error ? error.message : data;
+  const staffMsg = document.getElementById('staff-message');
+  staffMsg.style.color = error ? '#b91c1c' : '#087443';
+  staffMsg.textContent = error ? error.message : data;
 
   await loadApplications();
 }
