@@ -80,7 +80,7 @@ header h2{color:#D4AF37;margin:6px 0 2px 0;font-size:22px}
 .class-room-card{background:#f5f7f6;border:1px solid #cbd5d0;border-top:4px solid #073D32;border-radius:10px;padding:14px}
 .class-room-card.arabic-room{border-top-color:#D4AF37}
 .class-assign-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px;padding-top:10px;border-top:1px dashed #cbd5d0}
-.class-assign-bar select{padding:8px 10px;border:1px solid #073D32;border-radius:6px;background:#fff;font-weight:bold}
+.class-assign-bar select,.class-assign-bar input{padding:8px 10px;border:1px solid #073D32;border-radius:6px;background:#fff;font-weight:bold}
 .class-badge{display:inline-block;background:#e6f4ea;color:#073D32;border:1px solid #073D32;padding:2px 8px;border-radius:12px;font-size:12px;font-weight:bold;margin-inline-end:4px}
 @media(max-width:600px){.hero h1{font-size:26px}}
 </style>
@@ -365,7 +365,7 @@ header h2{color:#D4AF37;margin:6px 0 2px 0;font-size:22px}
       <label data-i18n="lbl_lesson_title">Taken Darasi / Maudu'i</label><br>
       <input id="t-lesson-title" required placeholder="Misali: Darasi na 1 - Tauhidi" style="width:100%;padding:10px;margin:6px 0 12px;"><br>
 
-      <label data-i18n="lbl_lesson_course">Kwas / Ɓangaren Koyarwa</label><br>
+      <label data-i18n="lbl_lesson_course">Kwas / Class Ɗin Da Aka Saka Ka</label><br>
       <select id="t-lesson-course" required style="width:100%;padding:10px;margin:6px 0 12px;background:#fff;">
         <option value="" data-i18n="opt_choose">Zaɓi</option>
         <option value="Islamic Studies" data-i18n="opt_course_islamic">Ilimin Musulunci (Religious studies according to the teachings of Ahlulbayt A.S.)</option>
@@ -468,19 +468,41 @@ header h2{color:#D4AF37;margin:6px 0 2px 0;font-size:22px}
         <label data-i18n="lbl_teacher_phone">Lambar Waya (Phone - ba dole ba)</label><br>
         <input id="teacher-phone" placeholder="080..." style="width:100%;padding:10px;margin:6px 0 12px;"><br>
 
-        <label data-i18n="lbl_teacher_course">Kwas / Darasin da Zai Koyar</label><br>
+        <label data-i18n="lbl_teacher_course">Kwas / Darasin da Zai Koyar (Course / Class)</label><br>
         <select id="teacher-course" required style="width:100%;padding:10px;margin:6px 0 12px;background:#fff;">
           <option value="" data-i18n="opt_choose">Zaɓi</option>
           <option value="Islamic Studies" data-i18n="opt_course_islamic">Ilimin Musulunci (Religious studies according to the teachings of Ahlulbayt A.S.)</option>
           <option value="Arabic Language" data-i18n="opt_course_arabic">Harshen Larabci (Learning Arabic and understanding classical and modern texts)</option>
+          <option value="General" data-i18n="opt_course_general">General (Duka Ajujuwan Biyu — Ilimin Musulunci da Harshen Larabci)</option>
         </select><br>
+
+        <label for="teacher-subject" data-i18n="lbl_teacher_subject">Subject / Maudu'in Da Zai Karantar</label><br>
+        <input id="teacher-subject" required placeholder="Misali: Fiqh / Nahwu / Balagha / Tafsir" style="width:100%;padding:10px;margin:6px 0 12px;background:#fff;"><br>
 
         <button type="submit" class="action-btn" data-i18n="btn_hire_teacher">Ɗauki Mallami</button>
         <p id="hire-teacher-message"></p>
       </form>
 
+      <div style="background:#fff;padding:14px;border-radius:10px;border:1px solid #cbd5d0;margin-top:14px;">
+        <h4 style="margin:0 0 8px 0;color:#073D32;" data-i18n="assign_teacher_class_heading">🏫 Saka Mallami Cikin Class &amp; Sabunta Subject</h4>
+        <p style="margin:0 0 10px 0;font-size:13px;color:#4a5d55;" data-i18n="assign_teacher_class_desc">Zaɓi Mallami, class ɗin da zai koyar (duk class ɗin da aka saka shi a ciki, a nan ne kaɗai zai iya ɗora darasi), da subject ɗinsa.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
+          <select id="quick-teacher-select" style="flex:1;min-width:190px;padding:10px;border:1px solid #bbb;border-radius:6px;background:#fff;">
+            <option value="" data-i18n="opt_choose_teacher">Zaɓi Mallami...</option>
+          </select>
+          <select id="quick-teacher-course-select" style="flex:1;min-width:190px;padding:10px;border:1px solid #bbb;border-radius:6px;background:#fff;">
+            <option value="Islamic Studies" data-i18n="opt_course_islamic">Ilimin Musulunci</option>
+            <option value="Arabic Language" data-i18n="opt_course_arabic">Harshen Larabci</option>
+            <option value="General" data-i18n="opt_course_general">General (Duka Ajujuwan Biyu)</option>
+          </select>
+          <input id="quick-teacher-subject-input" placeholder="Subject (misali: Fiqh, Nahwu)" style="flex:1;min-width:180px;padding:10px;border:1px solid #bbb;border-radius:6px;background:#fff;">
+          <button type="button" class="action-btn" onclick="handleQuickTeacherClassAssign()" data-i18n="btn_assign_teacher_class">Saka Mallami A Class</button>
+        </div>
+        <p id="teacher-class-assign-message" style="font-weight:bold;margin:8px 0 0 0;"></p>
+      </div>
+
       <h4 data-i18n="teachers_list_heading">Jerin Malamai</h4>
-      <input id="teacher-search" type="search" class="search-input" placeholder="Binciki mallami ta suna, kwas, imel, ko matsayi..." oninput="renderTeachers()">
+      <input id="teacher-search" type="search" class="search-input" placeholder="Binciki mallami ta suna, kwas, subject, imel, ko matsayi..." oninput="renderTeachers()">
       <div id="teachers-list">Ana ɗora malamai...</div>
     </div>
 
@@ -663,8 +685,14 @@ const I18N = {
     btn_add_to_class: "Saka A Aji",
     must_select_student_class: "Da fatan za a zaɓi ɗalibi da kuma aji/course.",
     student_added_to_class: "An saka ɗalibi a cikin aji cikin nasara: ",
-    teacher_course_locked_note: "Ɓangaren da kake koyarwa shi ne: ",
-    teacher_wrong_course_err: "Kana iya saka darasi ne kawai a ɓangaren da aka saka ka koyar: ",
+    assign_teacher_class_heading: "🏫 Saka Mallami Cikin Class & Sabunta Subject",
+    assign_teacher_class_desc: "Zaɓi Mallami, class ɗin da zai koyar (duk class ɗin da aka saka shi a ciki, a nan ne kaɗai zai iya ɗora darasi), da subject ɗinsa.",
+    opt_choose_teacher: "Zaɓi Mallami...",
+    btn_assign_teacher_class: "Saka Mallami A Class",
+    must_select_teacher_class: "Da fatan za a zaɓi Mallami da class ɗin da za a saka shi.",
+    teacher_assigned_to_class: "An saka Mallami cikin class cikin nasara: ",
+    teacher_course_locked_note: "Class ɗin da aka saka ka: ",
+    teacher_wrong_course_err: "Kana iya saka darasi ne kawai a class ɗin da aka saka ka koyar: ",
     tag_student: "SHAFIN ƊALIBI",
     tag_teacher: "SHAFIN MALLAMAI",
     tag_admin: "GUDANARWAR ADMIN & FOUNDER",
@@ -778,7 +806,9 @@ const I18N = {
     lbl_teacher_name: "Sunan Mallami (Full Name)",
     lbl_teacher_email: "Imel ɗin Mallami (Email)",
     lbl_teacher_phone: "Lambar Waya (Phone - ba dole ba)",
-    lbl_teacher_course: "Kwas / Darasin da Zai Koyar",
+    lbl_teacher_course: "Kwas / Darasin da Zai Koyar (Course / Class)",
+    lbl_teacher_subject: "Subject / Maudu'in Da Zai Karantar",
+    must_enter_subject: "Da fatan za a rubuta subject ɗin da mallamin zai karantar.",
     btn_hire_teacher: "Ɗauki Mallami",
     hiring_teacher: "Ana ɗaukar mallami...",
     hired_teacher_ok: "An ɗauki mallami cikin nasara!",
@@ -792,7 +822,7 @@ const I18N = {
     lesson_form_new: "Saka Sabon Darasi / Link na Online Class",
     lesson_form_edit: "Gyara Darasi",
     lbl_lesson_title: "Taken Darasi / Maudu'i",
-    lbl_lesson_course: "Kwas / Ɓangaren Koyarwa",
+    lbl_lesson_course: "Kwas / Class Ɗin Da Aka Saka Ka",
     lbl_lesson_link: "Link ɗin Online Class (Google Meet, Zoom, YouTube, ko PDF)",
     lbl_lesson_note: "Bayani ko Lokacin Karatu (ba dole ba)",
     btn_send_lesson: "Aika Darasi",
@@ -804,7 +834,7 @@ const I18N = {
     lesson_published: "An wallafa darasi!",
     lessons_empty: "Babu darussa da aka wallafa tukuna.",
     confirm_delete_lesson: "A goge wannan darasi?",
-    teacher_active_note: "Matsayinka ACTIVE ne: kana iya saka darasi kai tsaye a ɓangaren da kake koyarwa.",
+    teacher_active_note: "Matsayinka ACTIVE ne: kana iya saka darasi kai tsaye a class ɗin da aka saka ka.",
     teacher_suspended_note: "An dakatar da asusun Mallami (SUSPENDED). Ba za ka iya saka sabon darasi ba har sai an maido da shi active.",
     apps_heading: "Rajistar Ɗalibai",
     apps_loading: "Ana ɗora rajista...",
@@ -835,15 +865,15 @@ const I18N = {
     ph_password: "Kalmar sirri (Password)",
     ph_teacher_email: "Imel ɗin Mallami",
     ph_staff_email: "Imel ɗin Admin ko Founder",
-    ph_teacher_search: "Binciki mallami ta suna, kwas, imel, ko matsayi...",
+    ph_teacher_search: "Binciki mallami ta suna, kwas, subject, imel, ko matsayi...",
     ph_student_search: "Binciki ɗalibi ta suna, Student ID, kwas, ko ƙasa...",
     role_prefix: "Matsayinka: ",
     founder_title: "Founder Dashboard — Cikakken Kulawa & Ɗaukar Malamai",
-    founder_banner: "Kana da cikakken ikon gudanarwa: ɗaukar sabbin malamai, sarrafa matsayinsu, saka ɗalibai a aji, amincewa/ƙin ɗalibai, da kula da dukkan darussa.",
+    founder_banner: "Kana da cikakken ikon gudanarwa: ɗaukar sabbin malamai, saka malamai a class da subject, saka ɗalibai a aji, amincewa/ƙin ɗalibai, da kula da dukkan darussa.",
     admin_title: "Admin Dashboard — Ɗaukar Malamai, Ajujuwa, Rajista & Darussa",
-    admin_banner: "Kana da damar ɗaukar sabbin malamai, saka ɗalibai a aji, kula da rajistar ɗalibai, ɗaliban da aka yi wa rajista, da darussa.",
+    admin_banner: "Kana da damar ɗaukar sabbin malamai, saka malamai a class da subject, saka ɗalibai a aji, kula da rajistar ɗalibai, da darussa.",
     teacher_title: "Teacher (Mallami) Dashboard — Darussa & Online Class",
-    teacher_banner: "Wannan shi ne dashboard ɗin Mallami. Matuƙar kana active, kana iya saka darasi kai tsaye a ɓangaren da kake koyarwa.",
+    teacher_banner: "Wannan shi ne dashboard ɗin Mallami. Matuƙar kana active, kana iya saka darasi kai tsaye a class ɗin da aka saka ka.",
     join_class_btn: "Shiga Online Class & Yi Attendance",
     edit_btn: "Gyara",
     delete_btn: "Goge",
@@ -895,8 +925,14 @@ const I18N = {
     btn_add_to_class: "Add to Class",
     must_select_student_class: "Please select a student and a course/class.",
     student_added_to_class: "Student assigned to class successfully: ",
-    teacher_course_locked_note: "Your teaching track is: ",
-    teacher_wrong_course_err: "You can only publish lessons in your assigned teaching track: ",
+    assign_teacher_class_heading: "🏫 Assign Teacher to Class & Update Subject",
+    assign_teacher_class_desc: "Select a Teacher, the class they are assigned to (teachers can only post lessons in their assigned class), and their subject.",
+    opt_choose_teacher: "Select Teacher...",
+    btn_assign_teacher_class: "Assign Teacher to Class",
+    must_select_teacher_class: "Please select a teacher and class.",
+    teacher_assigned_to_class: "Teacher assigned to class successfully: ",
+    teacher_course_locked_note: "Your assigned class: ",
+    teacher_wrong_course_err: "You can only publish lessons in your assigned class: ",
     tag_student: "STUDENT PORTAL",
     tag_teacher: "TEACHER PORTAL",
     tag_admin: "ADMIN & FOUNDER CONTROL",
@@ -1010,7 +1046,9 @@ const I18N = {
     lbl_teacher_name: "Teacher Full Name",
     lbl_teacher_email: "Teacher Email",
     lbl_teacher_phone: "Phone Number (optional)",
-    lbl_teacher_course: "Course / Subject to Teach",
+    lbl_teacher_course: "Course / Class to Teach",
+    lbl_teacher_subject: "Subject to Teach",
+    must_enter_subject: "Please enter the subject the teacher will teach.",
     btn_hire_teacher: "Hire Teacher",
     hiring_teacher: "Hiring teacher...",
     hired_teacher_ok: "Teacher hired successfully!",
@@ -1024,7 +1062,7 @@ const I18N = {
     lesson_form_new: "Add New Lesson / Online Class Link",
     lesson_form_edit: "Edit Lesson",
     lbl_lesson_title: "Lesson Title / Topic",
-    lbl_lesson_course: "Course / Teaching Track",
+    lbl_lesson_course: "Assigned Class / Course",
     lbl_lesson_link: "Online Class Link (Google Meet, Zoom, YouTube, or PDF)",
     lbl_lesson_note: "Schedule or Description (optional)",
     btn_send_lesson: "Publish Lesson",
@@ -1036,7 +1074,7 @@ const I18N = {
     lesson_published: "Lesson published!",
     lessons_empty: "No lessons published yet.",
     confirm_delete_lesson: "Delete this lesson?",
-    teacher_active_note: "Your status is ACTIVE: you can publish lessons directly in your teaching track.",
+    teacher_active_note: "Your status is ACTIVE: you can publish lessons directly in your assigned class.",
     teacher_suspended_note: "Your teacher account is SUSPENDED. You cannot publish new lessons until reactivated.",
     apps_heading: "Student Applications",
     apps_loading: "Loading applications...",
@@ -1067,15 +1105,15 @@ const I18N = {
     ph_password: "Password",
     ph_teacher_email: "Teacher email",
     ph_staff_email: "Admin or Founder email",
-    ph_teacher_search: "Search teacher by name, course, email, or status...",
+    ph_teacher_search: "Search teacher by name, course, subject, email, or status...",
     ph_student_search: "Search student by name, Student ID, course, or country...",
     role_prefix: "Your Role: ",
     founder_title: "Founder Dashboard — Full Control & Teacher Recruitment",
-    founder_banner: "You have full authority: hire and manage teachers, enroll students into classes, approve or reject student applications, and oversee all lessons.",
+    founder_banner: "You have full authority: hire and manage teachers, assign teachers to classes and subjects, enroll students into classes, approve or reject student applications, and oversee all lessons.",
     admin_title: "Admin Dashboard — Hire Teachers, Classes, Admissions & Lessons",
-    admin_banner: "You can hire teachers, add students to classes, manage student applications, view registered students, and manage lessons.",
+    admin_banner: "You can hire teachers, assign teachers to classes and subjects, add students to classes, manage student applications, view registered students, and manage lessons.",
     teacher_title: "Teacher Dashboard — Lessons & Online Classes",
-    teacher_banner: "This is the Teacher dashboard. As long as your account is active, you can publish lessons directly in your teaching track.",
+    teacher_banner: "This is the Teacher dashboard. As long as your account is active, you can publish lessons directly in your assigned class.",
     join_class_btn: "Join Online Class & Mark Attendance",
     edit_btn: "Edit",
     delete_btn: "Delete",
@@ -1085,7 +1123,7 @@ const I18N = {
     activate_btn: "Activate"
   },
   ar: {
-    lang_label: "اختر اللغة / Zaɓi Yare / Language:",
+    lang_label: "اختر اللغة / Zaɓi Yare / اللغة:",
     lang_short: "اللغة:",
     hero_title_1: "نور العلم،",
     hero_title_2: "ودليل إلى الفهم والبصيرة.",
@@ -1127,8 +1165,14 @@ const I18N = {
     btn_add_to_class: "إضافة إلى الفصل",
     must_select_student_class: "يرجى اختيار الطالب والمقرر/الفصل.",
     student_added_to_class: "تمت إضافة الطالب إلى الفصل بنجاح: ",
-    teacher_course_locked_note: "المقرر الذي تدرّسه هو: ",
-    teacher_wrong_course_err: "يمكنك نشر الدروس فقط في المقرر المخصص لك: ",
+    assign_teacher_class_heading: "🏫 إلحاق الأستاذ بفصل وتحديث المادة",
+    assign_teacher_class_desc: "اختر الأستاذ والفصل المخصص له (يحق للأستاذ نشر الدروس فقط في الفصل المخصص له) والمادة الدراسية.",
+    opt_choose_teacher: "اختر أستاذاً...",
+    btn_assign_teacher_class: "إلحاق الأستاذ بالفصل",
+    must_select_teacher_class: "يرجى اختيار الأستاذ والفصل.",
+    teacher_assigned_to_class: "تم إلحاق الأستاذ بالفصل بنجاح: ",
+    teacher_course_locked_note: "الفصل المخصص لك: ",
+    teacher_wrong_course_err: "يمكنك نشر الدروس فقط في الفصل المخصص لك: ",
     tag_student: "بوابة الطالب",
     tag_teacher: "بوابة الأستاذ",
     tag_admin: "إدارة المؤسس والإدارة",
@@ -1242,7 +1286,9 @@ const I18N = {
     lbl_teacher_name: "اسم الأستاذ الكامل",
     lbl_teacher_email: "البريد الإلكتروني للأستاذ",
     lbl_teacher_phone: "رقم الهاتف (اختياري)",
-    lbl_teacher_course: "المقرر الذي يدرّسه",
+    lbl_teacher_course: "المقرر / الفصل الذي يدرّسه",
+    lbl_teacher_subject: "المادة الدراسية التي سيلقيها",
+    must_enter_subject: "يرجى إدخال المادة التي سيدرسها الأستاذ.",
     btn_hire_teacher: "تعيين الأستاذ",
     hiring_teacher: "جاري تعيين الأستاذ...",
     hired_teacher_ok: "تم تعيين الأستاذ بنجاح!",
@@ -1256,7 +1302,7 @@ const I18N = {
     lesson_form_new: "إضافة درس جديد / رابط الفصل المباشر",
     lesson_form_edit: "تعديل الدرس",
     lbl_lesson_title: "عنوان الدرس / الموضوع",
-    lbl_lesson_course: "المقرر / مسار التدريس",
+    lbl_lesson_course: "المقرر / الفصل المخصص لك",
     lbl_lesson_link: "رابط الدرس المباشر (Google Meet أو Zoom أو YouTube أو PDF)",
     lbl_lesson_note: "موعد الدرس أو ملاحظة (اختياري)",
     btn_send_lesson: "نشر الدرس",
@@ -1268,7 +1314,7 @@ const I18N = {
     lesson_published: "تم نشر الدرس!",
     lessons_empty: "لم يتم نشر أي دروس بعد.",
     confirm_delete_lesson: "هل تريد حذف هذا الدرس?",
-    teacher_active_note: "حالتك نشطة (ACTIVE): يمكنك نشر الدروس مباشرة في المقرر الذي تدرّسه.",
+    teacher_active_note: "حالتك نشطة (ACTIVE): يمكنك نشر الدروس مباشرة في الفصل المخصص لك.",
     teacher_suspended_note: "حساب الأستاذ موقوف (SUSPENDED). لا يمكنك نشر دروس جديدة حتى يتم تفعيله.",
     apps_heading: "طلبات تسجيل الطلاب",
     apps_loading: "جاري تحميل الطلبات...",
@@ -1299,15 +1345,15 @@ const I18N = {
     ph_password: "كلمة المرور",
     ph_teacher_email: "البريد الإلكتروني للأستاذ",
     ph_staff_email: "البريد الإلكتروني للإدارة أو المؤسس",
-    ph_teacher_search: "ابحث عن أستاذ بالاسم أو المقرر أو البريد أو الحالة...",
+    ph_teacher_search: "ابحث عن أستاذ بالاسم أو المقرر أو المادة أو البريد أو الحالة...",
     ph_student_search: "ابحث عن طالب بالاسم أو الرقم الطلابي أو المقرر أو الدولة...",
     role_prefix: "الصلاحية: ",
     founder_title: "لوحة تحكم المؤسس — الإدارة الكاملة وتعيين الأساتذة",
-    founder_banner: "لديك الصلاحية الكاملة: تعيين وإدارة الأساتذة، وإضافة الطلاب إلى الفصول، وقبول أو رفض طلبات الطلاب، والإشراف على جميع الدروس.",
+    founder_banner: "لديك الصلاحية الكاملة: تعيين وإدارة الأساتذة، وإلحاق الأساتذة بالفصول والمواد، وإضافة الطلاب إلى الفصول، وقبول أو رفض طلبات الطلاب، والإشراف على جميع الدروس.",
     admin_title: "لوحة تحكم الإدارة — تعيين الأساتذة والفصول والقبول والدروس",
-    admin_banner: "يمكنك تعيين الأساتذة، وإضافة الطلاب إلى الفصول، وإدارة طلبات التسجيل، وعرض الطلاب المسجلين، ومتابعة الدروس.",
+    admin_banner: "يمكنك تعيين الأساتذة، وإلحاق الأساتذة بالفصول والمواد، وإضافة الطلاب إلى الفصول، وإدارة طلبات التسجيل، وعرض الطلاب المسجلين، ومتابعة الدروس.",
     teacher_title: "لوحة تحكم الأستاذ — الدروس والفصول المباشرة",
-    teacher_banner: "هذه لوحة تحكم الأستاذ. طالما حسابك نشط يمكنك نشر الدروس مباشرة في المقرر الذي تدرّسه.",
+    teacher_banner: "هذه لوحة تحكم الأستاذ. طالما حسابك نشط يمكنك نشر الدروس مباشرة في الفصل المخصص لك.",
     join_class_btn: "دخول الفصل المباشر وتسجيل الحضور",
     edit_btn: "تعديل",
     delete_btn: "حذف",
@@ -1323,6 +1369,7 @@ let currentSection = null;
 let currentStaffRole = null;
 let currentTeacherStatus = 'active';
 let currentTeacherCourse = '';
+let currentTeacherSubject = '';
 let currentUserId = null;
 let knownPendingApplicationIds = null;
 let applicationRefreshTimer = null;
@@ -1364,6 +1411,13 @@ function getEnrolledClasses(courseValue) {
   return [norm];
 }
 
+function isCourseAllowedForTeacher(chosenCourse, assignedCourse) {
+  if (!assignedCourse) return true;
+  const allowedClasses = getEnrolledClasses(assignedCourse).map(c => normalizeCourseValue(c));
+  const chosenNorm = normalizeCourseValue(chosenCourse);
+  return allowedClasses.includes(chosenNorm);
+}
+
 function formatCourseDisplay(courseValue) {
   const norm = normalizeCourseValue(courseValue);
   if (norm === COURSE_GENERAL) {
@@ -1375,18 +1429,22 @@ function formatCourseDisplay(courseValue) {
 function applyTeacherCourseLock() {
   const tCourseSelect = document.getElementById('t-lesson-course');
   if (!tCourseSelect) return;
+
   if (currentStaffRole === 'teacher' && currentTeacherCourse) {
-    const normalizedT = normalizeCourseValue(currentTeacherCourse);
-    const matchingOpt = Array.from(tCourseSelect.options).find(
-      o => normalizeCourseValue(o.value) === normalizedT
-    );
-    if (matchingOpt) {
-      tCourseSelect.value = matchingOpt.value;
-    } else {
-      tCourseSelect.value = currentTeacherCourse;
+    const allowedClasses = getEnrolledClasses(currentTeacherCourse).map(c => normalizeCourseValue(c));
+    Array.from(tCourseSelect.options).forEach(opt => {
+      if (!opt.value) return;
+      opt.disabled = !allowedClasses.includes(normalizeCourseValue(opt.value));
+    });
+    const firstAllowed = Array.from(tCourseSelect.options).find(o => o.value && !o.disabled);
+    if (firstAllowed) {
+      tCourseSelect.value = firstAllowed.value;
     }
-    tCourseSelect.disabled = true;
+    tCourseSelect.disabled = allowedClasses.length === 1;
   } else {
+    Array.from(tCourseSelect.options).forEach(opt => {
+      opt.disabled = false;
+    });
     tCourseSelect.disabled = false;
   }
 }
@@ -1425,6 +1483,7 @@ function hideStaffSessionView() {
   currentStaffRole = null;
   currentTeacherStatus = 'active';
   currentTeacherCourse = '';
+  currentTeacherSubject = '';
   currentUserId = null;
   knownPendingApplicationIds = null;
   loadedTeachers = [];
@@ -2139,15 +2198,13 @@ async function loadStudentLessons(studentCourse) {
       );
   });
 
-  const listToShow = matched;
-
-  if (!listToShow.length) {
+  if (!matched.length) {
     container.textContent = t('stu_lessons_empty');
     return;
   }
 
   container.innerHTML = '';
-  listToShow.forEach(lesson => {
+  matched.forEach(lesson => {
     const box = document.createElement('div');
     box.className = 'lesson-box';
 
@@ -2326,6 +2383,7 @@ async function staffLogout() {
   document.getElementById('class-islamic-students').textContent = '';
   document.getElementById('class-arabic-students').textContent = '';
   document.getElementById('class-assign-message').textContent = '';
+  document.getElementById('teacher-class-assign-message').textContent = '';
   document.getElementById('staff-announcement-form-wrap').style.display = 'none';
   document.getElementById('staff-announcements-list').textContent = '';
   document.getElementById('teacher-announcements-list').textContent = '';
@@ -2373,10 +2431,13 @@ function cancelLessonEdit() {
 function startTeacherLessonEdit(lesson) {
   document.getElementById('t-lesson-edit-id').value = lesson.id;
   document.getElementById('t-lesson-title').value = lesson.title || '';
-  document.getElementById('t-lesson-course').value = currentTeacherCourse || normalizeCourseValue(lesson.course) || '';
+  document.getElementById('t-lesson-course').value = normalizeCourseValue(lesson.course) || currentTeacherCourse || '';
   document.getElementById('t-lesson-link').value = lesson.class_link || '';
   document.getElementById('t-lesson-note').value = lesson.schedule_note || '';
   applyTeacherCourseLock();
+  if (lesson.course && isCourseAllowedForTeacher(lesson.course, currentTeacherCourse)) {
+    document.getElementById('t-lesson-course').value = normalizeCourseValue(lesson.course);
+  }
   document.getElementById('teacher-lesson-heading').textContent = t('lesson_form_edit');
   document.getElementById('t-lesson-submit-btn').textContent = t('btn_update_lesson');
   document.getElementById('t-lesson-cancel-edit').style.display = 'inline-block';
@@ -2393,6 +2454,12 @@ function cancelTeacherLessonEdit() {
   document.getElementById('t-lesson-cancel-edit').style.display = 'none';
 }
 
+function formatTeacherStatusNote() {
+  const classPart = currentTeacherCourse ? (t('teacher_course_locked_note') + formatCourseDisplay(currentTeacherCourse)) : '';
+  const subjPart = currentTeacherSubject ? (' | Subject: ' + currentTeacherSubject) : '';
+  return t('teacher_active_note') + (classPart ? ' (' + classPart + subjPart + ')' : subjPart);
+}
+
 function configureTeacherPortalWorkspace(user) {
   const area = document.getElementById('teacher-dashboard-area');
   const meta = document.getElementById('teacher-session-meta');
@@ -2401,8 +2468,9 @@ function configureTeacherPortalWorkspace(user) {
 
   area.style.display = 'block';
   const emailStr = user && user.email ? user.email : '';
-  const courseStr = currentTeacherCourse ? (' | Kwas: ' + currentTeacherCourse) : '';
-  meta.textContent = emailStr + courseStr + ' | Status: ' + currentTeacherStatus.toUpperCase();
+  const courseStr = currentTeacherCourse ? (' | Class: ' + formatCourseDisplay(currentTeacherCourse)) : '';
+  const subjStr = currentTeacherSubject ? (' | Subject: ' + currentTeacherSubject) : '';
+  meta.textContent = emailStr + courseStr + subjStr + ' | Status: ' + currentTeacherStatus.toUpperCase();
 
   applyTeacherCourseLock();
 
@@ -2410,8 +2478,7 @@ function configureTeacherPortalWorkspace(user) {
     note.textContent = t('teacher_suspended_note');
     submitBtn.disabled = true;
   } else {
-    const trackInfo = currentTeacherCourse ? (' (' + t('teacher_course_locked_note') + currentTeacherCourse + ')') : '';
-    note.textContent = t('teacher_active_note') + trackInfo;
+    note.textContent = formatTeacherStatusNote();
     submitBtn.disabled = false;
   }
 }
@@ -2457,8 +2524,7 @@ function configureDashboardByRole(role) {
       teacherNote.textContent = t('teacher_suspended_note');
       submitLessonBtn.disabled = true;
     } else {
-      const trackInfo = currentTeacherCourse ? (' (' + t('teacher_course_locked_note') + currentTeacherCourse + ')') : '';
-      teacherNote.textContent = t('teacher_active_note') + trackInfo;
+      teacherNote.textContent = formatTeacherStatusNote();
       submitLessonBtn.disabled = false;
     }
   }
@@ -2467,16 +2533,18 @@ function configureDashboardByRole(role) {
 async function fetchCurrentTeacherInfo(user) {
   currentTeacherStatus = 'active';
   currentTeacherCourse = '';
+  currentTeacherSubject = '';
   if (!user) return;
 
-  let query = db.from('teachers').select('status, course').limit(1);
+  let query = db.from('teachers').select('*').limit(1);
   if (user.email) {
-    query = db.from('teachers').select('status, course').ilike('email', user.email).limit(1);
+    query = db.from('teachers').select('*').ilike('email', user.email).limit(1);
   }
   const { data } = await query.maybeSingle();
   if (data) {
     if (data.status) currentTeacherStatus = data.status.trim().toLowerCase();
     if (data.course) currentTeacherCourse = normalizeCourseValue(data.course.trim());
+    if (data.subject) currentTeacherSubject = String(data.subject).trim();
   }
 }
 
@@ -2568,23 +2636,164 @@ document.getElementById('hireTeacherForm').addEventListener('submit', async (e) 
   }
 
   const msg = document.getElementById('hire-teacher-message');
+  const fullName = document.getElementById('teacher-name').value.trim();
+  const email = document.getElementById('teacher-email').value.trim().toLowerCase();
+  const phone = document.getElementById('teacher-phone').value.trim() || null;
+  const course = normalizeCourseValue(document.getElementById('teacher-course').value.trim());
+  const subject = document.getElementById('teacher-subject').value.trim();
+
+  if (!subject) {
+    msg.style.color = '#b91c1c';
+    msg.textContent = '⚠️ ' + t('must_enter_subject');
+    return;
+  }
+
+  msg.style.color = '#073D32';
   msg.textContent = t('hiring_teacher');
 
-  const { error } = await db.rpc('hire_teacher', {
-    p_full_name: document.getElementById('teacher-name').value.trim(),
-    p_email: document.getElementById('teacher-email').value.trim().toLowerCase(),
-    p_phone: document.getElementById('teacher-phone').value.trim() || null,
-    p_course: document.getElementById('teacher-course').value.trim()
+  let { error } = await db.rpc('hire_teacher', {
+    p_full_name: fullName,
+    p_email: email,
+    p_phone: phone,
+    p_course: course,
+    p_subject: subject
   });
 
   if (error) {
+    const fallbackRpc = await db.rpc('hire_teacher', {
+      p_full_name: fullName,
+      p_email: email,
+      p_phone: phone,
+      p_course: course
+    });
+    error = fallbackRpc.error;
+
+    if (!error) {
+      await db.from('teachers').update({ subject }).ilike('email', email);
+    } else {
+      const directIns = await db.from('teachers').insert([{
+        full_name: fullName,
+        email,
+        phone,
+        course,
+        subject,
+        status: 'active'
+      }]);
+      error = directIns.error;
+    }
+  }
+
+  if (error) {
+    msg.style.color = '#b91c1c';
     msg.textContent = 'Error: ' + error.message;
   } else {
+    msg.style.color = '#087443';
     msg.textContent = t('hired_teacher_ok');
     e.target.reset();
     await loadTeachers();
   }
 });
+
+function populateTeacherClassDropdown() {
+  const sel = document.getElementById('quick-teacher-select');
+  if (!sel) return;
+  const prevVal = sel.value;
+  sel.innerHTML = '';
+
+  const defOpt = document.createElement('option');
+  defOpt.value = '';
+  defOpt.textContent = t('opt_choose_teacher');
+  sel.appendChild(defOpt);
+
+  loadedTeachers.forEach(tc => {
+    const opt = document.createElement('option');
+    opt.value = tc.id;
+    const subjLabel = tc.subject ? ` — ${tc.subject}` : '';
+    opt.textContent = `${tc.full_name || tc.email} [${normalizeCourseValue(tc.course || COURSE_GENERAL)}${subjLabel}]`;
+    sel.appendChild(opt);
+  });
+
+  if (prevVal) {
+    sel.value = prevVal;
+  }
+}
+
+async function assignTeacherToClass(teacherId, targetCourse, subjectVal, teacherName) {
+  if (!canManageTeachers()) {
+    alert(t('staff_access_denied'));
+    return;
+  }
+
+  const normCourse = normalizeCourseValue(targetCourse);
+  const cleanSubject = subjectVal !== undefined && subjectVal !== null ? String(subjectVal).trim() : null;
+  const assignMsg = document.getElementById('teacher-class-assign-message');
+  const hireMsg = document.getElementById('hire-teacher-message');
+
+  if (assignMsg) {
+    assignMsg.style.color = '#073D32';
+    assignMsg.textContent = t('lesson_updating');
+  }
+
+  let { error } = await db.rpc('assign_teacher_to_class', {
+    p_teacher_id: teacherId,
+    p_course: normCourse,
+    p_subject: cleanSubject
+  });
+
+  if (error) {
+    const updatePayload = { course: normCourse };
+    if (cleanSubject) updatePayload.subject = cleanSubject;
+    const fallback = await db
+      .from('teachers')
+      .update(updatePayload)
+      .eq('id', teacherId);
+    error = fallback.error;
+  }
+
+  if (error) {
+    if (assignMsg) {
+      assignMsg.style.color = '#b91c1c';
+      assignMsg.textContent = '⚠️ Error: ' + error.message;
+    }
+    if (hireMsg) hireMsg.textContent = 'Error: ' + error.message;
+    return;
+  }
+
+  const label = `${teacherName || teacherId} → ${formatCourseDisplay(normCourse)}${cleanSubject ? ' (' + cleanSubject + ')' : ''}`;
+  if (assignMsg) {
+    assignMsg.style.color = '#087443';
+    assignMsg.textContent = '✅ ' + t('teacher_assigned_to_class') + label;
+  }
+  if (hireMsg) {
+    hireMsg.style.color = '#087443';
+    hireMsg.textContent = '✅ ' + t('teacher_assigned_to_class') + label;
+  }
+
+  await loadTeachers();
+}
+
+async function handleQuickTeacherClassAssign() {
+  const tSel = document.getElementById('quick-teacher-select');
+  const cSel = document.getElementById('quick-teacher-course-select');
+  const sInp = document.getElementById('quick-teacher-subject-input');
+  const assignMsg = document.getElementById('teacher-class-assign-message');
+
+  const teacherId = tSel ? tSel.value : '';
+  const targetCourse = cSel ? cSel.value : '';
+  const typedSubject = sInp ? sInp.value.trim() : '';
+
+  if (!teacherId || !targetCourse) {
+    if (assignMsg) {
+      assignMsg.style.color = '#b91c1c';
+      assignMsg.textContent = '⚠️ ' + t('must_select_teacher_class');
+    }
+    return;
+  }
+
+  const foundTeacher = loadedTeachers.find(item => String(item.id) === String(teacherId));
+  const finalSubject = typedSubject || (foundTeacher && foundTeacher.subject) || '';
+  await assignTeacherToClass(teacherId, targetCourse, finalSubject, foundTeacher ? foundTeacher.full_name : teacherId);
+}
 
 async function loadTeachers() {
   const box = document.getElementById('teachers-list');
@@ -2599,6 +2808,7 @@ async function loadTeachers() {
   }
 
   loadedTeachers = data || [];
+  populateTeacherClassDropdown();
   renderTeachers();
 }
 
@@ -2646,6 +2856,7 @@ function renderTeachers() {
     !query ||
     (tc.full_name || '').toLowerCase().includes(query) ||
     (tc.course || '').toLowerCase().includes(query) ||
+    (tc.subject || '').toLowerCase().includes(query) ||
     (tc.email || '').toLowerCase().includes(query) ||
     (tc.status || '').toLowerCase().includes(query)
   );
@@ -2666,27 +2877,65 @@ function renderTeachers() {
     info.style.margin = '0 0 8px 0';
     info.textContent =
       tc.full_name +
-      ' | Course: ' + tc.course +
+      ' | Class: ' + formatCourseDisplay(tc.course || COURSE_GENERAL) +
+      (tc.subject ? ' | Subject: ' + tc.subject : '') +
       ' | Email: ' + tc.email +
       (tc.phone ? ' | Phone: ' + tc.phone : '') +
       ' | Status: ' + tc.status;
     div.appendChild(info);
 
     if (canManageTeachers()) {
+      const assignBar = document.createElement('div');
+      assignBar.className = 'class-assign-bar';
+
+      const classSelect = document.createElement('select');
+      [
+        { val: COURSE_ISLAMIC, text: t('opt_course_islamic') },
+        { val: COURSE_ARABIC, text: t('opt_course_arabic') },
+        { val: COURSE_GENERAL, text: t('opt_course_general') }
+      ].forEach(optInfo => {
+        const opt = document.createElement('option');
+        opt.value = optInfo.val;
+        opt.textContent = optInfo.text;
+        if (normalizeCourseValue(tc.course) === optInfo.val) {
+          opt.selected = true;
+        }
+        classSelect.appendChild(opt);
+      });
+
+      const subjInput = document.createElement('input');
+      subjInput.value = tc.subject || '';
+      subjInput.placeholder = 'Subject...';
+      subjInput.style.minWidth = '140px';
+
+      const assignBtn = document.createElement('button');
+      assignBtn.type = 'button';
+      assignBtn.className = 'action-btn';
+      assignBtn.textContent = t('btn_assign_teacher_class');
+      assignBtn.onclick = () => assignTeacherToClass(tc.id, classSelect.value, subjInput.value, tc.full_name);
+
+      assignBar.append(classSelect, subjInput, assignBtn);
+      div.appendChild(assignBar);
+
+      const actionRow = document.createElement('div');
+      actionRow.style.marginTop = '8px';
+
       const nextStatus = tc.status === 'suspended' ? 'active' : 'suspended';
       const statusBtn = document.createElement('button');
       statusBtn.type = 'button';
       statusBtn.className = 'student-action-btn';
       statusBtn.textContent = tc.status === 'suspended' ? t('activate_btn') : t('suspend_btn');
       statusBtn.onclick = () => changeTeacherStatus(tc.id, nextStatus);
-      div.appendChild(statusBtn);
+      actionRow.appendChild(statusBtn);
 
       const fireBtn = document.createElement('button');
       fireBtn.type = 'button';
       fireBtn.className = 'student-remove-btn';
       fireBtn.textContent = t('remove_teacher_btn') || 'Kora';
       fireBtn.onclick = () => removeTeacher(tc.id, tc.full_name);
-      div.appendChild(fireBtn);
+      actionRow.appendChild(fireBtn);
+
+      div.appendChild(actionRow);
     }
 
     box.appendChild(div);
@@ -2724,20 +2973,17 @@ document.getElementById('teacherLessonForm').addEventListener('submit', async (e
   }
 
   const editId = document.getElementById('t-lesson-edit-id').value.trim();
-  let chosenCourse = document.getElementById('t-lesson-course').value.trim();
-
-  if (currentStaffRole === 'teacher' && currentTeacherCourse) {
-    if (chosenCourse && normalizeCourseValue(chosenCourse) !== normalizeCourseValue(currentTeacherCourse)) {
-      msg.style.color = '#b91c1c';
-      msg.textContent = '⚠️ ' + t('teacher_wrong_course_err') + currentTeacherCourse;
-      return;
-    }
-    chosenCourse = currentTeacherCourse;
-  }
+  const chosenCourse = document.getElementById('t-lesson-course').value.trim();
 
   if (!chosenCourse) {
     msg.style.color = '#b91c1c';
     msg.textContent = '⚠️ ' + t('must_choose_course');
+    return;
+  }
+
+  if (currentStaffRole === 'teacher' && currentTeacherCourse && !isCourseAllowedForTeacher(chosenCourse, currentTeacherCourse)) {
+    msg.style.color = '#b91c1c';
+    msg.textContent = '⚠️ ' + t('teacher_wrong_course_err') + formatCourseDisplay(currentTeacherCourse);
     return;
   }
 
@@ -2793,6 +3039,12 @@ document.getElementById('lessonForm').addEventListener('submit', async (e) => {
   if (!chosenCourse) {
     msg.style.color = '#b91c1c';
     msg.textContent = '⚠️ ' + t('must_choose_course');
+    return;
+  }
+
+  if (currentStaffRole === 'teacher' && currentTeacherCourse && !isCourseAllowedForTeacher(chosenCourse, currentTeacherCourse)) {
+    msg.style.color = '#b91c1c';
+    msg.textContent = '⚠️ ' + t('teacher_wrong_course_err') + formatCourseDisplay(currentTeacherCourse);
     return;
   }
 
