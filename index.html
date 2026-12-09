@@ -76,6 +76,12 @@ header h2{color:#D4AF37;margin:6px 0 2px 0;font-size:22px}
 .student-remove-btn{padding:8px 14px;border-radius:6px;cursor:pointer;font-weight:bold;border:1px solid #991b1b;background:#fef2f2;color:#991b1b;margin-inline-start:8px}
 .app-input{width:100%;padding:10px;margin:6px 0 4px;border:1px solid #bbb;border-radius:6px;background:#fff}
 .app-field-err{display:none;color:#b91c1c;font-weight:bold;font-size:13px;margin-top:2px}
+.classes-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:12px 0}
+.class-room-card{background:#f5f7f6;border:1px solid #cbd5d0;border-top:4px solid #073D32;border-radius:10px;padding:14px}
+.class-room-card.arabic-room{border-top-color:#D4AF37}
+.class-assign-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px;padding-top:10px;border-top:1px dashed #cbd5d0}
+.class-assign-bar select{padding:8px 10px;border:1px solid #073D32;border-radius:6px;background:#fff;font-weight:bold}
+.class-badge{display:inline-block;background:#e6f4ea;color:#073D32;border:1px solid #073D32;padding:2px 8px;border-radius:12px;font-size:12px;font-weight:bold;margin-inline-end:4px}
 @media(max-width:600px){.hero h1{font-size:26px}}
 </style>
 </head>
@@ -146,11 +152,11 @@ header h2{color:#D4AF37;margin:6px 0 2px 0;font-size:22px}
   <div class="cards">
     <div class="card">
       <h3 data-i18n="course_1_title">Ilimin Musulunci</h3>
-      <p data-i18n="course_1_desc">Darussan addini bisa koyarwar Ahlulbayt (A.S.).</p>
+      <p data-i18n="course_1_desc">Religious studies according to the teachings of Ahlulbayt (A.S.).</p>
     </div>
     <div class="card">
       <h3 data-i18n="course_2_title">Harshen Larabci</h3>
-      <p data-i18n="course_2_desc">Koyon Larabci da fahimtar rubuce-rubucensa.</p>
+      <p data-i18n="course_2_desc">Learning Arabic and understanding classical and modern texts.</p>
     </div>
   </div>
 </section>
@@ -184,6 +190,17 @@ header h2{color:#D4AF37;margin:6px 0 2px 0;font-size:22px}
         <option value="Female" data-i18n="opt_gender_female">Mace</option>
       </select><br>
       <small id="err-gender" class="app-field-err"></small>
+    </div>
+
+    <div id="field-wrap-course" style="margin-top:14px;">
+      <label for="app-course" data-i18n="lbl_choose_course">Zaɓi Course / Aji</label><br>
+      <select id="app-course" name="course" class="app-input" required>
+        <option value="" data-i18n="opt_choose">Zaɓi</option>
+        <option value="Islamic Studies" data-i18n="opt_course_islamic">Ilimin Musulunci (Religious studies according to the teachings of Ahlulbayt A.S.)</option>
+        <option value="Arabic Language" data-i18n="opt_course_arabic">Harshen Larabci (Learning Arabic and understanding classical and modern texts)</option>
+        <option value="General" data-i18n="opt_course_general">General (Duka Ajujuwan Biyu — Ilimin Musulunci da Harshen Larabci)</option>
+      </select><br>
+      <small id="err-course" class="app-field-err"></small>
     </div>
 
     <div id="field-wrap-email" style="margin-top:14px;">
@@ -277,7 +294,7 @@ header h2{color:#D4AF37;margin:6px 0 2px 0;font-size:22px}
     <p><b data-i18n="stu_num_lbl">Lambar Ɗalibi:</b> <span id="my-student-number"></span></p>
     <p><b data-i18n="stu_name_lbl">Cikakken Suna:</b> <span id="my-student-name"></span></p>
     <p><b data-i18n="stu_email_lbl">Imel:</b> <span id="my-student-email"></span></p>
-    <p><b data-i18n="stu_course_lbl">Kwas:</b> <span id="my-student-course"></span></p>
+    <p><b data-i18n="stu_course_lbl">Kwas / Ajujuwa:</b> <span id="my-student-course"></span></p>
     <p><b data-i18n="stu_country_lbl">Ƙasa:</b> <span id="my-student-country"></span></p>
     <p><b data-i18n="stu_status_lbl">Matsayi:</b> <span id="my-student-status"></span></p>
 
@@ -348,8 +365,12 @@ header h2{color:#D4AF37;margin:6px 0 2px 0;font-size:22px}
       <label data-i18n="lbl_lesson_title">Taken Darasi / Maudu'i</label><br>
       <input id="t-lesson-title" required placeholder="Misali: Darasi na 1 - Tauhidi" style="width:100%;padding:10px;margin:6px 0 12px;"><br>
 
-      <label data-i18n="lbl_lesson_course">Kwas</label><br>
-      <input id="t-lesson-course" required placeholder="Misali: Ilimin Musulunci" style="width:100%;padding:10px;margin:6px 0 12px;"><br>
+      <label data-i18n="lbl_lesson_course">Kwas / Ɓangaren Koyarwa</label><br>
+      <select id="t-lesson-course" required style="width:100%;padding:10px;margin:6px 0 12px;background:#fff;">
+        <option value="" data-i18n="opt_choose">Zaɓi</option>
+        <option value="Islamic Studies" data-i18n="opt_course_islamic">Ilimin Musulunci (Religious studies according to the teachings of Ahlulbayt A.S.)</option>
+        <option value="Arabic Language" data-i18n="opt_course_arabic">Harshen Larabci (Learning Arabic and understanding classical and modern texts)</option>
+      </select><br>
 
       <label data-i18n="lbl_lesson_link">Link ɗin Online Class (Google Meet, Zoom, YouTube, ko PDF)</label><br>
       <input id="t-lesson-link" type="url" placeholder="https://..." style="width:100%;padding:10px;margin:6px 0 12px;"><br>
@@ -448,7 +469,11 @@ header h2{color:#D4AF37;margin:6px 0 2px 0;font-size:22px}
         <input id="teacher-phone" placeholder="080..." style="width:100%;padding:10px;margin:6px 0 12px;"><br>
 
         <label data-i18n="lbl_teacher_course">Kwas / Darasin da Zai Koyar</label><br>
-        <input id="teacher-course" required placeholder="Misali: Harshen Larabci" style="width:100%;padding:10px;margin:6px 0 12px;"><br>
+        <select id="teacher-course" required style="width:100%;padding:10px;margin:6px 0 12px;background:#fff;">
+          <option value="" data-i18n="opt_choose">Zaɓi</option>
+          <option value="Islamic Studies" data-i18n="opt_course_islamic">Ilimin Musulunci (Religious studies according to the teachings of Ahlulbayt A.S.)</option>
+          <option value="Arabic Language" data-i18n="opt_course_arabic">Harshen Larabci (Learning Arabic and understanding classical and modern texts)</option>
+        </select><br>
 
         <button type="submit" class="action-btn" data-i18n="btn_hire_teacher">Ɗauki Mallami</button>
         <p id="hire-teacher-message"></p>
@@ -468,8 +493,12 @@ header h2{color:#D4AF37;margin:6px 0 2px 0;font-size:22px}
       <label data-i18n="lbl_lesson_title">Taken Darasi / Maudu'i</label><br>
       <input id="lesson-title" required placeholder="Misali: Darasi na 1 - Tauhidi" style="width:100%;padding:10px;margin:6px 0 12px;"><br>
 
-      <label data-i18n="lbl_lesson_course">Kwas</label><br>
-      <input id="lesson-course" required placeholder="Misali: Ilimin Musulunci" style="width:100%;padding:10px;margin:6px 0 12px;"><br>
+      <label data-i18n="lbl_lesson_course">Kwas / Aji</label><br>
+      <select id="lesson-course" required style="width:100%;padding:10px;margin:6px 0 12px;background:#fff;">
+        <option value="" data-i18n="opt_choose">Zaɓi</option>
+        <option value="Islamic Studies" data-i18n="opt_course_islamic">Ilimin Musulunci (Religious studies according to the teachings of Ahlulbayt A.S.)</option>
+        <option value="Arabic Language" data-i18n="opt_course_arabic">Harshen Larabci (Learning Arabic and understanding classical and modern texts)</option>
+      </select><br>
 
       <label data-i18n="lbl_lesson_link">Link ɗin Online Class (Google Meet, Zoom, YouTube, ko PDF)</label><br>
       <input id="lesson-link" type="url" placeholder="https://..." style="width:100%;padding:10px;margin:6px 0 12px;"><br>
@@ -485,6 +514,40 @@ header h2{color:#D4AF37;margin:6px 0 2px 0;font-size:22px}
     <div id="staff-lessons-list"></div>
 
     <div id="admin-management-section" style="display:none;">
+      <hr>
+      <h3 data-i18n="classes_section_heading">🏫 Ajujuwan Darussa Biyu &amp; Saka Ɗalibai (Classes &amp; Enrollment)</h3>
+      <p style="font-size:14px;" data-i18n="classes_section_desc">Aji biyu na makarantar: Ilimin Musulunci (Ahlulbayt A.S.) da Harshen Larabci. Ɗaliban da ke "General" na cikin ajujuwan biyu, kuma kana iya saka ɗalibi a kowane aji.</p>
+      <div class="classes-grid">
+        <div class="class-room-card">
+          <h4 style="margin:0 0 6px 0;color:#073D32;" data-i18n="class_islamic_title">Aji 1: Ilimin Musulunci (Ahlulbayt A.S.)</h4>
+          <p style="margin:0 0 8px 0;font-size:13px;" data-i18n="course_1_desc">Religious studies according to the teachings of Ahlulbayt (A.S.).</p>
+          <p style="margin:0 0 8px 0;font-weight:bold;"><span data-i18n="class_students_count_lbl">Adadin Ɗalibai:</span> <span id="class-islamic-count">0</span></p>
+          <div id="class-islamic-students" style="font-size:13px;">Ana ɗora ɗalibai...</div>
+        </div>
+        <div class="class-room-card arabic-room">
+          <h4 style="margin:0 0 6px 0;color:#073D32;" data-i18n="class_arabic_title">Aji 2: Harshen Larabci (Arabic Texts)</h4>
+          <p style="margin:0 0 8px 0;font-size:13px;" data-i18n="course_2_desc">Learning Arabic and understanding classical and modern texts.</p>
+          <p style="margin:0 0 8px 0;font-weight:bold;"><span data-i18n="class_students_count_lbl">Adadin Ɗalibai:</span> <span id="class-arabic-count">0</span></p>
+          <div id="class-arabic-students" style="font-size:13px;">Ana ɗora ɗalibai...</div>
+        </div>
+      </div>
+
+      <div style="background:#f5f7f6;padding:14px;border-radius:10px;border:1px solid #cbd5d0;margin-top:12px;">
+        <h4 style="margin:0 0 8px 0;color:#073D32;" data-i18n="quick_add_to_class_heading">➕ Saka Ɗalibi Cikin Aji (Add Student to Class)</h4>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
+          <select id="quick-class-student-select" style="flex:1;min-width:200px;padding:10px;border:1px solid #bbb;border-radius:6px;background:#fff;">
+            <option value="" data-i18n="opt_choose_student">Zaɓi Ɗalibi...</option>
+          </select>
+          <select id="quick-class-course-select" style="flex:1;min-width:200px;padding:10px;border:1px solid #bbb;border-radius:6px;background:#fff;">
+            <option value="Islamic Studies" data-i18n="opt_course_islamic">Ilimin Musulunci</option>
+            <option value="Arabic Language" data-i18n="opt_course_arabic">Harshen Larabci</option>
+            <option value="General" data-i18n="opt_course_general">General (Duka Ajujuwan Biyu)</option>
+          </select>
+          <button type="button" class="action-btn" onclick="handleQuickClassAssign()" data-i18n="btn_add_to_class">Saka A Aji</button>
+        </div>
+        <p id="class-assign-message" style="font-weight:bold;margin:8px 0 0 0;"></p>
+      </div>
+
       <hr>
       <h3 data-i18n="apps_heading">Rajistar Ɗalibai</h3>
 
@@ -552,6 +615,10 @@ const SUPABASE_ANON_KEY = "sb_publishable_zGQf8ziyKBrwVNmB8ekUPQ_g0LbZfrE";
 const PORTAL_URL = "https://bhassanm42-alt.github.io/mishkat-al-thaqalayn-academy/";
 const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
+const COURSE_ISLAMIC = "Islamic Studies";
+const COURSE_ARABIC = "Arabic Language";
+const COURSE_GENERAL = "General";
+
 const I18N = {
   ha: {
     lang_label: "Zaɓi Yare / Language / اللغة:",
@@ -577,9 +644,27 @@ const I18N = {
     about_desc: "Manufarmu ita ce sauƙaƙa samun ilimin Musulunci ga maza da mata, cikin Hausa da Larabci.",
     courses_title: "Darussan Makaranta",
     course_1_title: "Ilimin Musulunci",
-    course_1_desc: "Darussan addini bisa koyarwar Ahlulbayt (A.S.).",
+    course_1_desc: "Religious studies according to the teachings of Ahlulbayt (A.S.).",
     course_2_title: "Harshen Larabci",
-    course_2_desc: "Koyon Larabci da fahimtar rubuce-rubucensa.",
+    course_2_desc: "Learning Arabic and understanding classical and modern texts.",
+    lbl_choose_course: "Zaɓi Course / Aji",
+    must_choose_course: "Da fatan za a zaɓi course ɗin da kake son karantawa.",
+    opt_course_islamic: "Ilimin Musulunci (Religious studies according to the teachings of Ahlulbayt A.S.)",
+    opt_course_arabic: "Harshen Larabci (Learning Arabic and understanding classical and modern texts)",
+    opt_course_general: "General (Duka Ajujuwan Biyu — Ilimin Musulunci da Harshen Larabci)",
+    classes_section_heading: "🏫 Ajujuwan Darussa Biyu & Saka Ɗalibai (Classes & Enrollment)",
+    classes_section_desc: "Aji biyu na makarantar: Ilimin Musulunci (Ahlulbayt A.S.) da Harshen Larabci. Ɗaliban da ke 'General' na cikin ajujuwan biyu, kuma kana iya saka ɗalibi a kowane aji.",
+    class_islamic_title: "Aji 1: Ilimin Musulunci (Ahlulbayt A.S.)",
+    class_arabic_title: "Aji 2: Harshen Larabci (Arabic Texts)",
+    class_students_count_lbl: "Adadin Ɗalibai:",
+    class_empty_msg: "Babu ɗalibi a wannan ajin tukuna.",
+    quick_add_to_class_heading: "➕ Saka Ɗalibi Cikin Aji (Add Student to Class)",
+    opt_choose_student: "Zaɓi Ɗalibi...",
+    btn_add_to_class: "Saka A Aji",
+    must_select_student_class: "Da fatan za a zaɓi ɗalibi da kuma aji/course.",
+    student_added_to_class: "An saka ɗalibi a cikin aji cikin nasara: ",
+    teacher_course_locked_note: "Ɓangaren da kake koyarwa shi ne: ",
+    teacher_wrong_course_err: "Kana iya saka darasi ne kawai a ɓangaren da aka saka ka koyar: ",
     tag_student: "SHAFIN ƊALIBI",
     tag_teacher: "SHAFIN MALLAMAI",
     tag_admin: "GUDANARWAR ADMIN & FOUNDER",
@@ -644,7 +729,7 @@ const I18N = {
     stu_num_lbl: "Lambar Ɗalibi:",
     stu_name_lbl: "Cikakken Suna:",
     stu_email_lbl: "Imel:",
-    stu_course_lbl: "Kwas:",
+    stu_course_lbl: "Kwas / Ajujuwa:",
     stu_country_lbl: "Ƙasa:",
     stu_status_lbl: "Matsayi:",
     stu_not_assigned: "Ba a ba da ita ba tukuna",
@@ -707,7 +792,7 @@ const I18N = {
     lesson_form_new: "Saka Sabon Darasi / Link na Online Class",
     lesson_form_edit: "Gyara Darasi",
     lbl_lesson_title: "Taken Darasi / Maudu'i",
-    lbl_lesson_course: "Kwas",
+    lbl_lesson_course: "Kwas / Ɓangaren Koyarwa",
     lbl_lesson_link: "Link ɗin Online Class (Google Meet, Zoom, YouTube, ko PDF)",
     lbl_lesson_note: "Bayani ko Lokacin Karatu (ba dole ba)",
     btn_send_lesson: "Aika Darasi",
@@ -719,7 +804,7 @@ const I18N = {
     lesson_published: "An wallafa darasi!",
     lessons_empty: "Babu darussa da aka wallafa tukuna.",
     confirm_delete_lesson: "A goge wannan darasi?",
-    teacher_active_note: "Matsayinka ACTIVE ne: kana iya saka darasi kai tsaye ba tare da jira ba.",
+    teacher_active_note: "Matsayinka ACTIVE ne: kana iya saka darasi kai tsaye a ɓangaren da kake koyarwa.",
     teacher_suspended_note: "An dakatar da asusun Mallami (SUSPENDED). Ba za ka iya saka sabon darasi ba har sai an maido da shi active.",
     apps_heading: "Rajistar Ɗalibai",
     apps_loading: "Ana ɗora rajista...",
@@ -754,11 +839,11 @@ const I18N = {
     ph_student_search: "Binciki ɗalibi ta suna, Student ID, kwas, ko ƙasa...",
     role_prefix: "Matsayinka: ",
     founder_title: "Founder Dashboard — Cikakken Kulawa & Ɗaukar Malamai",
-    founder_banner: "Kana da cikakken ikon gudanarwa: ɗaukar sabbin malamai, sarrafa matsayinsu, amincewa/ƙin ɗalibai, da kula da dukkan darussa.",
-    admin_title: "Admin Dashboard — Ɗaukar Malamai, Rajista & Darussa",
-    admin_banner: "Kana da damar ɗaukar sabbin malamai, kula da rajistar ɗalibai, ɗaliban da aka yi wa rajista, da darussa.",
+    founder_banner: "Kana da cikakken ikon gudanarwa: ɗaukar sabbin malamai, sarrafa matsayinsu, saka ɗalibai a aji, amincewa/ƙin ɗalibai, da kula da dukkan darussa.",
+    admin_title: "Admin Dashboard — Ɗaukar Malamai, Ajujuwa, Rajista & Darussa",
+    admin_banner: "Kana da damar ɗaukar sabbin malamai, saka ɗalibai a aji, kula da rajistar ɗalibai, ɗaliban da aka yi wa rajista, da darussa.",
     teacher_title: "Teacher (Mallami) Dashboard — Darussa & Online Class",
-    teacher_banner: "Wannan shi ne dashboard ɗin Mallami. Matuƙar kana active, kana iya saka darasi kai tsaye.",
+    teacher_banner: "Wannan shi ne dashboard ɗin Mallami. Matuƙar kana active, kana iya saka darasi kai tsaye a ɓangaren da kake koyarwa.",
     join_class_btn: "Shiga Online Class & Yi Attendance",
     edit_btn: "Gyara",
     delete_btn: "Goge",
@@ -794,6 +879,24 @@ const I18N = {
     course_1_desc: "Religious studies according to the teachings of Ahlulbayt (A.S.).",
     course_2_title: "Arabic Language",
     course_2_desc: "Learning Arabic and understanding classical and modern texts.",
+    lbl_choose_course: "Choose Course / Class",
+    must_choose_course: "Please select the course you want to study.",
+    opt_course_islamic: "Islamic Studies (Religious studies according to the teachings of Ahlulbayt A.S.)",
+    opt_course_arabic: "Arabic Language (Learning Arabic and understanding classical and modern texts)",
+    opt_course_general: "General (Both Classes — Islamic Studies & Arabic Language)",
+    classes_section_heading: "🏫 Two Course Classes & Student Enrollment",
+    classes_section_desc: "Two core classes: Islamic Studies (Ahlulbayt A.S.) and Arabic Language. Students in 'General' are enrolled in both classes, and admins can add any student to a class.",
+    class_islamic_title: "Class 1: Islamic Studies (Ahlulbayt A.S.)",
+    class_arabic_title: "Class 2: Arabic Language (Arabic Texts)",
+    class_students_count_lbl: "Enrolled Students:",
+    class_empty_msg: "No students in this class yet.",
+    quick_add_to_class_heading: "➕ Add Student to Class",
+    opt_choose_student: "Select Student...",
+    btn_add_to_class: "Add to Class",
+    must_select_student_class: "Please select a student and a course/class.",
+    student_added_to_class: "Student assigned to class successfully: ",
+    teacher_course_locked_note: "Your teaching track is: ",
+    teacher_wrong_course_err: "You can only publish lessons in your assigned teaching track: ",
     tag_student: "STUDENT PORTAL",
     tag_teacher: "TEACHER PORTAL",
     tag_admin: "ADMIN & FOUNDER CONTROL",
@@ -858,7 +961,7 @@ const I18N = {
     stu_num_lbl: "Student Number:",
     stu_name_lbl: "Full Name:",
     stu_email_lbl: "Email:",
-    stu_course_lbl: "Course:",
+    stu_course_lbl: "Course / Classes:",
     stu_country_lbl: "Country:",
     stu_status_lbl: "Status:",
     stu_not_assigned: "Not assigned",
@@ -921,7 +1024,7 @@ const I18N = {
     lesson_form_new: "Add New Lesson / Online Class Link",
     lesson_form_edit: "Edit Lesson",
     lbl_lesson_title: "Lesson Title / Topic",
-    lbl_lesson_course: "Course",
+    lbl_lesson_course: "Course / Teaching Track",
     lbl_lesson_link: "Online Class Link (Google Meet, Zoom, YouTube, or PDF)",
     lbl_lesson_note: "Schedule or Description (optional)",
     btn_send_lesson: "Publish Lesson",
@@ -933,7 +1036,7 @@ const I18N = {
     lesson_published: "Lesson published!",
     lessons_empty: "No lessons published yet.",
     confirm_delete_lesson: "Delete this lesson?",
-    teacher_active_note: "Your status is ACTIVE: you can publish lessons directly.",
+    teacher_active_note: "Your status is ACTIVE: you can publish lessons directly in your teaching track.",
     teacher_suspended_note: "Your teacher account is SUSPENDED. You cannot publish new lessons until reactivated.",
     apps_heading: "Student Applications",
     apps_loading: "Loading applications...",
@@ -968,11 +1071,11 @@ const I18N = {
     ph_student_search: "Search student by name, Student ID, course, or country...",
     role_prefix: "Your Role: ",
     founder_title: "Founder Dashboard — Full Control & Teacher Recruitment",
-    founder_banner: "You have full authority: hire and manage teachers, approve or reject student applications, and oversee all lessons.",
-    admin_title: "Admin Dashboard — Hire Teachers, Admissions & Lessons",
-    admin_banner: "You can hire teachers, manage student applications, view registered students, and manage lessons.",
+    founder_banner: "You have full authority: hire and manage teachers, enroll students into classes, approve or reject student applications, and oversee all lessons.",
+    admin_title: "Admin Dashboard — Hire Teachers, Classes, Admissions & Lessons",
+    admin_banner: "You can hire teachers, add students to classes, manage student applications, view registered students, and manage lessons.",
     teacher_title: "Teacher Dashboard — Lessons & Online Classes",
-    teacher_banner: "This is the Teacher dashboard. As long as your account is active, you can publish lessons directly.",
+    teacher_banner: "This is the Teacher dashboard. As long as your account is active, you can publish lessons directly in your teaching track.",
     join_class_btn: "Join Online Class & Mark Attendance",
     edit_btn: "Edit",
     delete_btn: "Delete",
@@ -1008,6 +1111,24 @@ const I18N = {
     course_1_desc: "دروس دينية وفق منهج أهل البيت (عليهم السلام).",
     course_2_title: "اللغة العربية",
     course_2_desc: "تعليم اللغة العربية وفهم نصوصها.",
+    lbl_choose_course: "اختر المقرر / الفصل",
+    must_choose_course: "يرجى اختيار المقرر الذي ترغب في دراسته.",
+    opt_course_islamic: "العلوم الإسلامية (Religious studies according to the teachings of Ahlulbayt A.S.)",
+    opt_course_arabic: "اللغة العربية (Learning Arabic and understanding classical and modern texts)",
+    opt_course_general: "عام / General (كلا الفصلين — العلوم الإسلامية واللغة العربية)",
+    classes_section_heading: "🏫 فصلا المقررات الدراسية وإضافة الطلاب",
+    classes_section_desc: "الفصلان الأساسيان: العلوم الإسلامية واللغة العربية. طلاب (General) منضمون إلى كلا الفصلين، ويمكن للإدارة إضافة أي طالب إلى فصل.",
+    class_islamic_title: "الفصل 1: العلوم الإسلامية (أهل البيت ع)",
+    class_arabic_title: "الفصل 2: اللغة العربية والنصوص",
+    class_students_count_lbl: "عدد الطلاب:",
+    class_empty_msg: "لا يوجد طلاب في هذا الفصل بعد.",
+    quick_add_to_class_heading: "➕ إضافة طالب إلى فصل",
+    opt_choose_student: "اختر طالباً...",
+    btn_add_to_class: "إضافة إلى الفصل",
+    must_select_student_class: "يرجى اختيار الطالب والمقرر/الفصل.",
+    student_added_to_class: "تمت إضافة الطالب إلى الفصل بنجاح: ",
+    teacher_course_locked_note: "المقرر الذي تدرّسه هو: ",
+    teacher_wrong_course_err: "يمكنك نشر الدروس فقط في المقرر المخصص لك: ",
     tag_student: "بوابة الطالب",
     tag_teacher: "بوابة الأستاذ",
     tag_admin: "إدارة المؤسس والإدارة",
@@ -1072,7 +1193,7 @@ const I18N = {
     stu_num_lbl: "الرقم الجامعي / الطلابي:",
     stu_name_lbl: "الاسم الكامل:",
     stu_email_lbl: "البريد الإلكتروني:",
-    stu_course_lbl: "المقرر:",
+    stu_course_lbl: "المقرر / الفصول:",
     stu_country_lbl: "الدولة:",
     stu_status_lbl: "الحالة:",
     stu_not_assigned: "غير محدد بعد",
@@ -1135,7 +1256,7 @@ const I18N = {
     lesson_form_new: "إضافة درس جديد / رابط الفصل المباشر",
     lesson_form_edit: "تعديل الدرس",
     lbl_lesson_title: "عنوان الدرس / الموضوع",
-    lbl_lesson_course: "المقرر الدراسي",
+    lbl_lesson_course: "المقرر / مسار التدريس",
     lbl_lesson_link: "رابط الدرس المباشر (Google Meet أو Zoom أو YouTube أو PDF)",
     lbl_lesson_note: "موعد الدرس أو ملاحظة (اختياري)",
     btn_send_lesson: "نشر الدرس",
@@ -1147,7 +1268,7 @@ const I18N = {
     lesson_published: "تم نشر الدرس!",
     lessons_empty: "لم يتم نشر أي دروس بعد.",
     confirm_delete_lesson: "هل تريد حذف هذا الدرس?",
-    teacher_active_note: "حالتك نشطة (ACTIVE): يمكنك نشر الدروس مباشرة.",
+    teacher_active_note: "حالتك نشطة (ACTIVE): يمكنك نشر الدروس مباشرة في المقرر الذي تدرّسه.",
     teacher_suspended_note: "حساب الأستاذ موقوف (SUSPENDED). لا يمكنك نشر دروس جديدة حتى يتم تفعيله.",
     apps_heading: "طلبات تسجيل الطلاب",
     apps_loading: "جاري تحميل الطلبات...",
@@ -1182,11 +1303,11 @@ const I18N = {
     ph_student_search: "ابحث عن طالب بالاسم أو الرقم الطلابي أو المقرر أو الدولة...",
     role_prefix: "الصلاحية: ",
     founder_title: "لوحة تحكم المؤسس — الإدارة الكاملة وتعيين الأساتذة",
-    founder_banner: "لديك الصلاحية الكاملة: تعيين وإدارة الأساتذة، قبول أو رفض طلبات الطلاب، والإشراف على جميع الدروس.",
-    admin_title: "لوحة تحكم الإدارة — تعيين الأساتذة والقبول والدروس",
-    admin_banner: "يمكنك تعيين الأساتذة، وإدارة طلبات التسجيل، وعرض الطلاب المسجلين، ومتابعة الدروس.",
+    founder_banner: "لديك الصلاحية الكاملة: تعيين وإدارة الأساتذة، وإضافة الطلاب إلى الفصول، وقبول أو رفض طلبات الطلاب، والإشراف على جميع الدروس.",
+    admin_title: "لوحة تحكم الإدارة — تعيين الأساتذة والفصول والقبول والدروس",
+    admin_banner: "يمكنك تعيين الأساتذة، وإضافة الطلاب إلى الفصول، وإدارة طلبات التسجيل، وعرض الطلاب المسجلين، ومتابعة الدروس.",
     teacher_title: "لوحة تحكم الأستاذ — الدروس والفصول المباشرة",
-    teacher_banner: "هذه لوحة تحكم الأستاذ. طالما حسابك نشط يمكنك نشر الدروس مباشرة.",
+    teacher_banner: "هذه لوحة تحكم الأستاذ. طالما حسابك نشط يمكنك نشر الدروس مباشرة في المقرر الذي تدرّسه.",
     join_class_btn: "دخول الفصل المباشر وتسجيل الحضور",
     edit_btn: "تعديل",
     delete_btn: "حذف",
@@ -1217,6 +1338,58 @@ const SECTION_MAP = {
   admin: 'staff-panel',
   contact: 'contact'
 };
+
+function normalizeCourseValue(rawCourse) {
+  const val = (rawCourse || '').trim().toLowerCase();
+  if (!val) return COURSE_GENERAL;
+  if (val === 'general' || val === 'both' || val === 'all' || val.includes('general') || val.includes('duka')) {
+    return COURSE_GENERAL;
+  }
+  if (val.includes('arabic') || val.includes('larabci') || val.includes('عربي') || val.includes('العربية')) {
+    return COURSE_ARABIC;
+  }
+  if (val.includes('islamic') || val.includes('ahlulbayt') || val.includes('musulunci') || val.includes('إسلام') || val.includes('العلوم')) {
+    return COURSE_ISLAMIC;
+  }
+  return (rawCourse || '').trim();
+}
+
+function getEnrolledClasses(courseValue) {
+  const norm = normalizeCourseValue(courseValue);
+  if (norm === COURSE_GENERAL) {
+    return [COURSE_ISLAMIC, COURSE_ARABIC];
+  }
+  if (norm === COURSE_ISLAMIC) return [COURSE_ISLAMIC];
+  if (norm === COURSE_ARABIC) return [COURSE_ARABIC];
+  return [norm];
+}
+
+function formatCourseDisplay(courseValue) {
+  const norm = normalizeCourseValue(courseValue);
+  if (norm === COURSE_GENERAL) {
+    return `${COURSE_GENERAL} (${COURSE_ISLAMIC} + ${COURSE_ARABIC})`;
+  }
+  return norm;
+}
+
+function applyTeacherCourseLock() {
+  const tCourseSelect = document.getElementById('t-lesson-course');
+  if (!tCourseSelect) return;
+  if (currentStaffRole === 'teacher' && currentTeacherCourse) {
+    const normalizedT = normalizeCourseValue(currentTeacherCourse);
+    const matchingOpt = Array.from(tCourseSelect.options).find(
+      o => normalizeCourseValue(o.value) === normalizedT
+    );
+    if (matchingOpt) {
+      tCourseSelect.value = matchingOpt.value;
+    } else {
+      tCourseSelect.value = currentTeacherCourse;
+    }
+    tCourseSelect.disabled = true;
+  } else {
+    tCourseSelect.disabled = false;
+  }
+}
 
 function openSection(sectionKey, shouldScroll = true) {
   const key = SECTION_MAP[sectionKey] ? sectionKey : null;
@@ -1331,6 +1504,7 @@ function setLanguage(lang) {
   if (currentStaffRole) {
     configureDashboardByRole(currentStaffRole);
     renderTeachers();
+    renderClassesOverview();
     renderStudents();
     renderAttendanceRecords();
     loadStaffLessons();
@@ -1483,6 +1657,7 @@ const APP_FIELD_MAP = {
   photo: { input: photoInput, box: document.getElementById("photo-box-ui"), err: document.getElementById("err-photo") },
   full_name: { input: document.getElementById("app-full-name"), err: document.getElementById("err-full_name") },
   gender: { input: document.getElementById("app-gender"), err: document.getElementById("err-gender") },
+  course: { input: document.getElementById("app-course"), err: document.getElementById("err-course") },
   email: { input: document.getElementById("app-email"), err: document.getElementById("err-email") },
   phone: { input: document.getElementById("app-phone"), err: document.getElementById("err-phone") },
   country: { input: document.getElementById("app-country"), err: document.getElementById("err-country") },
@@ -1571,7 +1746,7 @@ async function hasExistingApplicationWithEmail(normalizedEmail) {
 
 Object.entries(APP_FIELD_MAP).forEach(([key, item]) => {
   if (item.input) {
-    const evt = (key === "gender" || key === "language" || key === "agree_rules" || key === "photo") ? "change" : "input";
+    const evt = (key === "gender" || key === "course" || key === "language" || key === "agree_rules" || key === "photo") ? "change" : "input";
     item.input.addEventListener(evt, () => {
       clearFieldError(key);
       const formMsg = document.getElementById("formMessage");
@@ -1616,6 +1791,7 @@ form.addEventListener("submit", async (event) => {
   const photoFile = photoInput.files && photoInput.files[0];
   const fullName = (APP_FIELD_MAP.full_name.input.value || "").trim();
   const gender = (APP_FIELD_MAP.gender.input.value || "").trim();
+  const courseVal = (APP_FIELD_MAP.course.input.value || "").trim();
   const emailVal = (APP_FIELD_MAP.email.input.value || "").trim();
   const phoneVal = (APP_FIELD_MAP.phone.input.value || "").trim();
   const countryVal = (APP_FIELD_MAP.country.input.value || "").trim();
@@ -1636,6 +1812,10 @@ form.addEventListener("submit", async (event) => {
   }
   if (!gender) {
     showFieldError("gender", t("must_choose_gender"));
+    return;
+  }
+  if (!courseVal) {
+    showFieldError("course", t("must_choose_course"));
     return;
   }
   if (!emailVal || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal)) {
@@ -1664,6 +1844,8 @@ form.addEventListener("submit", async (event) => {
   msg.textContent = t("submitting_app");
 
   const normalizedEmail = emailVal.toLowerCase();
+  const selectedCourse = normalizeCourseValue(courseVal);
+  const enrolledClasses = getEnrolledClasses(selectedCourse);
 
   try {
     const alreadyApplied = await hasExistingApplicationWithEmail(normalizedEmail);
@@ -1704,7 +1886,8 @@ form.addEventListener("submit", async (event) => {
       phone: phoneVal,
       country: countryVal,
       age_group: "18_plus",
-      course: "General",
+      course: selectedCourse,
+      enrolled_classes: enrolledClasses,
       language: languageVal,
       guardian_name: null,
       guardian_phone: null,
@@ -1713,7 +1896,14 @@ form.addEventListener("submit", async (event) => {
       photo_url: photoUrl
     };
 
-    const { error } = await db.from("student_applications").insert([payload]);
+    let { error } = await db.from("student_applications").insert([payload]);
+
+    if (error && (error.message || "").toLowerCase().includes("enrolled_classes")) {
+      const fallbackPayload = { ...payload };
+      delete fallbackPayload.enrolled_classes;
+      const retry = await db.from("student_applications").insert([fallbackPayload]);
+      error = retry.error;
+    }
 
     if (error) {
       const errText = (error.message || "").toLowerCase();
@@ -1729,6 +1919,8 @@ form.addEventListener("submit", async (event) => {
         showFieldError("country", error.message);
       } else if (errText.includes("language")) {
         showFieldError("language", error.message);
+      } else if (errText.includes("course")) {
+        showFieldError("course", error.message);
       } else if (errText.includes("full_name")) {
         showFieldError("full_name", error.message);
       } else if (errText.includes("photo_url")) {
@@ -1911,7 +2103,7 @@ async function loadStudentDashboard() {
 
   document.getElementById('my-student-name').textContent = student.full_name || '';
   document.getElementById('my-student-email').textContent = student.email || '';
-  document.getElementById('my-student-course').textContent = student.course || '';
+  document.getElementById('my-student-course').textContent = formatCourseDisplay(student.course || COURSE_GENERAL);
   document.getElementById('my-student-country').textContent = student.country || '';
   document.getElementById('my-student-status').textContent = student.status || '';
 
@@ -1935,15 +2127,19 @@ async function loadStudentLessons(studentCourse) {
     return;
   }
 
-  const normalizedCourse = (studentCourse || '').trim().toLowerCase();
-  const matched = (data || []).filter(l =>
-    !normalizedCourse ||
-    !l.course ||
-    l.course.trim().toLowerCase().includes(normalizedCourse) ||
-    normalizedCourse.includes(l.course.trim().toLowerCase())
-  );
+  const allowedClasses = getEnrolledClasses(studentCourse || COURSE_GENERAL).map(c => normalizeCourseValue(c));
+  const matched = (data || []).filter(l => {
+    if (!l.course) return true;
+    const lessonCourseNorm = normalizeCourseValue(l.course);
+    if (lessonCourseNorm === COURSE_GENERAL) return true;
+    return allowedClasses.includes(lessonCourseNorm) ||
+      allowedClasses.some(ac =>
+        l.course.trim().toLowerCase().includes(ac.toLowerCase()) ||
+        ac.toLowerCase().includes(l.course.trim().toLowerCase())
+      );
+  });
 
-  const listToShow = matched.length > 0 ? matched : (data || []);
+  const listToShow = matched;
 
   if (!listToShow.length) {
     container.textContent = t('stu_lessons_empty');
@@ -2017,16 +2213,15 @@ async function teacherPortalSignup() {
 
   if (error) {
     const lowerErr = (error.message || '').toLowerCase();
+    msg.style.color = '#b91c1c';
     if (lowerErr.includes('already registered') || lowerErr.includes('already exists')) {
       const { error: signInErr } = await db.auth.signInWithPassword({ email, password });
       if (signInErr) {
-        msg.style.color = '#b91c1c';
         msg.textContent = '⚠️ ' + t('resend_already_used') + ' (' + signInErr.message + ')';
         return;
       }
       const { error: claimExistingErr } = await db.rpc('claim_teacher_account');
       if (claimExistingErr) {
-        msg.style.color = '#b91c1c';
         msg.textContent = '⚠️ ' + claimExistingErr.message;
         await db.auth.signOut();
         return;
@@ -2035,7 +2230,6 @@ async function teacherPortalSignup() {
       await loadStaffDashboard('teacher');
       return;
     }
-    msg.style.color = '#b91c1c';
     msg.textContent = '⚠️ ' + error.message;
     return;
   }
@@ -2120,12 +2314,18 @@ async function staffLogout() {
   hideStaffSessionView();
   cancelLessonEdit();
   cancelTeacherLessonEdit();
+  document.getElementById('t-lesson-course').disabled = false;
   document.getElementById('teacher-search').value = '';
   document.getElementById('student-search').value = '';
   document.getElementById('attendance-search').value = '';
   document.getElementById('attendance-date-filter').value = '';
   document.getElementById('attendance-list').textContent = '';
   document.getElementById('attendance-count').textContent = '0';
+  document.getElementById('class-islamic-count').textContent = '0';
+  document.getElementById('class-arabic-count').textContent = '0';
+  document.getElementById('class-islamic-students').textContent = '';
+  document.getElementById('class-arabic-students').textContent = '';
+  document.getElementById('class-assign-message').textContent = '';
   document.getElementById('staff-announcement-form-wrap').style.display = 'none';
   document.getElementById('staff-announcements-list').textContent = '';
   document.getElementById('teacher-announcements-list').textContent = '';
@@ -2152,7 +2352,7 @@ async function staffLogout() {
 function startLessonEdit(lesson) {
   document.getElementById('lesson-edit-id').value = lesson.id;
   document.getElementById('lesson-title').value = lesson.title || '';
-  document.getElementById('lesson-course').value = lesson.course || '';
+  document.getElementById('lesson-course').value = normalizeCourseValue(lesson.course) || '';
   document.getElementById('lesson-link').value = lesson.class_link || '';
   document.getElementById('lesson-note').value = lesson.schedule_note || '';
   document.getElementById('lesson-form-heading').textContent = t('lesson_form_edit');
@@ -2173,9 +2373,10 @@ function cancelLessonEdit() {
 function startTeacherLessonEdit(lesson) {
   document.getElementById('t-lesson-edit-id').value = lesson.id;
   document.getElementById('t-lesson-title').value = lesson.title || '';
-  document.getElementById('t-lesson-course').value = lesson.course || '';
+  document.getElementById('t-lesson-course').value = currentTeacherCourse || normalizeCourseValue(lesson.course) || '';
   document.getElementById('t-lesson-link').value = lesson.class_link || '';
   document.getElementById('t-lesson-note').value = lesson.schedule_note || '';
+  applyTeacherCourseLock();
   document.getElementById('teacher-lesson-heading').textContent = t('lesson_form_edit');
   document.getElementById('t-lesson-submit-btn').textContent = t('btn_update_lesson');
   document.getElementById('t-lesson-cancel-edit').style.display = 'inline-block';
@@ -2186,9 +2387,7 @@ function startTeacherLessonEdit(lesson) {
 function cancelTeacherLessonEdit() {
   document.getElementById('t-lesson-edit-id').value = '';
   document.getElementById('teacherLessonForm').reset();
-  if (currentTeacherCourse) {
-    document.getElementById('t-lesson-course').value = currentTeacherCourse;
-  }
+  applyTeacherCourseLock();
   document.getElementById('teacher-lesson-heading').textContent = t('lesson_form_new');
   document.getElementById('t-lesson-submit-btn').textContent = t('btn_send_lesson');
   document.getElementById('t-lesson-cancel-edit').style.display = 'none';
@@ -2205,17 +2404,15 @@ function configureTeacherPortalWorkspace(user) {
   const courseStr = currentTeacherCourse ? (' | Kwas: ' + currentTeacherCourse) : '';
   meta.textContent = emailStr + courseStr + ' | Status: ' + currentTeacherStatus.toUpperCase();
 
+  applyTeacherCourseLock();
+
   if (currentTeacherStatus === 'suspended') {
     note.textContent = t('teacher_suspended_note');
     submitBtn.disabled = true;
   } else {
-    note.textContent = t('teacher_active_note');
+    const trackInfo = currentTeacherCourse ? (' (' + t('teacher_course_locked_note') + currentTeacherCourse + ')') : '';
+    note.textContent = t('teacher_active_note') + trackInfo;
     submitBtn.disabled = false;
-  }
-
-  const courseInput = document.getElementById('t-lesson-course');
-  if (currentTeacherCourse && !courseInput.value.trim()) {
-    courseInput.value = currentTeacherCourse;
   }
 }
 
@@ -2260,7 +2457,8 @@ function configureDashboardByRole(role) {
       teacherNote.textContent = t('teacher_suspended_note');
       submitLessonBtn.disabled = true;
     } else {
-      teacherNote.textContent = t('teacher_active_note');
+      const trackInfo = currentTeacherCourse ? (' (' + t('teacher_course_locked_note') + currentTeacherCourse + ')') : '';
+      teacherNote.textContent = t('teacher_active_note') + trackInfo;
       submitLessonBtn.disabled = false;
     }
   }
@@ -2278,7 +2476,7 @@ async function fetchCurrentTeacherInfo(user) {
   const { data } = await query.maybeSingle();
   if (data) {
     if (data.status) currentTeacherStatus = data.status.trim().toLowerCase();
-    if (data.course) currentTeacherCourse = data.course.trim();
+    if (data.course) currentTeacherCourse = normalizeCourseValue(data.course.trim());
   }
 }
 
@@ -2518,17 +2716,35 @@ async function changeTeacherStatus(teacherId, newStatus) {
 
 document.getElementById('teacherLessonForm').addEventListener('submit', async (e) => {
   e.preventDefault();
+  const msg = document.getElementById('t-lesson-message');
+
   if (!canPublishLessons()) {
-    document.getElementById('t-lesson-message').textContent = t('teacher_suspended_note');
+    msg.textContent = t('teacher_suspended_note');
     return;
   }
 
-  const msg = document.getElementById('t-lesson-message');
   const editId = document.getElementById('t-lesson-edit-id').value.trim();
+  let chosenCourse = document.getElementById('t-lesson-course').value.trim();
 
+  if (currentStaffRole === 'teacher' && currentTeacherCourse) {
+    if (chosenCourse && normalizeCourseValue(chosenCourse) !== normalizeCourseValue(currentTeacherCourse)) {
+      msg.style.color = '#b91c1c';
+      msg.textContent = '⚠️ ' + t('teacher_wrong_course_err') + currentTeacherCourse;
+      return;
+    }
+    chosenCourse = currentTeacherCourse;
+  }
+
+  if (!chosenCourse) {
+    msg.style.color = '#b91c1c';
+    msg.textContent = '⚠️ ' + t('must_choose_course');
+    return;
+  }
+
+  msg.style.color = '#073D32';
   const payload = {
     title: document.getElementById('t-lesson-title').value.trim(),
-    course: document.getElementById('t-lesson-course').value.trim(),
+    course: chosenCourse,
     class_link: document.getElementById('t-lesson-link').value.trim() || null,
     schedule_note: document.getElementById('t-lesson-note').value.trim() || null
   };
@@ -2551,8 +2767,10 @@ document.getElementById('teacherLessonForm').addEventListener('submit', async (e
       });
 
   if (result.error) {
+    msg.style.color = '#b91c1c';
     msg.textContent = 'Error: ' + result.error.message;
   } else {
+    msg.style.color = '#087443';
     const doneText = editId ? t('lesson_updated') : t('lesson_published');
     cancelTeacherLessonEdit();
     msg.textContent = doneText;
@@ -2562,17 +2780,26 @@ document.getElementById('teacherLessonForm').addEventListener('submit', async (e
 
 document.getElementById('lessonForm').addEventListener('submit', async (e) => {
   e.preventDefault();
+  const msg = document.getElementById('lesson-message');
+
   if (!canPublishLessons()) {
-    document.getElementById('lesson-message').textContent = t('teacher_suspended_note');
+    msg.textContent = t('teacher_suspended_note');
     return;
   }
 
-  const msg = document.getElementById('lesson-message');
   const editId = document.getElementById('lesson-edit-id').value.trim();
+  const chosenCourse = document.getElementById('lesson-course').value.trim();
 
+  if (!chosenCourse) {
+    msg.style.color = '#b91c1c';
+    msg.textContent = '⚠️ ' + t('must_choose_course');
+    return;
+  }
+
+  msg.style.color = '#073D32';
   const payload = {
     title: document.getElementById('lesson-title').value.trim(),
-    course: document.getElementById('lesson-course').value.trim(),
+    course: chosenCourse,
     class_link: document.getElementById('lesson-link').value.trim() || null,
     schedule_note: document.getElementById('lesson-note').value.trim() || null
   };
@@ -2595,8 +2822,10 @@ document.getElementById('lessonForm').addEventListener('submit', async (e) => {
       });
 
   if (result.error) {
+    msg.style.color = '#b91c1c';
     msg.textContent = 'Error: ' + result.error.message;
   } else {
+    msg.style.color = '#087443';
     const doneText = editId ? t('lesson_updated') : t('lesson_published');
     cancelLessonEdit();
     msg.textContent = doneText;
@@ -2788,7 +3017,7 @@ async function loadApplications() {
       const details = document.createElement('p');
       details.textContent =
         'Email: ' + (app.email || '-') +
-        ' | Course: ' + (app.course || '-') +
+        ' | Course: ' + formatCourseDisplay(app.course || COURSE_GENERAL) +
         ' | Country: ' + (app.country || '-') +
         ' | Status: ' + app.status;
 
@@ -2887,6 +3116,135 @@ async function deleteRejectedApplication(id, applicantName) {
   await loadApplications();
 }
 
+function renderClassesOverview() {
+  const islamicListEl = document.getElementById('class-islamic-students');
+  const arabicListEl = document.getElementById('class-arabic-students');
+  const islamicCountEl = document.getElementById('class-islamic-count');
+  const arabicCountEl = document.getElementById('class-arabic-count');
+  const quickSelectEl = document.getElementById('quick-class-student-select');
+
+  if (!islamicListEl || !arabicListEl) return;
+
+  const prevSelectedStudent = quickSelectEl ? quickSelectEl.value : '';
+
+  if (quickSelectEl) {
+    quickSelectEl.innerHTML = '';
+    const defaultOpt = document.createElement('option');
+    defaultOpt.value = '';
+    defaultOpt.textContent = t('opt_choose_student');
+    quickSelectEl.appendChild(defaultOpt);
+
+    loadedStudents.forEach(st => {
+      if (!st.student_id) return;
+      const opt = document.createElement('option');
+      opt.value = st.student_id;
+      opt.textContent = `${st.full_name || 'Student'} (${st.student_id}) — ${normalizeCourseValue(st.course || COURSE_GENERAL)}`;
+      quickSelectEl.appendChild(opt);
+    });
+    if (prevSelectedStudent) {
+      quickSelectEl.value = prevSelectedStudent;
+    }
+  }
+
+  const islamicStudents = loadedStudents.filter(st =>
+    getEnrolledClasses(st.course || COURSE_GENERAL).includes(COURSE_ISLAMIC)
+  );
+  const arabicStudents = loadedStudents.filter(st =>
+    getEnrolledClasses(st.course || COURSE_GENERAL).includes(COURSE_ARABIC)
+  );
+
+  if (islamicCountEl) islamicCountEl.textContent = islamicStudents.length;
+  if (arabicCountEl) arabicCountEl.textContent = arabicStudents.length;
+
+  const fillClassBox = (boxEl, listArr) => {
+    boxEl.innerHTML = '';
+    if (!listArr.length) {
+      boxEl.textContent = t('class_empty_msg');
+      return;
+    }
+    listArr.forEach(st => {
+      const row = document.createElement('p');
+      row.style.margin = '4px 0';
+      row.textContent = `• ${st.full_name || '-'} (${st.student_id || '-'}) [${normalizeCourseValue(st.course || COURSE_GENERAL)}]`;
+      boxEl.appendChild(row);
+    });
+  };
+
+  fillClassBox(islamicListEl, islamicStudents);
+  fillClassBox(arabicListEl, arabicStudents);
+}
+
+async function assignStudentToClass(studentId, targetCourse, studentName) {
+  if (!canManageStudents()) {
+    alert(t('staff_access_denied'));
+    return;
+  }
+
+  const normCourse = normalizeCourseValue(targetCourse);
+  const classMsg = document.getElementById('class-assign-message');
+  const staffMsg = document.getElementById('staff-message');
+
+  if (classMsg) {
+    classMsg.style.color = '#073D32';
+    classMsg.textContent = t('lesson_updating');
+  }
+
+  let { error } = await db.rpc('assign_student_to_class', {
+    p_student_id: studentId,
+    p_course: normCourse,
+    p_enrolled_classes: getEnrolledClasses(normCourse)
+  });
+
+  if (error) {
+    const fallback = await db
+      .from('students')
+      .update({ course: normCourse })
+      .eq('student_id', studentId);
+    error = fallback.error;
+  }
+
+  if (error) {
+    if (classMsg) {
+      classMsg.style.color = '#b91c1c';
+      classMsg.textContent = '⚠️ Error: ' + error.message;
+    }
+    if (staffMsg) staffMsg.textContent = 'Error: ' + error.message;
+    return;
+  }
+
+  const label = `${studentName || studentId} → ${formatCourseDisplay(normCourse)}`;
+  if (classMsg) {
+    classMsg.style.color = '#087443';
+    classMsg.textContent = '✅ ' + t('student_added_to_class') + label;
+  }
+  if (staffMsg) {
+    staffMsg.style.color = '#087443';
+    staffMsg.textContent = '✅ ' + t('student_added_to_class') + label;
+  }
+
+  await loadStudents();
+}
+
+async function handleQuickClassAssign() {
+  const stuSelect = document.getElementById('quick-class-student-select');
+  const courseSelect = document.getElementById('quick-class-course-select');
+  const classMsg = document.getElementById('class-assign-message');
+
+  const studentId = stuSelect ? stuSelect.value : '';
+  const targetCourse = courseSelect ? courseSelect.value : '';
+
+  if (!studentId || !targetCourse) {
+    if (classMsg) {
+      classMsg.style.color = '#b91c1c';
+      classMsg.textContent = '⚠️ ' + t('must_select_student_class');
+    }
+    return;
+  }
+
+  const foundStu = loadedStudents.find(s => s.student_id === studentId);
+  await assignStudentToClass(studentId, targetCourse, foundStu ? foundStu.full_name : studentId);
+}
+
 async function loadStudents() {
   if (!['founder', 'admin'].includes(currentStaffRole)) return;
 
@@ -2904,6 +3262,7 @@ async function loadStudents() {
   }
 
   loadedStudents = data || [];
+  renderClassesOverview();
   renderStudents();
 }
 
@@ -2950,7 +3309,7 @@ function renderStudents() {
     const fields = [
       ['Name', student.full_name],
       ['Student ID', student.student_id],
-      ['Course', student.course],
+      ['Course / Classes', formatCourseDisplay(student.course || COURSE_GENERAL)],
       ['Email', student.email],
       ['Phone', student.phone],
       ['Country', student.country],
@@ -2965,6 +3324,36 @@ function renderStudents() {
     });
 
     if (canManageStudents() && student.student_id) {
+      const assignBar = document.createElement('div');
+      assignBar.className = 'class-assign-bar';
+
+      const classSelect = document.createElement('select');
+      [
+        { val: COURSE_ISLAMIC, text: t('opt_course_islamic') },
+        { val: COURSE_ARABIC, text: t('opt_course_arabic') },
+        { val: COURSE_GENERAL, text: t('opt_course_general') }
+      ].forEach(optInfo => {
+        const opt = document.createElement('option');
+        opt.value = optInfo.val;
+        opt.textContent = optInfo.text;
+        if (normalizeCourseValue(student.course) === optInfo.val) {
+          opt.selected = true;
+        }
+        classSelect.appendChild(opt);
+      });
+
+      const addClassBtn = document.createElement('button');
+      addClassBtn.type = 'button';
+      addClassBtn.className = 'action-btn';
+      addClassBtn.textContent = t('btn_add_to_class');
+      addClassBtn.onclick = () => assignStudentToClass(student.student_id, classSelect.value, student.full_name);
+
+      assignBar.append(classSelect, addClassBtn);
+      item.appendChild(assignBar);
+
+      const actionRow = document.createElement('div');
+      actionRow.style.marginTop = '8px';
+
       const isSuspended = (student.status || '').trim().toLowerCase() === 'suspended';
       const nextStatus = isSuspended ? 'active' : 'suspended';
 
@@ -2980,7 +3369,8 @@ function renderStudents() {
       removeBtn.textContent = t('remove_student_btn');
       removeBtn.onclick = () => removeStudent(student.student_id, student.full_name);
 
-      item.append(statusBtn, removeBtn);
+      actionRow.append(statusBtn, removeBtn);
+      item.appendChild(actionRow);
     }
 
     list.appendChild(item);
@@ -3158,7 +3548,7 @@ async function removeStudent(studentId, studentName) {
 function buildAdmissionEmailBody(studentName, studentEmail, studentId, courseName) {
   const safeName = studentName || 'Ɗalibi';
   const safeId = studentId || 'N/A';
-  const safeCourse = courseName || 'General';
+  const safeCourse = formatCourseDisplay(courseName || COURSE_GENERAL);
 
   if (currentLang === 'en') {
     return [
@@ -3166,7 +3556,7 @@ function buildAdmissionEmailBody(studentName, studentEmail, studentId, courseNam
       ``,
       `Congratulations! Your application to Mishkat Al-Thaqalayn Academy has been APPROVED.`,
       `Student ID: ${safeId}`,
-      `Course: ${safeCourse}`,
+      `Course / Classes: ${safeCourse}`,
       ``,
       `Next Step — Create Your Student Account:`,
       `Please visit ${PORTAL_URL}, open the Student section (🎓 Student / Student Login & Dashboard), and click "Create Account" using this email (${studentEmail}) to set your password and access your lessons and attendance.`,
@@ -3181,7 +3571,7 @@ function buildAdmissionEmailBody(studentName, studentEmail, studentId, courseNam
       ``,
       `مبروك! تم قبول طلب التحاقك بأكاديمية مشكاة الثقلين.`,
       `الرقم الطلابي: ${safeId}`,
-      `المقرر: ${safeCourse}`,
+      `المقرر / الفصول: ${safeCourse}`,
       ``,
       `الخطوة التالية — إنشاء حساب الطالب:`,
       `يرجى الدخول إلى الرابط ${PORTAL_URL}، ثم التوجه إلى قسم الطالب (🎓 الطالب / Student Login & Dashboard) والضغط على "إنشاء حساب" باستخدام هذا البريد الإلكتروني (${studentEmail}) لتعيين كلمة المرور والوصول إلى الدروس وتسجيل الحضور.`,
@@ -3195,7 +3585,7 @@ function buildAdmissionEmailBody(studentName, studentEmail, studentId, courseNam
     ``,
     `Murna da ɗauka! An amince da rajistarka a Mishkat Al-Thaqalayn Academy.`,
     `Lambar Ɗalibi (Student ID): ${safeId}`,
-    `Kwas: ${safeCourse}`,
+    `Kwas / Ajujuwa: ${safeCourse}`,
     ``,
     `Mataki na gaba — Buɗe Student Account:`,
     `Da fatan za a shiga shafin makaranta (${PORTAL_URL}), sannan ka je sashin Ɗalibi (🎓 Ɗalibi / Student Login & Dashboard) ka danna "Buɗe Asusu" da wannan adireshin imel ɗin (${studentEmail}) domin sa kalmar sirri (password) da fara bin darussa da yi wa kanka attendance.`,
@@ -3218,7 +3608,7 @@ async function sendAutomatedAdmissionEmail({ email, full_name, student_id, cours
         to: email,
         student_name: full_name || '',
         student_id: student_id || '',
-        course: course || 'General',
+        course: course || COURSE_GENERAL,
         portal_url: PORTAL_URL,
         subject,
         body
@@ -3265,7 +3655,7 @@ async function approveApplication(id, btnEl) {
     let studentName = '';
     let studentEmail = '';
     let assignedId = '';
-    let studentCourse = 'General';
+    let studentCourse = COURSE_GENERAL;
 
     if (error) {
       const { data: appRow, error: fetchErr } = await db
@@ -3279,7 +3669,7 @@ async function approveApplication(id, btnEl) {
       }
 
       studentName = appRow.full_name || '';
-      studentCourse = appRow.course || 'General';
+      studentCourse = normalizeCourseValue(appRow.course || COURSE_GENERAL);
       const normalizedEmail = (appRow.email || '').trim().toLowerCase();
       studentEmail = normalizedEmail;
 
@@ -3332,7 +3722,7 @@ async function approveApplication(id, btnEl) {
     } else if (data && typeof data === 'object') {
       studentEmail = (data.email || '').trim().toLowerCase();
       assignedId = data.student_id || '';
-      studentCourse = data.course || 'General';
+      studentCourse = normalizeCourseValue(data.course || COURSE_GENERAL);
       studentName = data.full_name || '';
     }
 
@@ -3345,7 +3735,7 @@ async function approveApplication(id, btnEl) {
       if (appInfo) {
         if (!studentName) studentName = appInfo.full_name || '';
         if (!studentEmail) studentEmail = (appInfo.email || '').trim().toLowerCase();
-        if (!studentCourse) studentCourse = appInfo.course || 'General';
+        if (!studentCourse) studentCourse = normalizeCourseValue(appInfo.course || COURSE_GENERAL);
       }
     }
 
