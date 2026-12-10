@@ -92,6 +92,8 @@ header h2{color:#D4AF37;margin:6px 0 2px 0;font-size:22px}
 .class-assign-bar select,.class-assign-bar input{padding:8px 10px;border:1px solid #073D32;border-radius:6px;background:#fff;font-weight:bold}
 .admission-email-box{background:#fffdf5;border:1px solid #D4AF37;border-radius:8px;padding:12px;margin-top:10px;text-align:start}
 .admission-email-preview{width:100%;min-height:130px;padding:10px;margin-top:8px;border:1px solid #cbd5d0;border-radius:6px;background:#fff;font-family:Arial,sans-serif;font-size:13px;line-height:1.5}
+.bulk-email-card{background:#f5f7f6;padding:16px;border-radius:10px;border:1px solid #D4AF37;margin-top:14px}
+.active-pill-summary{display:inline-block;background:#e6f4ea;color:#087443;border:1px solid #087443;padding:4px 10px;border-radius:14px;font-size:12px;font-weight:bold;margin:4px 0 10px}
 @media(max-width:600px){.hero h1{font-size:26px}}
 </style>
 </head>
@@ -482,6 +484,33 @@ header h2{color:#D4AF37;margin:6px 0 2px 0;font-size:22px}
             <p id="ann-message"></p>
           </form>
         </div>
+
+        <div id="staff-bulk-email-wrap" class="bulk-email-card" style="display:none;">
+          <h4 style="margin:0 0 6px 0;color:#073D32;" data-i18n="bulk_email_heading">✉️ Aika Saƙo Ta Bai Ɗaya Ga Active (Founder &amp; Admin)</h4>
+          <p style="margin:0 0 8px 0;font-size:13px;color:#4a5d55;" data-i18n="bulk_email_desc">Ana aika saƙon ne kawai zuwa ga ɗalibai da mallamai masu matsayin ACTIVE.</p>
+          <div id="active-recipients-summary" class="active-pill-summary">Active Ɗalibai: 0 • Active Mallamai: 0</div>
+
+          <form id="bulkEmailForm">
+            <label for="bulk-email-audience" data-i18n="lbl_bulk_audience">Zaɓi Waɗanda Za A Tura Wa</label><br>
+            <select id="bulk-email-audience" onchange="updateActiveRecipientsSummary()" style="width:100%;padding:10px;margin:6px 0 10px;background:#fff;border:1px solid #bbb;border-radius:6px;">
+              <option value="all_active" data-i18n="opt_aud_all_active">Duka Masu Active (Ɗalibai + Mallamai)</option>
+              <option value="active_students" data-i18n="opt_aud_active_students">Ɗalibai Masu Active Kaɗai</option>
+              <option value="active_teachers" data-i18n="opt_aud_active_teachers">Mallamai Masu Active Kaɗai</option>
+            </select><br>
+
+            <label for="bulk-email-subject" data-i18n="lbl_bulk_subject">Taken Email (Subject)</label><br>
+            <input id="bulk-email-subject" type="text" required placeholder="Misali: Sanarwa Game Da Darussan Makon Nan" style="width:100%;padding:10px;margin:6px 0 10px;background:#fff;border:1px solid #bbb;border-radius:6px;"><br>
+
+            <label for="bulk-email-body" data-i18n="lbl_bulk_body">Rubutun Email</label><br>
+            <textarea id="bulk-email-body" required rows="4" placeholder="Rubuta saƙon da kake so ya isa gare su..." style="width:100%;padding:10px;margin:6px 0 10px;background:#fff;border:1px solid #bbb;border-radius:6px;"></textarea><br>
+
+            <button type="submit" id="btn-send-bulk-email" class="action-btn" data-i18n="btn_send_bulk_email">✉️ Aika Saƙon Email Ga Active</button>
+          </form>
+
+          <div id="bulk-email-status" style="margin-top:10px;font-weight:bold;"></div>
+          <div id="bulk-email-fallback-box"></div>
+        </div>
+
         <div id="staff-announcements-list">Ana ɗora sanarwa...</div>
       </div>
 
@@ -854,6 +883,21 @@ const I18N = {
     ann_posting: "Ana aika sanarwa...",
     ann_posted: "An wallafa sanarwa cikin nasara!",
     confirm_delete_ann: "A goge wannan sanarwa?",
+    bulk_email_heading: "✉️ Aika Saƙo Ta Bai Ɗaya Ga Active (Founder & Admin)",
+    bulk_email_desc: "Ana aika saƙon ne kawai zuwa ga ɗalibai da mallamai masu matsayin ACTIVE.",
+    lbl_bulk_audience: "Zaɓi Waɗanda Za A Tura Wa",
+    opt_aud_all_active: "Duka Masu Active (Ɗalibai + Mallamai)",
+    opt_aud_active_students: "Ɗalibai Masu Active Kaɗai",
+    opt_aud_active_teachers: "Mallamai Masu Active Kaɗai",
+    lbl_bulk_subject: "Taken Email (Subject)",
+    lbl_bulk_body: "Rubutun Email",
+    btn_send_bulk_email: "✉️ Aika Saƙon Email Ga Active",
+    bulk_email_need_fields: "Da fatan za a rubuta Taken Email da kuma Rubutun Email.",
+    bulk_email_no_active: "Babu ɗalibai ko mallamai masu matsayin ACTIVE da ke da imel a wannan zaɓin.",
+    bulk_email_sending: "Ana tura saƙon email zuwa ga masu ACTIVE...",
+    bulk_email_sent_ok: "✅ An tabbatar da turawa! An aika email zuwa ga masu ACTIVE ",
+    bulk_email_sent_suffix: " (ba a haɗa suspended ko removed ba).",
+    bulk_email_fallback_note: "Ba a samu tabbacin kai tsaye daga server ba (ko ba a saita Edge Function ba). Ga jerin imel ɗin masu ACTIVE a ƙasa domin turawa cikin sauƙi:",
     stu_lessons_heading: "Darussana da Online Class",
     staff_login_title: "Shiga na Admin / Founder",
     staff_login_sub: "Shiga da asusun Admin ko Founder.",
@@ -1116,6 +1160,21 @@ const I18N = {
     ann_posting: "Posting announcement...",
     ann_posted: "Announcement published!",
     confirm_delete_ann: "Delete this announcement?",
+    bulk_email_heading: "✉️ Send Bulk Email to Active Members (Founder & Admin)",
+    bulk_email_desc: "Emails are sent strictly to students and teachers with ACTIVE status.",
+    lbl_bulk_audience: "Select Active Recipients",
+    opt_aud_all_active: "All Active Members (Students + Teachers)",
+    opt_aud_active_students: "Active Students Only",
+    opt_aud_active_teachers: "Active Teachers Only",
+    lbl_bulk_subject: "Email Subject",
+    lbl_bulk_body: "Email Message",
+    btn_send_bulk_email: "✉️ Send Email to Active Members",
+    bulk_email_need_fields: "Please enter both an Email Subject and Email Message.",
+    bulk_email_no_active: "No ACTIVE students or teachers with an email address match this selection.",
+    bulk_email_sending: "Sending bulk email to ACTIVE members...",
+    bulk_email_sent_ok: "✅ Delivery confirmed! Email sent to ACTIVE recipients: ",
+    bulk_email_sent_suffix: " (suspended and removed accounts excluded).",
+    bulk_email_fallback_note: "Direct server confirmation was not available (or the Edge Function is not deployed yet). Use the ACTIVE email list below:",
     stu_lessons_heading: "My Lessons & Online Class",
     staff_login_title: "Admin / Founder Login",
     staff_login_sub: "Sign in with your Admin or Founder account.",
@@ -1378,6 +1437,21 @@ const I18N = {
     ann_posting: "جاري نشر الإعلان...",
     ann_posted: "تم نشر الإعلان بنجاح!",
     confirm_delete_ann: "هل تريد حذف هذا الإعلان?",
+    bulk_email_heading: "✉️ إرسال رسالة بريدية جماعية للنشطين (المؤسس والإدارة)",
+    bulk_email_desc: "يتم إرسال الرسالة فقط إلى الطلاب والأساتذة ذوي الحالة النشطة ACTIVE.",
+    lbl_bulk_audience: "اختر الفئة النشطة المستهدفة",
+    opt_aud_all_active: "جميع النشطين (الطلاب + الأساتذة النشطون)",
+    opt_aud_active_students: "الطلاب النشطون فقط",
+    opt_aud_active_teachers: "الأساتذة النشطون فقط",
+    lbl_bulk_subject: "عنوان الرسالة (Subject)",
+    lbl_bulk_body: "نص الرسالة البريدية",
+    btn_send_bulk_email: "✉️ إرسال البريد للنشطين",
+    bulk_email_need_fields: "يرجى إدخال عنوان الرسالة ونصها.",
+    bulk_email_no_active: "لا يوجد طلاب أو أساتذة نشطون ACTIVE يملكون بريداً إلكترونياً ضمن هذا الاختيار.",
+    bulk_email_sending: "جاري إرسال الرسالة البريدية إلى النشطين ACTIVE...",
+    bulk_email_sent_ok: "✅ تم تأكيد الإرسال! أُرسلت الرسالة إلى النشطين ACTIVE: ",
+    bulk_email_sent_suffix: " (تم استبعاد الموقوفين والمفصولين).",
+    bulk_email_fallback_note: "لم يتوفر تأكيد مباشر من الخادم (أو لم تُنشر دالة Edge Function بعد). استخدم قائمة عناوين النشطين أدناه:",
     stu_lessons_heading: "دروسي والفصول المباشرة",
     staff_login_title: "دخول الإدارة / المؤسس",
     staff_login_sub: "سجّل الدخول بحساب الإدارة أو المؤسس.",
@@ -1507,6 +1581,55 @@ const STAFF_SUB_MAP = {
   students: 'subpanel-students',
   attendance: 'subpanel-attendance'
 };
+
+function isActiveStatus(statusVal) {
+  return (statusVal || '').trim().toLowerCase() === 'active';
+}
+
+function getActiveRecipients(audience) {
+  const activeStudents = loadedStudents.filter(s => isActiveStatus(s.status) && s.email);
+  const activeTeachers = loadedTeachers.filter(tc => isActiveStatus(tc.status) && tc.email);
+
+  const selected = [];
+  if (audience === 'active_students' || audience === 'all_active') {
+    activeStudents.forEach(s => {
+      selected.push({
+        email: s.email.trim().toLowerCase(),
+        name: s.full_name || '',
+        type: 'student'
+      });
+    });
+  }
+  if (audience === 'active_teachers' || audience === 'all_active') {
+    activeTeachers.forEach(tc => {
+      selected.push({
+        email: tc.email.trim().toLowerCase(),
+        name: tc.full_name || '',
+        type: 'teacher'
+      });
+    });
+  }
+
+  const seen = new Set();
+  return selected.filter(item => {
+    if (!item.email || seen.has(item.email)) return false;
+    seen.add(item.email);
+    return true;
+  });
+}
+
+function updateActiveRecipientsSummary() {
+  const summaryEl = document.getElementById('active-recipients-summary');
+  if (!summaryEl) return;
+
+  const activeStudentsCount = loadedStudents.filter(s => isActiveStatus(s.status) && s.email).length;
+  const activeTeachersCount = loadedTeachers.filter(tc => isActiveStatus(tc.status) && tc.email).length;
+  const aud = document.getElementById('bulk-email-audience')?.value || 'all_active';
+  const matchedCount = getActiveRecipients(aud).length;
+
+  summaryEl.textContent =
+    `Active Ɗalibai: ${activeStudentsCount} • Active Mallamai: ${activeTeachersCount} • Za a tura wa yanzu: ${matchedCount}`;
+}
 
 function setPendingCountDisplay(val) {
   const txt = String(val ?? 0);
@@ -1751,6 +1874,8 @@ function setLanguage(lang) {
   document.getElementById('teacher-lesson-heading').textContent = isTeacherEditing ? t('lesson_form_edit') : t('lesson_form_new');
   document.getElementById('t-lesson-submit-btn').textContent = isTeacherEditing ? t('btn_update_lesson') : t('btn_send_lesson');
 
+  updateActiveRecipientsSummary();
+
   if (currentStaffRole) {
     configureDashboardByRole(currentStaffRole);
     renderTeachers();
@@ -1856,6 +1981,136 @@ document.getElementById('announcementForm').addEventListener('submit', async (e)
   msg.textContent = t('ann_posted');
   await loadAnnouncements('staff-announcements-list', true);
   await loadAnnouncements('teacher-announcements-list', false);
+});
+
+document.getElementById('bulkEmailForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  if (!['founder', 'admin'].includes(currentStaffRole)) {
+    alert(t('staff_access_denied'));
+    return;
+  }
+
+  const audience = document.getElementById('bulk-email-audience').value;
+  const subject = document.getElementById('bulk-email-subject').value.trim();
+  const bodyText = document.getElementById('bulk-email-body').value.trim();
+  const statusEl = document.getElementById('bulk-email-status');
+  const fallbackBox = document.getElementById('bulk-email-fallback-box');
+  const sendBtn = document.getElementById('btn-send-bulk-email');
+
+  fallbackBox.innerHTML = '';
+
+  if (!subject || !bodyText) {
+    statusEl.style.color = '#b91c1c';
+    statusEl.textContent = '⚠️ ' + t('bulk_email_need_fields');
+    return;
+  }
+
+  if (!loadedStudents.length && audience !== 'active_teachers') {
+    await loadStudents();
+  }
+  if (!loadedTeachers.length && audience !== 'active_students') {
+    await loadTeachers();
+  }
+
+  const activeRecipients = getActiveRecipients(audience);
+  if (!activeRecipients.length) {
+    statusEl.style.color = '#b91c1c';
+    statusEl.textContent = '⚠️ ' + t('bulk_email_no_active');
+    return;
+  }
+
+  const emailList = activeRecipients.map(r => r.email);
+
+  sendBtn.disabled = true;
+  statusEl.style.color = '#073D32';
+  statusEl.textContent = t('bulk_email_sending');
+
+  let confirmedSent = false;
+  let failureReason = '';
+
+  try {
+    const { data, error } = await db.functions.invoke('send-bulk-email', {
+      body: {
+        recipients: activeRecipients,
+        emails: emailList,
+        audience,
+        status_filter: 'active',
+        subject,
+        body: bodyText,
+        portal_url: PORTAL_URL
+      }
+    });
+
+    if (error) {
+      failureReason = error.message || 'Function invoke failed';
+    } else if (data && data.ok === false) {
+      failureReason = data.error || 'Email delivery failed';
+    } else {
+      confirmedSent = true;
+    }
+  } catch (err) {
+    failureReason = (err && err.message) || 'Network error';
+  } finally {
+    sendBtn.disabled = false;
+  }
+
+  if (confirmedSent) {
+    statusEl.style.color = '#087443';
+    statusEl.textContent =
+      t('bulk_email_sent_ok') +
+      emailList.length +
+      ' (' + emailList.join(', ') + ')' +
+      t('bulk_email_sent_suffix');
+    e.target.reset();
+    updateActiveRecipientsSummary();
+    return;
+  }
+
+  statusEl.style.color = '#7a5800';
+  statusEl.textContent = '⚠️ ' + t('bulk_email_fallback_note') + (failureReason ? ' (' + failureReason + ')' : '');
+
+  const box = document.createElement('div');
+  box.className = 'admission-email-box';
+
+  const preview = document.createElement('textarea');
+  preview.className = 'admission-email-preview';
+  preview.readOnly = true;
+  preview.value = `ACTIVE Recipients (${emailList.length}): ${emailList.join(', ')}\nSubject: ${subject}\n\n${bodyText}`;
+
+  const mailtoUrl =
+    'mailto:' + encodeURIComponent(emailList[0] || '') +
+    '?bcc=' + encodeURIComponent(emailList.join(',')) +
+    '&subject=' + encodeURIComponent(subject) +
+    '&body=' + encodeURIComponent(bodyText);
+
+  const btnRow = document.createElement('div');
+  btnRow.style.cssText = 'display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:8px;';
+
+  const mailLink = document.createElement('a');
+  mailLink.href = mailtoUrl;
+  mailLink.className = 'gold-link';
+  mailLink.style.marginTop = '0';
+  mailLink.textContent = t('send_email_now_btn');
+
+  const copyBtn = document.createElement('button');
+  copyBtn.type = 'button';
+  copyBtn.className = 'student-action-btn';
+  copyBtn.style.marginInlineStart = '0';
+  copyBtn.textContent = t('copy_email_btn');
+  copyBtn.onclick = async () => {
+    try {
+      await navigator.clipboard.writeText(emailList.join(', '));
+    } catch (_) {
+      preview.select();
+      document.execCommand('copy');
+    }
+    copyBtn.textContent = t('copied_email_ok');
+    setTimeout(() => { copyBtn.textContent = t('copy_email_btn'); }, 2500);
+  };
+
+  btnRow.append(mailLink, copyBtn);
+  box.append(preview, btnRow);
+  fallbackBox.appendChild(box);
 });
 
 async function loadAnnouncements(targetId, canDelete) {
@@ -2676,6 +2931,9 @@ async function staffLogout() {
   document.getElementById('class-assign-message').textContent = '';
   document.getElementById('teacher-class-assign-message').textContent = '';
   document.getElementById('staff-announcement-form-wrap').style.display = 'none';
+  document.getElementById('staff-bulk-email-wrap').style.display = 'none';
+  document.getElementById('bulk-email-status').textContent = '';
+  document.getElementById('bulk-email-fallback-box').innerHTML = '';
   document.getElementById('staff-announcements-list').textContent = '';
   document.getElementById('teacher-announcements-list').textContent = '';
   document.getElementById('staff-lessons-list').textContent = '';
@@ -2794,12 +3052,15 @@ function configureDashboardByRole(role) {
   const hireSec = document.getElementById('staff-hire-section');
   const adminSec = document.getElementById('admin-management-section');
   const annFormWrap = document.getElementById('staff-announcement-form-wrap');
+  const bulkEmailWrap = document.getElementById('staff-bulk-email-wrap');
   const teacherNote = document.getElementById('teacher-status-note');
   const submitLessonBtn = document.getElementById('lesson-submit-btn');
 
   badge.textContent = role + ' dashboard';
   document.getElementById('staff-role').textContent = t('role_prefix') + role;
-  annFormWrap.style.display = ['founder', 'admin'].includes(role) ? 'block' : 'none';
+  const isAdminOrFounder = ['founder', 'admin'].includes(role);
+  annFormWrap.style.display = isAdminOrFounder ? 'block' : 'none';
+  bulkEmailWrap.style.display = isAdminOrFounder ? 'block' : 'none';
 
   if (role === 'founder') {
     title.textContent = t('founder_title');
@@ -2931,6 +3192,7 @@ async function loadStaffDashboard(preferredTab = 'admin') {
     await loadApplications();
     await loadStudents();
     await loadAttendanceRecords();
+    updateActiveRecipientsSummary();
 
     if (applicationRefreshTimer) {
       clearInterval(applicationRefreshTimer);
@@ -3132,6 +3394,7 @@ async function loadTeachers() {
   loadedTeachers = data || [];
   populateTeacherClassDropdown();
   renderTeachers();
+  updateActiveRecipientsSummary();
 }
 
 async function removeTeacher(teacherId, teacherName) {
@@ -3914,6 +4177,7 @@ async function loadStudents() {
   }));
   renderClassesOverview();
   renderStudents();
+  updateActiveRecipientsSummary();
 }
 
 function renderStudents() {
@@ -4338,199 +4602,158 @@ async function approveApplication(id, btnEl) {
 
   const noticeEl = document.getElementById('application-notice');
   const staffMsgEl = document.getElementById('staff-message');
-  const originalText = btnEl ? btnEl.textContent : t('approve_btn');
+  const originalText = btnEl ? btnEl.textContent : '';
 
   if (btnEl) {
     btnEl.disabled = true;
-    btnEl.textContent = 'Ana amincewa...';
+    btnEl.textContent = t('submitting_app');
   }
-  noticeEl.style.color = '#073D32';
-  noticeEl.textContent = 'Ana amincewa da ɗalibi da shirya saƙon Email...';
+  if (noticeEl) {
+    noticeEl.style.color = '#073D32';
+    noticeEl.textContent = t('submitting_app');
+  }
+  if (staffMsgEl) {
+    staffMsgEl.textContent = '';
+  }
 
-  try {
-    let { data, error } = await db.rpc(
-      'approve_student_application',
-      { p_application_id: id }
-    );
+  const { data: appRow } = await db
+    .from('student_applications')
+    .select('id, full_name, email, course, status')
+    .eq('id', id)
+    .maybeSingle();
 
-    let studentName = '';
-    let studentEmail = '';
-    let assignedId = '';
-    let studentCourse = COURSE_GENERAL;
+  const { data, error } = await db.rpc(
+    'approve_student_application',
+    { p_application_id: id }
+  );
 
-    if (error) {
-      const { data: appRow, error: fetchErr } = await db
-        .from('student_applications')
-        .select('*')
-        .eq('id', id)
-        .single();
-
-      if (fetchErr || !appRow) {
-        throw new Error(error.message);
-      }
-
-      studentName = appRow.full_name || '';
-      studentCourse = normalizeCourseValue(appRow.course || COURSE_GENERAL);
-      const normalizedEmail = (appRow.email || '').trim().toLowerCase();
-      studentEmail = normalizedEmail;
-
-      const { data: existingStu } = await db
-        .from('students')
-        .select('*')
-        .or(`application_id.eq.${id},email.ilike.${normalizedEmail}`)
-        .limit(1)
-        .maybeSingle();
-
-      if (existingStu) {
-        assignedId = String(existingStu.student_number || existingStu.student_id || '');
-      } else {
-        const { data: insertedStu, error: insertErr } = await db
-          .from('students')
-          .insert([{
-            application_id: id,
-            full_name: appRow.full_name,
-            email: normalizedEmail,
-            phone: appRow.phone,
-            country: appRow.country,
-            course: studentCourse,
-            photo_url: appRow.photo_url || null,
-            status: 'active',
-            admitted_at: new Date().toISOString()
-          }])
-          .select('*')
-          .maybeSingle();
-
-        if (insertErr && !insertErr.message.toLowerCase().includes('duplicate')) {
-          throw new Error(insertErr.message);
-        }
-        assignedId = insertedStu
-          ? String(insertedStu.student_number || insertedStu.student_id || '')
-          : '';
-      }
-
-      const { error: updErr } = await db
-        .from('student_applications')
-        .update({ status: 'approved' })
-        .eq('id', id);
-
-      if (updErr) {
-        throw new Error(updErr.message);
-      }
-
-      data = {
-        message: 'An amince da ' + (studentName || 'ɗalibi') + (assignedId ? ' (' + assignedId + ')' : '') + '!',
-        email: normalizedEmail,
-        student_id: assignedId,
-        course: studentCourse
-      };
-    } else if (data && typeof data === 'object') {
-      studentEmail = (data.email || '').trim().toLowerCase();
-      assignedId = data.student_id || '';
-      studentCourse = normalizeCourseValue(data.course || COURSE_GENERAL);
-      studentName = data.full_name || '';
-    }
-
-    if (!studentEmail || !studentName) {
-      const { data: appInfo } = await db
-        .from('student_applications')
-        .select('full_name, email, course')
-        .eq('id', id)
-        .maybeSingle();
-      if (appInfo) {
-        if (!studentName) studentName = appInfo.full_name || '';
-        if (!studentEmail) studentEmail = (appInfo.email || '').trim().toLowerCase();
-        if (!studentCourse) studentCourse = normalizeCourseValue(appInfo.course || COURSE_GENERAL);
-      }
-    }
-
-    const emailResult = await sendAutomatedAdmissionEmail({
-      email: studentEmail,
-      full_name: studentName,
-      student_id: assignedId,
-      course: studentCourse
-    });
-
-    const baseMessage = (data && typeof data === 'object' && data.message)
-      ? data.message
-      : (typeof data === 'string' && data ? data : ('An amince da ' + (studentName || 'ɗalibi') + '!'));
-
-    const subjectText = emailResult.subject || t('admission_email_subject');
-    const bodyText = emailResult.body || buildAdmissionEmailBody(studentName, studentEmail, assignedId, studentCourse);
-    const mailtoUrl =
-      'mailto:' + encodeURIComponent(studentEmail || '') +
-      '?subject=' + encodeURIComponent(subjectText) +
-      '&body=' + encodeURIComponent(bodyText);
-
-    noticeEl.innerHTML = '';
-    const summaryLine = document.createElement('div');
-    summaryLine.style.color = '#087443';
-    summaryLine.textContent = '✅ ' + baseMessage;
-
-    const instructionLine = document.createElement('div');
-    instructionLine.style.color = '#073D32';
-    instructionLine.style.marginTop = '4px';
-    instructionLine.textContent = '🎓 ' + t('create_account_instruction');
-
-    const emailBox = document.createElement('div');
-    emailBox.className = 'admission-email-box';
-
-    const emailStatusLine = document.createElement('div');
-    emailStatusLine.style.fontWeight = 'bold';
-    if (emailResult.sent) {
-      emailStatusLine.style.color = '#087443';
-      emailStatusLine.textContent = '✉️ ' + t('auto_email_sent') + (studentEmail || '');
-    } else {
-      emailStatusLine.style.color = '#7a5800';
-      emailStatusLine.textContent = '📧 ' + t('auto_email_fallback');
-    }
-
-    const previewArea = document.createElement('textarea');
-    previewArea.className = 'admission-email-preview';
-    previewArea.readOnly = true;
-    previewArea.value = `Subject: ${subjectText}\n\n${bodyText}`;
-
-    const btnRow = document.createElement('div');
-    btnRow.style.cssText = 'display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:8px;';
-
-    const mailBtn = document.createElement('a');
-    mailBtn.href = mailtoUrl;
-    mailBtn.className = 'gold-link';
-    mailBtn.style.marginTop = '0';
-    mailBtn.textContent = t('send_email_now_btn');
-
-    const copyBtn = document.createElement('button');
-    copyBtn.type = 'button';
-    copyBtn.className = 'student-action-btn';
-    copyBtn.style.marginInlineStart = '0';
-    copyBtn.textContent = t('copy_email_btn');
-    copyBtn.onclick = async () => {
-      try {
-        await navigator.clipboard.writeText(previewArea.value);
-      } catch (_) {
-        previewArea.select();
-        document.execCommand('copy');
-      }
-      copyBtn.textContent = t('copied_email_ok');
-      setTimeout(() => { copyBtn.textContent = t('copy_email_btn'); }, 2500);
-    };
-
-    btnRow.append(mailBtn, copyBtn);
-    emailBox.append(emailStatusLine, previewArea, btnRow);
-    noticeEl.append(summaryLine, instructionLine, emailBox);
-
-    staffMsgEl.style.color = '#087443';
-    staffMsgEl.textContent = baseMessage + ' — ' + t('create_account_instruction');
-
-    await loadApplications();
-    await loadStudents();
-  } catch (err) {
-    noticeEl.style.color = '#b91c1c';
-    noticeEl.textContent = '⚠️ Kuskure: ' + (err.message || err);
+  if (error) {
     if (btnEl) {
       btnEl.disabled = false;
       btnEl.textContent = originalText;
     }
+    if (noticeEl) {
+      noticeEl.style.color = '#b91c1c';
+      noticeEl.textContent = '⚠️ Error: ' + error.message;
+    }
+    if (staffMsgEl) {
+      staffMsgEl.style.color = '#b91c1c';
+      staffMsgEl.textContent = 'Error: ' + error.message;
+    }
+    return;
   }
+
+  let studentId = '';
+  let studentEmail = appRow && appRow.email ? appRow.email : '';
+  let studentName = appRow && appRow.full_name ? appRow.full_name : '';
+  let studentCourse = appRow && appRow.course ? appRow.course : COURSE_GENERAL;
+
+  if (Array.isArray(data) && data.length > 0) {
+    studentId = data[0].student_id || data[0].student_number || '';
+    studentEmail = data[0].email || studentEmail;
+    studentName = data[0].full_name || studentName;
+    studentCourse = data[0].course || studentCourse;
+  } else if (data && typeof data === 'object') {
+    studentId = data.student_id || data.student_number || '';
+    studentEmail = data.email || studentEmail;
+    studentName = data.full_name || studentName;
+    studentCourse = data.course || studentCourse;
+  }
+
+  if (studentEmail) {
+    const { data: stuRec } = await db
+      .from('students')
+      .select('student_id, student_number, full_name, email, course')
+      .ilike('email', studentEmail.trim().toLowerCase())
+      .maybeSingle();
+    if (stuRec) {
+      studentId = studentId || stuRec.student_number || stuRec.student_id || '';
+      studentName = studentName || stuRec.full_name || '';
+      studentCourse = studentCourse || stuRec.course || COURSE_GENERAL;
+    }
+  }
+
+  const emailResult = await sendAutomatedAdmissionEmail({
+    email: studentEmail,
+    full_name: studentName,
+    student_id: studentId,
+    course: studentCourse
+  });
+
+  if (noticeEl) {
+    noticeEl.style.color = '#087443';
+    noticeEl.innerHTML = '';
+
+    const statusLine = document.createElement('p');
+    statusLine.style.margin = '0 0 6px 0';
+    statusLine.textContent =
+      (studentId ? 'Approved! Student ID: ' + studentId : 'Approved!') +
+      (studentEmail ? ' • Email: ' + studentEmail : '');
+
+    const instrLine = document.createElement('p');
+    instrLine.style.cssText = 'margin:0 0 8px 0;color:#24352e;font-weight:normal;';
+    instrLine.textContent = t('create_account_instruction');
+
+    noticeEl.append(statusLine, instrLine);
+
+    if (studentEmail) {
+      const box = document.createElement('div');
+      box.className = 'admission-email-box';
+
+      const noteP = document.createElement('p');
+      noteP.style.cssText = 'margin:0 0 6px 0;font-size:13px;';
+      noteP.style.color = emailResult.sent ? '#087443' : '#7a5800';
+      noteP.textContent = emailResult.sent
+        ? ('✅ ' + t('auto_email_sent') + studentEmail)
+        : ('📧 ' + t('auto_email_fallback'));
+
+      const preview = document.createElement('textarea');
+      preview.className = 'admission-email-preview';
+      preview.readOnly = true;
+      preview.value = `To: ${studentEmail}\nSubject: ${emailResult.subject}\n\n${emailResult.body}`;
+
+      const mailtoUrl =
+        'mailto:' + encodeURIComponent(studentEmail) +
+        '?subject=' + encodeURIComponent(emailResult.subject) +
+        '&body=' + encodeURIComponent(emailResult.body);
+
+      const btnRow = document.createElement('div');
+      btnRow.style.cssText = 'display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:8px;';
+
+      const mailLink = document.createElement('a');
+      mailLink.href = mailtoUrl;
+      mailLink.className = 'gold-link';
+      mailLink.style.marginTop = '0';
+      mailLink.textContent = t('send_email_now_btn');
+
+      const copyBtn = document.createElement('button');
+      copyBtn.type = 'button';
+      copyBtn.className = 'student-action-btn';
+      copyBtn.style.marginInlineStart = '0';
+      copyBtn.textContent = t('copy_email_btn');
+      copyBtn.onclick = async () => {
+        try {
+          await navigator.clipboard.writeText(emailResult.body);
+        } catch (_) {
+          preview.select();
+          document.execCommand('copy');
+        }
+        copyBtn.textContent = t('copied_email_ok');
+        setTimeout(() => { copyBtn.textContent = t('copy_email_btn'); }, 2500);
+      };
+
+      btnRow.append(mailLink, copyBtn);
+      box.append(noteP, preview, btnRow);
+      noticeEl.appendChild(box);
+    }
+  }
+
+  if (knownPendingApplicationIds) {
+    knownPendingApplicationIds = knownPendingApplicationIds.filter(itemId => itemId !== id);
+  }
+
+  await loadApplications();
+  await loadStudents();
 }
 
 async function rejectApplication(id) {
@@ -4540,37 +4763,44 @@ async function rejectApplication(id) {
   }
   if (!confirm(t('confirm_reject'))) return;
 
-  const { data, error } = await db.rpc(
-    'reject_student_application',
-    { p_application_id: id }
-  );
+  const { error } = await db
+    .from('student_applications')
+    .update({ status: 'rejected' })
+    .eq('id', id);
 
-  const staffMsg = document.getElementById('staff-message');
-  staffMsg.style.color = error ? '#b91c1c' : '#087443';
-  staffMsg.textContent = error ? error.message : data;
+  if (error) {
+    document.getElementById('staff-message').textContent = 'Error: ' + error.message;
+    return;
+  }
+
+  if (knownPendingApplicationIds) {
+    knownPendingApplicationIds = knownPendingApplicationIds.filter(itemId => itemId !== id);
+  }
 
   await loadApplications();
 }
 
-openSection(null, false);
-setLanguage(currentLang);
+(async () => {
+  openSection(null, false);
+  setLanguage(currentLang);
+  const { data: { session } } = await db.auth.getSession();
+  if (session && session.user) {
+    const { data: roleRow } = await db
+      .from('user_roles')
+      .select('role')
+      .eq('user_id', session.user.id)
+      .maybeSingle();
 
-db.auth.onAuthStateChange((event, session) => {
-  if (event === 'SIGNED_OUT') {
-    hideStaffSessionView();
-    hideStudentSessionView();
-  } else if (session && session.user && (event === 'SIGNED_IN' || event === 'INITIAL_SESSION')) {
-    setTimeout(async () => {
-      if (currentSection === 'student') {
-        await loadStudentDashboard();
-      } else if (currentSection === 'teacher') {
-        await loadStaffDashboard('teacher');
-      } else if (currentSection === 'admin') {
-        await loadStaffDashboard('admin');
-      }
-    }, 0);
+    const r = roleRow && roleRow.role ? roleRow.role.trim().toLowerCase() : null;
+    if (r === 'teacher') {
+      await loadStaffDashboard('teacher');
+    } else if (r === 'founder' || r === 'admin') {
+      await loadStaffDashboard('admin');
+    } else {
+      await loadStudentDashboard();
+    }
   }
-});
+})();
 </script>
 </body>
 </html>
