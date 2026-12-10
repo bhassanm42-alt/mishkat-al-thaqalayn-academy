@@ -467,6 +467,7 @@ header h2{color:#D4AF37;margin:6px 0 2px 0;font-size:22px}
           <button type="button" id="subbtn-apps" class="staff-sub-btn" onclick="openStaffSubSection('apps')"><span data-i18n="sub_menu_apps">📝 Rajistar Ɗalibai</span> (<span id="pending-count">0</span>)</button>
           <button type="button" id="subbtn-students" class="staff-sub-btn" onclick="openStaffSubSection('students')" data-i18n="sub_menu_students">🎓 Ɗaliban Rajista</button>
           <button type="button" id="subbtn-attendance" class="staff-sub-btn" onclick="openStaffSubSection('attendance')"><span data-i18n="sub_menu_attendance">📋 Attendance</span> (<span id="attendance-count">0</span>)</button>
+          <button type="button" id="subbtn-accounts" class="staff-sub-btn" onclick="openStaffSubSection('accounts')"><span data-i18n="sub_menu_accounts">👤 Accounts</span> (<span id="accounts-count">0</span>)</button>
         </div>
       </nav>
 
@@ -676,6 +677,20 @@ header h2{color:#D4AF37;margin:6px 0 2px 0;font-size:22px}
           <input id="attendance-search" type="search" class="search-input" placeholder="Binciki attendance ta sunan ɗalibi, Student ID, darasi, ko kwas..." oninput="renderAttendanceRecords()">
           <div id="attendance-list">Ana ɗora attendance...</div>
         </div>
+
+        <div id="subpanel-accounts" class="staff-sub-panel">
+          <h3 data-i18n="acc_admin_heading">👤 Accounts Da Aka Buɗe A Makaranta (Founder &amp; Admin)</h3>
+          <p style="font-size:13px;color:#4a5d55;" data-i18n="acc_admin_desc">Jerin duk wanda ya yi creating na account (Student, Teacher, Admin, Founder, ko wanda bai da matsayi tukuna).</p>
+          <p style="background:#f5f7f6;padding:12px;border-radius:8px;">
+            <span data-i18n="acc_total_lbl">Adadin Accounts:</span>
+            <strong id="accounts-count-card">0</strong>
+          </p>
+          <div class="attendance-toolbar">
+            <button type="button" class="action-btn" onclick="loadRegisteredAccounts()" data-i18n="att_refresh_btn">Sabunta Jerin</button>
+          </div>
+          <input id="account-search" type="search" class="search-input" placeholder="Binciki account ta imel, suna, ko matsayi (student, teacher, unassigned)..." oninput="renderRegisteredAccounts()">
+          <div id="accounts-list">Ana ɗora accounts...</div>
+        </div>
       </div>
     </div>
   </section>
@@ -745,6 +760,14 @@ const I18N = {
     sub_menu_apps: "📝 Rajistar Ɗalibai",
     sub_menu_students: "🎓 Ɗaliban Rajista",
     sub_menu_attendance: "📋 Attendance",
+    sub_menu_accounts: "👤 Accounts",
+    acc_admin_heading: "👤 Accounts Da Aka Buɗe A Makaranta (Founder & Admin)",
+    acc_admin_desc: "Jerin duk wanda ya yi creating na account (Student, Teacher, Admin, Founder, ko wanda bai da matsayi tukuna).",
+    acc_total_lbl: "Adadin Accounts:",
+    acc_loading: "Ana ɗora accounts...",
+    acc_empty: "Babu accounts da aka samu tukuna.",
+    acc_no_match: "Ba a sami account da ya dace da binciken ba.",
+    ph_acc_search: "Binciki account ta imel, suna, ko matsayi (student, teacher, unassigned)...",
     about_title: "Game da Makaranta",
     about_desc: "Manufarmu ita ce sauƙaƙa samun ilimin Musulunci ga maza da mata, cikin Hausa da Larabci.",
     courses_title: "Darussan Makaranta",
@@ -1026,6 +1049,14 @@ const I18N = {
     sub_menu_apps: "📝 Applications",
     sub_menu_students: "🎓 Registered Students",
     sub_menu_attendance: "📋 Attendance",
+    sub_menu_accounts: "👤 Accounts",
+    acc_admin_heading: "👤 Created Academy Accounts (Founder & Admin)",
+    acc_admin_desc: "List of everyone who created an account (Student, Teacher, Admin, Founder, or unassigned).",
+    acc_total_lbl: "Total Accounts:",
+    acc_loading: "Loading accounts...",
+    acc_empty: "No accounts found yet.",
+    acc_no_match: "No matching accounts found.",
+    ph_acc_search: "Search account by email, name, or role (student, teacher, unassigned)...",
     about_title: "About the Academy",
     about_desc: "Our mission is to make Islamic education accessible for men and women, in Hausa and Arabic.",
     courses_title: "Academy Courses",
@@ -1307,6 +1338,14 @@ const I18N = {
     sub_menu_apps: "📝 طلبات التسجيل",
     sub_menu_students: "🎓 الطلاب المسجلون",
     sub_menu_attendance: "📋 سجل الحضور",
+    sub_menu_accounts: "👤 الحسابات",
+    acc_admin_heading: "👤 الحسابات المنشأة في الأكاديمية (المؤسس والإدارة)",
+    acc_admin_desc: "قائمة بكل من أنشأ حساباً (طالب، أستاذ، إدارة، مؤسس، أو بدون دور محدد بعد).",
+    acc_total_lbl: "عدد الحسابات:",
+    acc_loading: "جاري تحميل الحسابات...",
+    acc_empty: "لا توجد حسابات بعد.",
+    acc_no_match: "لا توجد حسابات مطابقة للبحث.",
+    ph_acc_search: "ابحث في الحسابات بالبريد أو الاسم أو الدور (student، teacher، unassigned)...",
     about_title: "عن الأكاديمية",
     about_desc: "رسالتنا تيسير طلب العلم الشرعي للرجال والنساء، باللغتين الهوسا والعربية.",
     courses_title: "مقررات الأكاديمية",
@@ -1439,7 +1478,7 @@ const I18N = {
     att_loading: "جاري تحميل الحضور...",
     att_empty: "لا توجد سجلات حضور بعد.",
     att_no_match: "لا توجد سجلات حضور مطابقة للبحث.",
-    confirm_delete_att: "هل تريد حذف سجل الحضور هذا؟",
+    confirm_delete_att: "هل تريد حذف سجل الحضور هذا?",
     ph_att_search: "ابحث في الحضور باسم الطالب أو الرقم الطلابي أو الدرس أو المقرر...",
     announcements_heading: "إعلانات الأكاديمية",
     lbl_ann_title: "عنوان الإعلان",
@@ -1575,6 +1614,7 @@ let applicationRefreshTimer = null;
 let loadedTeachers = [];
 let loadedStudents = [];
 let loadedAttendance = [];
+let loadedAccounts = [];
 
 const SECTION_MAP = {
   info: 'info-panel',
@@ -1592,7 +1632,8 @@ const STAFF_SUB_MAP = {
   classes: 'subpanel-classes',
   apps: 'subpanel-apps',
   students: 'subpanel-students',
-  attendance: 'subpanel-attendance'
+  attendance: 'subpanel-attendance',
+  accounts: 'subpanel-accounts'
 };
 
 function isActiveStatus(statusVal) {
@@ -1660,6 +1701,14 @@ function setAttendanceCountDisplay(val) {
   if (el2) el2.textContent = txt;
 }
 
+function setAccountsCountDisplay(val) {
+  const txt = String(val ?? 0);
+  const el1 = document.getElementById('accounts-count');
+  const el2 = document.getElementById('accounts-count-card');
+  if (el1) el1.textContent = txt;
+  if (el2) el2.textContent = txt;
+}
+
 function openStaffSubSection(subKey, allowCloseIfSame = true) {
   const targetId = STAFF_SUB_MAP[subKey];
   if (!targetId) return;
@@ -1682,6 +1731,10 @@ function openStaffSubSection(subKey, allowCloseIfSame = true) {
     const btn = document.getElementById('subbtn-' + k);
     if (btn) btn.classList.toggle('active', k === subKey);
   });
+
+  if (subKey === 'accounts' && ['founder', 'admin'].includes(currentStaffRole)) {
+    loadRegisteredAccounts();
+  }
 }
 
 function resetStaffSubSections() {
@@ -1815,6 +1868,7 @@ function hideStaffSessionView() {
   loadedTeachers = [];
   loadedStudents = [];
   loadedAttendance = [];
+  loadedAccounts = [];
   resetStaffSubSections();
   if (applicationRefreshTimer) {
     clearInterval(applicationRefreshTimer);
@@ -1878,6 +1932,8 @@ function setLanguage(lang) {
   document.getElementById('student-search').placeholder = t('ph_student_search');
   const attSearchEl = document.getElementById('attendance-search');
   if (attSearchEl) attSearchEl.placeholder = t('ph_att_search');
+  const accSearchEl = document.getElementById('account-search');
+  if (accSearchEl) accSearchEl.placeholder = t('ph_acc_search');
 
   const isEditing = Boolean(document.getElementById('lesson-edit-id').value.trim());
   document.getElementById('lesson-form-heading').textContent = isEditing ? t('lesson_form_edit') : t('lesson_form_new');
@@ -1895,6 +1951,7 @@ function setLanguage(lang) {
     renderClassesOverview();
     renderStudents();
     renderAttendanceRecords();
+    renderRegisteredAccounts();
     loadStaffLessons();
     loadAnnouncements('staff-announcements-list', true);
     loadAnnouncements('teacher-announcements-list', false);
@@ -2707,7 +2764,7 @@ async function loadStudentDashboard() {
   }
 
   document.getElementById('my-student-number').textContent =
-    student.student_number || student.student_id || t('stu_not_assigned');
+    student.student_id || student.student_number || t('stu_not_assigned');
 
   document.getElementById('my-student-name').textContent = student.full_name || '';
   document.getElementById('my-student-email').textContent = student.email || '';
@@ -2935,6 +2992,11 @@ async function staffLogout() {
   document.getElementById('attendance-date-filter').value = '';
   document.getElementById('attendance-list').textContent = '';
   setAttendanceCountDisplay(0);
+  const accSearchEl = document.getElementById('account-search');
+  if (accSearchEl) accSearchEl.value = '';
+  const accListEl = document.getElementById('accounts-list');
+  if (accListEl) accListEl.textContent = '';
+  setAccountsCountDisplay(0);
   document.getElementById('class-islamic-count').textContent = '0';
   document.getElementById('class-arabic-count').textContent = '0';
   document.getElementById('class-general-count').textContent = '0';
@@ -3206,6 +3268,7 @@ async function loadStaffDashboard(preferredTab = 'admin') {
     await loadApplications();
     await loadStudents();
     await loadAttendanceRecords();
+    await loadRegisteredAccounts();
     updateActiveRecipientsSummary();
 
     if (applicationRefreshTimer) {
@@ -3217,6 +3280,73 @@ async function loadStaffDashboard(preferredTab = 'admin') {
       loadAttendanceRecords();
     }, 20000);
   }
+}
+
+async function loadRegisteredAccounts() {
+  if (!['founder', 'admin'].includes(currentStaffRole)) return;
+  const box = document.getElementById('accounts-list');
+  if (!box) return;
+  box.textContent = t('acc_loading');
+
+  const { data, error } = await db.rpc('get_registered_accounts');
+  if (error) {
+    box.style.color = '#b91c1c';
+    box.textContent = 'Error: ' + error.message;
+    return;
+  }
+
+  box.style.color = '#24352e';
+  loadedAccounts = Array.isArray(data) ? data : [];
+  renderRegisteredAccounts();
+}
+
+function renderRegisteredAccounts() {
+  const box = document.getElementById('accounts-list');
+  if (!box) return;
+
+  const query = (document.getElementById('account-search')?.value || '').trim().toLowerCase();
+  const filtered = loadedAccounts.filter(acc =>
+    !query ||
+    (acc.email || '').toLowerCase().includes(query) ||
+    (acc.full_name || '').toLowerCase().includes(query) ||
+    (acc.account_role || '').toLowerCase().includes(query)
+  );
+
+  setAccountsCountDisplay(filtered.length);
+  box.innerHTML = '';
+
+  if (!filtered.length) {
+    box.textContent = loadedAccounts.length ? t('acc_no_match') : t('acc_empty');
+    return;
+  }
+
+  filtered.forEach(acc => {
+    const card = document.createElement('div');
+    card.className = 'lesson-box';
+
+    const top = document.createElement('div');
+    top.style.cssText = 'display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;';
+
+    const nameEl = document.createElement('strong');
+    nameEl.style.color = '#073D32';
+    nameEl.textContent = `${acc.full_name || '-'} (${acc.email || '-'})`;
+
+    const rolePill = document.createElement('span');
+    rolePill.className = 'attendance-pill';
+    rolePill.textContent = String(acc.account_role || 'unassigned').toUpperCase();
+
+    top.append(nameEl, rolePill);
+
+    const meta = document.createElement('p');
+    meta.style.cssText = 'margin:6px 0 0 0;font-size:13px;';
+    const createdStr = formatDate(acc.created_at, true) || '-';
+    const lastSignStr = formatDate(acc.last_sign_in_at, true) || '-';
+    const confStr = acc.email_confirmed ? 'Confirmed' : 'Unconfirmed';
+    meta.textContent = `Email Status: ${confStr} • Created: ${createdStr} • Last Sign In: ${lastSignStr}`;
+
+    card.append(top, meta);
+    box.appendChild(card);
+  });
 }
 
 function buildTeacherHireEmailBody(teacherName, teacherEmail, courseName, subjectName) {
@@ -4214,11 +4344,12 @@ function renderClassesOverview() {
     quickSelectEl.appendChild(defaultOpt);
 
     activeStudents.forEach(st => {
-      if (!st.student_id) return;
+      const lookupId = st.raw_student_id || st.student_id;
+      if (!lookupId) return;
       const opt = document.createElement('option');
-      opt.value = st.student_id;
+      opt.value = lookupId;
       const currentClassLabel = hasAssignedClass(st) ? normalizeCourseValue(st.course) : t('stu_not_assigned');
-      opt.textContent = `${st.full_name || 'Student'} (${st.student_id}) — ${currentClassLabel}`;
+      opt.textContent = `${st.full_name || 'Student'} (${st.student_id || lookupId}) — ${currentClassLabel}`;
       quickSelectEl.appendChild(opt);
     });
     if (prevSelectedStudent) {
@@ -4323,7 +4454,7 @@ async function handleQuickClassAssign() {
     return;
   }
 
-  const foundStu = loadedStudents.find(s => String(s.student_id) === String(studentId));
+  const foundStu = loadedStudents.find(s => String(s.raw_student_id || s.student_id) === String(studentId));
   await assignStudentToClass(studentId, targetCourse, foundStu ? foundStu.full_name : studentId);
 }
 
@@ -4345,7 +4476,8 @@ async function loadStudents() {
 
   loadedStudents = (data || []).map(row => ({
     ...row,
-    student_id: row.student_number || row.student_id
+    raw_student_id: row.student_id,
+    student_id: row.student_id || row.student_number
   }));
   renderClassesOverview();
   renderStudents();
@@ -4375,52 +4507,57 @@ function renderStudents() {
     return;
   }
 
-  filtered.forEach(student => {
-    const normStatus = (student.status || '').trim().toLowerCase();
-    const isRemoved = normStatus === 'removed';
-    const isSuspended = normStatus === 'suspended';
+  filtered.forEach(s => {
+    const statusLower = (s.status || '').trim().toLowerCase();
+    const isRemoved = statusLower === 'removed';
+    const isSuspended = statusLower === 'suspended';
 
-    const item = document.createElement('div');
-    item.style.border = isRemoved ? '1px solid #e5c4c4' : '1px solid #ccc';
-    item.style.background = isRemoved ? '#fff5f5' : '#fff';
-    item.style.padding = '12px';
-    item.style.marginBottom = '10px';
-    item.style.borderRadius = '8px';
-
-    if (student.photo_url) {
-      const avatar = document.createElement('img');
-      avatar.src = student.photo_url;
-      avatar.alt = student.full_name || 'Student Photo';
-      avatar.className = 'student-avatar';
-      avatar.style.marginBottom = '8px';
-      item.appendChild(avatar);
+    const row = document.createElement('div');
+    row.style.cssText =
+      'padding:12px;margin:10px 0;border:1px solid #ddd;border-radius:8px;';
+    if (isRemoved) {
+      row.style.borderColor = '#e5c4c4';
+      row.style.background = '#fffafa';
     }
 
-    const admittedStr = formatDate(student.admitted_at, false);
-    const alreadyInClass = hasAssignedClass(student);
-    const fields = [
-      ['Name', student.full_name],
-      ['Student ID', student.student_id],
-      ['Course / Class', alreadyInClass ? formatCourseDisplay(student.course) : t('stu_not_assigned')],
-      ['Email', student.email],
-      ['Phone', student.phone],
-      ['Country', student.country],
-      ['Status', (student.status || 'active').toUpperCase()],
-      ['Admission Date', admittedStr || t('not_provided')]
-    ];
+    if (s.photo_url) {
+      const avatar = document.createElement('img');
+      avatar.src = s.photo_url;
+      avatar.alt = s.full_name || 'Student Photo';
+      avatar.className = 'student-avatar';
+      avatar.style.marginBottom = '8px';
+      row.appendChild(avatar);
+    }
 
-    fields.forEach(([label, value]) => {
-      const p = document.createElement('p');
-      p.textContent = label + ': ' + (value || t('not_provided'));
-      item.appendChild(p);
-    });
+    const p = document.createElement('p');
+    p.style.margin = '0 0 8px 0';
+    p.textContent =
+      (s.student_id || '-') +
+      ' — ' + s.full_name +
+      ' | Class: ' + formatCourseDisplay(s.course || COURSE_GENERAL) +
+      ' | Country: ' + (s.country || '-') +
+      ' | Email: ' + (s.email || '-') +
+      ' | Status: ' + (s.status || 'active').toUpperCase();
 
-    if (canManageStudents() && student.student_id) {
-      if (!isRemoved && !alreadyInClass) {
-        const assignBar = document.createElement('div');
-        assignBar.className = 'class-assign-bar';
+    row.appendChild(p);
 
-        const classSelect = document.createElement('select');
+    if (canManageStudents()) {
+      const lookupId = s.raw_student_id || s.student_id;
+
+      if (isRemoved) {
+        const rehireStuBtn = document.createElement('button');
+        rehireStuBtn.type = 'button';
+        rehireStuBtn.className = 'action-btn';
+        rehireStuBtn.textContent = t('rehire_student_btn');
+        rehireStuBtn.onclick = () => rehireStudent(lookupId, s.full_name);
+        row.appendChild(rehireStuBtn);
+      } else {
+        const classBar = document.createElement('div');
+        classBar.className = 'class-assign-bar';
+        classBar.style.marginTop = '6px';
+        classBar.style.paddingTop = '8px';
+
+        const classSel = document.createElement('select');
         [
           { val: COURSE_ISLAMIC, text: t('opt_course_islamic') },
           { val: COURSE_ARABIC, text: t('opt_course_arabic') },
@@ -4429,146 +4566,42 @@ function renderStudents() {
           const opt = document.createElement('option');
           opt.value = optInfo.val;
           opt.textContent = optInfo.text;
-          classSelect.appendChild(opt);
+          if (normalizeCourseValue(s.course) === optInfo.val) {
+            opt.selected = true;
+          }
+          classSel.appendChild(opt);
         });
 
-        const addClassBtn = document.createElement('button');
-        addClassBtn.type = 'button';
-        addClassBtn.className = 'action-btn';
-        addClassBtn.textContent = t('btn_add_to_class');
-        addClassBtn.onclick = () => assignStudentToClass(student.student_id, classSelect.value, student.full_name);
+        const assignBtn = document.createElement('button');
+        assignBtn.type = 'button';
+        assignBtn.className = 'action-btn';
+        assignBtn.textContent = t('btn_add_to_class');
+        assignBtn.onclick = () => assignStudentToClass(lookupId, classSel.value, s.full_name);
 
-        assignBar.append(classSelect, addClassBtn);
-        item.appendChild(assignBar);
-      }
+        classBar.append(classSel, assignBtn);
+        row.appendChild(classBar);
 
-      const actionRow = document.createElement('div');
-      actionRow.style.marginTop = '8px';
-
-      if (isRemoved) {
-        const rehireBtn = document.createElement('button');
-        rehireBtn.type = 'button';
-        rehireBtn.className = 'action-btn';
-        rehireBtn.textContent = t('rehire_student_btn');
-        rehireBtn.onclick = () => rehireStudent(student.student_id, student.full_name);
-        actionRow.appendChild(rehireBtn);
-      } else {
         const nextStatus = isSuspended ? 'active' : 'suspended';
-
         const statusBtn = document.createElement('button');
         statusBtn.type = 'button';
         statusBtn.className = 'student-action-btn';
         statusBtn.style.marginInlineStart = '0';
+        statusBtn.style.marginTop = '8px';
         statusBtn.textContent = isSuspended ? t('activate_btn') : t('suspend_btn');
-        statusBtn.onclick = () => changeStudentStatus(student.student_id, nextStatus, student.full_name);
+        statusBtn.onclick = () => changeStudentStatus(lookupId, nextStatus, s.full_name);
+        row.appendChild(statusBtn);
 
         const removeBtn = document.createElement('button');
         removeBtn.type = 'button';
         removeBtn.className = 'student-remove-btn';
-        removeBtn.textContent = t('remove_student_btn');
-        removeBtn.onclick = () => removeStudent(student.student_id, student.full_name);
-
-        actionRow.append(statusBtn, removeBtn);
+        removeBtn.style.marginTop = '8px';
+        removeBtn.textContent = t('remove_student_btn') || 'Kora Ɗalibi';
+        removeBtn.onclick = () => removeStudent(lookupId, s.full_name);
+        row.appendChild(removeBtn);
       }
-
-      item.appendChild(actionRow);
     }
 
-    list.appendChild(item);
-  });
-}
-
-async function loadAttendanceRecords() {
-  if (!['founder', 'admin'].includes(currentStaffRole)) return;
-
-  const list = document.getElementById('attendance-list');
-  if (!list) return;
-  list.textContent = t('att_loading');
-
-  const { data, error } = await db
-    .from('attendance')
-    .select('*')
-    .order('created_at', { ascending: false })
-    .limit(300);
-
-  if (error) {
-    list.textContent = 'Error: ' + error.message;
-    return;
-  }
-
-  loadedAttendance = data || [];
-  renderAttendanceRecords();
-}
-
-function renderAttendanceRecords() {
-  const list = document.getElementById('attendance-list');
-  if (!list) return;
-
-  const query = (document.getElementById('attendance-search')?.value || '').trim().toLowerCase();
-  const dateFilter = (document.getElementById('attendance-date-filter')?.value || '').trim();
-
-  const filtered = loadedAttendance.filter(rec => {
-    const matchDate = !dateFilter || (rec.attendance_date || '').slice(0, 10) === dateFilter;
-    const matchQuery = !query ||
-      (rec.student_name || '').toLowerCase().includes(query) ||
-      String(rec.student_id || '').toLowerCase().includes(query) ||
-      (rec.lesson_title || '').toLowerCase().includes(query) ||
-      (rec.course || '').toLowerCase().includes(query) ||
-      (rec.student_email || '').toLowerCase().includes(query);
-    return matchDate && matchQuery;
-  });
-
-  setAttendanceCountDisplay(filtered.length);
-  list.innerHTML = '';
-
-  if (!filtered.length) {
-    list.textContent = loadedAttendance.length ? t('att_no_match') : t('att_empty');
-    return;
-  }
-
-  filtered.forEach(rec => {
-    const card = document.createElement('div');
-    card.className = 'attendance-card';
-
-    const top = document.createElement('div');
-    top.style.cssText = 'display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;';
-
-    const nameEl = document.createElement('strong');
-    nameEl.style.color = '#073D32';
-    nameEl.textContent = `${rec.student_name || t('unnamed_applicant')} (${rec.student_id || '-'})`;
-
-    const pill = document.createElement('span');
-    pill.className = 'attendance-pill';
-    pill.textContent = (rec.attendance_date || '').slice(0, 10) || formatDate(rec.created_at, false);
-
-    top.append(nameEl, pill);
-
-    const meta = document.createElement('p');
-    meta.style.margin = '6px 0 0 0';
-    meta.style.fontSize = '13px';
-    meta.textContent =
-      (rec.course ? 'Course: ' + rec.course : '') +
-      (rec.lesson_title ? ' | Lesson: ' + rec.lesson_title : '') +
-      ' | Time: ' + formatDate(rec.created_at, true);
-
-    card.append(top, meta);
-
-    if (['founder', 'admin'].includes(currentStaffRole)) {
-      const delBtn = document.createElement('button');
-      delBtn.type = 'button';
-      delBtn.textContent = t('delete_btn');
-      delBtn.style.marginTop = '8px';
-      delBtn.onclick = async () => {
-        if (!confirm(t('confirm_delete_att'))) return;
-        const { error: delErr } = await db.from('attendance').delete().eq('id', rec.id);
-        if (!delErr) {
-          await loadAttendanceRecords();
-        }
-      };
-      card.appendChild(delBtn);
-    }
-
-    list.appendChild(card);
+    list.appendChild(row);
   });
 }
 
@@ -4578,8 +4611,11 @@ async function changeStudentStatus(studentId, newStatus, studentName) {
     return;
   }
 
-  const confirmKey = newStatus === 'suspended' ? 'confirm_suspend_student' : 'confirm_activate_student';
-  if (!confirm(t(confirmKey) + (studentName ? '\n' + studentName : ''))) return;
+  const confirmMsg = newStatus === 'suspended'
+    ? t('confirm_suspend_student')
+    : t('confirm_activate_student');
+
+  if (!confirm(confirmMsg + (studentName ? '\n' + studentName : ''))) return;
 
   const msg = document.getElementById('staff-message');
   const { error } = await db.rpc('set_student_status', {
@@ -4606,15 +4642,13 @@ async function removeStudent(studentId, studentName) {
   }
 
   const promptText =
-    t('confirm_remove_student') +
+    (t('confirm_remove_student') || 'Shin ka tabbata kana son korar wannan ɗalibi?') +
     (studentName ? '\n' + studentName : '');
 
   if (!confirm(promptText)) return;
 
   const msg = document.getElementById('staff-message');
-  let { error } = await db.rpc('remove_student', {
-    p_student_id: studentId
-  });
+  let { error } = await db.rpc('remove_student', { p_student_id: studentId });
 
   if (error) {
     const fallback = await db
@@ -4652,9 +4686,7 @@ async function rehireStudent(studentId, studentName) {
   if (!confirm(promptText)) return;
 
   const msg = document.getElementById('staff-message');
-  let { error } = await db.rpc('rehire_student', {
-    p_student_id: studentId
-  });
+  let { error } = await db.rpc('rehire_student', { p_student_id: studentId });
 
   if (error) {
     const fallback = await db
@@ -4679,22 +4711,128 @@ async function rehireStudent(studentId, studentName) {
   await loadStudents();
 }
 
-function buildAdmissionEmailBody(studentName, studentEmail, studentNumber, courseName) {
-  const safeName = studentName || 'Student';
-  const idPart = studentNumber ? `\n• Student ID: ${studentNumber}` : '';
-  const coursePart = courseName ? `\n• Course / Class: ${formatCourseDisplay(courseName)}` : '';
+async function loadAttendanceRecords() {
+  if (!['founder', 'admin'].includes(currentStaffRole)) return;
+
+  const list = document.getElementById('attendance-list');
+  if (!list) return;
+  list.textContent = t('att_loading');
+
+  const { data, error } = await db
+    .from('attendance')
+    .select('*')
+    .order('created_at', { ascending: false });
+
+  if (error) {
+    list.textContent = 'Error: ' + error.message;
+    return;
+  }
+
+  loadedAttendance = data || [];
+  renderAttendanceRecords();
+}
+
+function renderAttendanceRecords() {
+  const list = document.getElementById('attendance-list');
+  if (!list) return;
+
+  const query = (document.getElementById('attendance-search')?.value || '').trim().toLowerCase();
+  const dateFilter = (document.getElementById('attendance-date-filter')?.value || '').trim();
+
+  const filtered = loadedAttendance.filter(rec => {
+    const recDate = (rec.attendance_date || rec.created_at || '').slice(0, 10);
+    if (dateFilter && recDate !== dateFilter) return false;
+    if (!query) return true;
+    return (
+      (rec.student_name || '').toLowerCase().includes(query) ||
+      String(rec.student_number || rec.student_id || '').toLowerCase().includes(query) ||
+      (rec.student_email || '').toLowerCase().includes(query) ||
+      (rec.lesson_title || '').toLowerCase().includes(query) ||
+      (rec.course || '').toLowerCase().includes(query) ||
+      recDate.includes(query)
+    );
+  });
+
+  setAttendanceCountDisplay(filtered.length);
+  list.innerHTML = '';
+
+  if (!filtered.length) {
+    list.textContent = loadedAttendance.length ? t('att_no_match') : t('att_empty');
+    return;
+  }
+
+  filtered.forEach(rec => {
+    const card = document.createElement('div');
+    card.className = 'attendance-card';
+
+    const topRow = document.createElement('div');
+    topRow.style.cssText = 'display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;';
+
+    const titleEl = document.createElement('strong');
+    titleEl.style.color = '#073D32';
+    const stuCode = rec.student_number || rec.student_id || '-';
+    titleEl.textContent = `${rec.student_name || 'Student'} (${stuCode})`;
+
+    const pill = document.createElement('span');
+    pill.className = 'attendance-pill';
+    pill.textContent = (rec.status || 'PRESENT').toUpperCase();
+
+    topRow.append(titleEl, pill);
+
+    const metaEl = document.createElement('p');
+    metaEl.style.cssText = 'margin:6px 0 0 0;font-size:13px;';
+    const dateLabel = (rec.attendance_date || '').slice(0, 10) || formatDate(rec.created_at, false);
+    const timeLabel = formatDate(rec.created_at, true);
+    metaEl.textContent =
+      (rec.lesson_title ? 'Lesson: ' + rec.lesson_title + ' • ' : '') +
+      (rec.course ? 'Course: ' + rec.course + ' • ' : '') +
+      (rec.student_email ? 'Email: ' + rec.student_email + ' • ' : '') +
+      'Date: ' + dateLabel +
+      (timeLabel ? ' (' + timeLabel + ')' : '');
+
+    card.append(topRow, metaEl);
+
+    if (['founder', 'admin'].includes(currentStaffRole)) {
+      const delBtn = document.createElement('button');
+      delBtn.type = 'button';
+      delBtn.className = 'student-remove-btn';
+      delBtn.style.cssText = 'margin-inline-start:0;margin-top:8px;padding:5px 10px;font-size:12px;';
+      delBtn.textContent = t('delete_btn');
+      delBtn.onclick = async () => {
+        if (!confirm(t('confirm_delete_att'))) return;
+        const { error: delErr } = await db.from('attendance').delete().eq('id', rec.id);
+        if (!delErr) {
+          await loadAttendanceRecords();
+        }
+      };
+      card.appendChild(delBtn);
+    }
+
+    list.appendChild(card);
+  });
+}
+
+function buildAdmissionEmailBody(studentName, studentEmail, studentNumber, courseName, countryName) {
+  const safeName = studentName || 'Ɗalibi';
+  const safeId = studentNumber || '-';
+  const safeCourse = formatCourseDisplay(courseName || COURSE_GENERAL);
+  const safeCountry = countryName || '-';
 
   if (currentLang === 'en') {
     return [
       `Assalamu Alaikum Warahmatullah, ${safeName},`,
       ``,
-      `Congratulations! Your admission to Mishkat Al-Thaqalayn Academy has been approved.${idPart}${coursePart}`,
+      `Congratulations! Your application has been approved at Mishkat Al-Thaqalayn Academy.`,
+      `• Student ID: ${safeId}`,
+      `• Full Name: ${safeName}`,
+      `• Course / Class: ${safeCourse}`,
+      `• Country: ${safeCountry}`,
       ``,
       `How to Create Your Student Account:`,
       `1. Visit ${PORTAL_URL}`,
       `2. Tap "🎓 Student" in the menu`,
-      `3. Enter your registered email (${studentEmail}) and choose a password (at least 6 characters)`,
-      `4. Tap "Create Account", confirm your email if prompted, then log in to view your lessons and mark attendance.`,
+      `3. Enter your email (${studentEmail}) and choose a password (at least 6 characters)`,
+      `4. Tap "Create Account", check your email to confirm, then log in to view your profile, announcements, and lessons.`,
       ``,
       `Mishkat Al-Thaqalayn Academy`
     ].join('\n');
@@ -4704,13 +4842,17 @@ function buildAdmissionEmailBody(studentName, studentEmail, studentNumber, cours
     return [
       `السلام عليكم ورحمة الله وبركاته ${safeName}،`,
       ``,
-      `مبروك! تمت الموافقة على قبولك في أكاديمية مشكاة الثقلين.${idPart}${coursePart}`,
+      `مبروك! تمت الموافقة على قبولك في أكاديمية مشكاة الثقلين.`,
+      `• الرقم الطلابي: ${safeId}`,
+      `• الاسم الكامل: ${safeName}`,
+      `• المقرر / الفصل: ${safeCourse}`,
+      `• الدولة: ${safeCountry}`,
       ``,
       `طريقة إنشاء حساب الطالب:`,
       `1. ادخل إلى الرابط ${PORTAL_URL}`,
       `2. اختر "🎓 الطالب" من القائمة`,
-      `3. أدخل بريدك الإلكتروني المسجل (${studentEmail}) واختر كلمة مرور (6 أحرف على الأقل)`,
-      `4. اضغط "إنشاء حساب"، وأكّد بريدك إذا طُلب منك، ثم سجّل الدخول للوصول إلى الدروس وتسجيل الحضور.`,
+      `3. اكتب بريدك الإلكتروني (${studentEmail}) واختر كلمة مرور (6 أحرف على الأقل)`,
+      `4. اضغط "إنشاء حساب"، وأكّد بريدك الإلكتروني، ثم سجّل الدخول لمتابعة ملفك والإعلانات والدروس.`,
       ``,
       `أكاديمية مشكاة الثقلين`
     ].join('\n');
@@ -4719,44 +4861,41 @@ function buildAdmissionEmailBody(studentName, studentEmail, studentNumber, cours
   return [
     `Assalamu Alaikum Warahmatullah, ${safeName},`,
     ``,
-    `Murna da ɗauka! An amince da shigarka/shigarki Mishkat Al-Thaqalayn Academy.${idPart}${coursePart}`,
+    `Murna da ɗauka! An amince da rajistarka a Mishkat Al-Thaqalayn Academy.`,
+    `• Lambar Ɗalibi: ${safeId}`,
+    `• Cikakken Suna: ${safeName}`,
+    `• Course / Class: ${safeCourse}`,
+    `• Ƙasa: ${safeCountry}`,
     ``,
     `Yadda Zaka Buɗe Student Account Ɗinka:`,
     `1. Shiga shafin makaranta: ${PORTAL_URL}`,
     `2. Danna "🎓 Ɗalibi" a cikin Menu`,
-    `3. Rubuta imel ɗinka (${studentEmail}) sannan ka sa kalmar sirri (password, akalla haruffa 6)`,
-    `4. Danna "Buɗe Asusu", tabbatar da imel ɗinka idan an buƙata, sannan ka shiga don bin darussa da yin attendance.`,
+    `3. Rubuta imel ɗinka (${studentEmail}) sannan ka sa password (akalla haruffa 6)`,
+    `4. Danna "Buɗe Asusu", tabbatar da imel ɗinka, sannan ka shiga (Login) domin ganin bayananka, sanarwa, da darussa.`,
     ``,
     `Mishkat Al-Thaqalayn Academy`
   ].join('\n');
 }
 
-function renderAdmissionEmailNotice({ studentName, studentEmail, studentNumber, courseName, emailDispatched }) {
+function renderAdmissionEmailNotice({ email, name, studentNumber, course, country, autoSent }) {
   const noticeEl = document.getElementById('application-notice');
   if (!noticeEl) return;
   noticeEl.innerHTML = '';
+  noticeEl.style.color = '#073D32';
 
-  if (!studentEmail) {
-    noticeEl.style.color = '#087443';
-    noticeEl.textContent = '✅ ' + t('app_success');
+  if (!email) {
+    noticeEl.textContent = autoSent ? ('✅ ' + t('auto_email_sent') + (name || '')) : t('create_account_instruction');
     return;
   }
 
-  const subject = t('admission_email_subject');
-  const bodyText = buildAdmissionEmailBody(studentName, studentEmail, studentNumber, courseName);
+  const emailSubject = t('admission_email_subject');
+  const emailBody = buildAdmissionEmailBody(name, email, studentNumber, course, country);
 
   const lead = document.createElement('p');
   lead.style.margin = '0 0 6px 0';
-  lead.style.color = '#087443';
-  lead.textContent = emailDispatched
-    ? ('✅ ' + t('auto_email_sent') + studentEmail)
-    : ('📧 ' + t('auto_email_fallback'));
-
-  const guide = document.createElement('p');
-  guide.style.margin = '0 0 8px 0';
-  guide.style.color = '#24352e';
-  guide.style.fontWeight = 'normal';
-  guide.textContent = t('create_account_instruction');
+  lead.textContent = autoSent
+    ? ('✅ ' + t('auto_email_sent') + email + ' — ' + t('create_account_instruction'))
+    : ('⚠️ ' + t('auto_email_fallback') + ' ' + t('create_account_instruction'));
 
   const box = document.createElement('div');
   box.className = 'admission-email-box';
@@ -4764,15 +4903,29 @@ function renderAdmissionEmailNotice({ studentName, studentEmail, studentNumber, 
   const preview = document.createElement('textarea');
   preview.className = 'admission-email-preview';
   preview.readOnly = true;
-  preview.value = `To: ${studentEmail}\nSubject: ${subject}\n\n${bodyText}`;
+  preview.value = `To: ${email}\nSubject: ${emailSubject}\n\n${emailBody}`;
+
+  const gmailUrl =
+    'https://mail.google.com/mail/?view=cm&fs=1' +
+    '&to=' + encodeURIComponent(email) +
+    '&su=' + encodeURIComponent(emailSubject) +
+    '&body=' + encodeURIComponent(emailBody);
 
   const mailtoUrl =
-    'mailto:' + encodeURIComponent(studentEmail) +
-    '?subject=' + encodeURIComponent(subject) +
-    '&body=' + encodeURIComponent(bodyText);
+    'mailto:' + encodeURIComponent(email) +
+    '?subject=' + encodeURIComponent(emailSubject) +
+    '&body=' + encodeURIComponent(emailBody);
 
   const btnRow = document.createElement('div');
   btnRow.style.cssText = 'display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:8px;';
+
+  const gmailLink = document.createElement('a');
+  gmailLink.href = gmailUrl;
+  gmailLink.target = '_blank';
+  gmailLink.rel = 'noopener noreferrer';
+  gmailLink.className = 'action-btn';
+  gmailLink.style.textDecoration = 'none';
+  gmailLink.textContent = t('open_gmail_btn');
 
   const mailLink = document.createElement('a');
   mailLink.href = mailtoUrl;
@@ -4787,7 +4940,7 @@ function renderAdmissionEmailNotice({ studentName, studentEmail, studentNumber, 
   copyBtn.textContent = t('copy_email_btn');
   copyBtn.onclick = async () => {
     try {
-      await navigator.clipboard.writeText(bodyText);
+      await navigator.clipboard.writeText(emailBody);
     } catch (_) {
       preview.select();
       document.execCommand('copy');
@@ -4796,9 +4949,9 @@ function renderAdmissionEmailNotice({ studentName, studentEmail, studentNumber, 
     setTimeout(() => { copyBtn.textContent = t('copy_email_btn'); }, 2500);
   };
 
-  btnRow.append(mailLink, copyBtn);
+  btnRow.append(gmailLink, mailLink, copyBtn);
   box.append(preview, btnRow);
-  noticeEl.append(lead, guide, box);
+  noticeEl.append(lead, box);
 }
 
 async function approveApplication(id, buttonEl) {
@@ -4806,62 +4959,68 @@ async function approveApplication(id, buttonEl) {
     alert(t('staff_access_denied'));
     return;
   }
+
   if (!confirm(t('confirm_approve'))) return;
   if (buttonEl) buttonEl.disabled = true;
 
-  let applicantInfo = null;
-  const { data: appRow } = await db
+  const { data: appInfo } = await db
     .from('student_applications')
-    .select('full_name, email, course')
+    .select('full_name, email, course, country')
     .eq('id', id)
     .maybeSingle();
-  if (appRow) applicantInfo = appRow;
 
   const { data, error } = await db.rpc(
-    'approve_student_application',
+    'approve_application',
     { p_application_id: id }
   );
 
   if (error) {
     if (buttonEl) buttonEl.disabled = false;
-    alert('Error: ' + error.message);
+    alert(error.message);
     return;
   }
 
-  const studentEmail = (applicantInfo && applicantInfo.email) || (data && data.email) || '';
-  const studentName = (applicantInfo && applicantInfo.full_name) || (data && data.full_name) || '';
-  const courseName = (applicantInfo && applicantInfo.course) || (data && data.course) || '';
-  const studentNumber = (data && (data.student_number || data.student_id)) || '';
+  const noticeEl = document.getElementById('application-notice');
+  const admitted = Array.isArray(data) ? data[0] : data;
+  const studentNum = (admitted && (admitted.student_id || admitted.student_number)) || '';
+  const studentEmail = (admitted && admitted.email) || (appInfo && appInfo.email) || '';
+  const studentName = (admitted && admitted.full_name) || (appInfo && appInfo.full_name) || '';
+  const studentCourse = (admitted && admitted.course) || (appInfo && appInfo.course) || COURSE_GENERAL;
+  const studentCountry = (admitted && admitted.country) || (appInfo && appInfo.country) || '';
 
-  let emailDispatched = false;
+  let autoSent = false;
   if (studentEmail) {
     try {
       const { data: fnData, error: fnErr } = await db.functions.invoke('send-admission-email', {
         body: {
-          to: studentEmail,
-          student_name: studentName,
-          student_number: studentNumber,
-          course: courseName,
+          email: studentEmail,
+          full_name: studentName,
+          student_number: studentNum,
+          course: studentCourse,
+          country: studentCountry,
+          portal_url: PORTAL_URL,
           subject: t('admission_email_subject'),
-          body: buildAdmissionEmailBody(studentName, studentEmail, studentNumber, courseName),
-          portal_url: PORTAL_URL
+          body: buildAdmissionEmailBody(studentName, studentEmail, studentNum, studentCourse, studentCountry)
         }
       });
-      if (!fnErr && fnData && fnData.ok !== false) {
-        emailDispatched = true;
+      if (!fnErr && !(fnData && fnData.ok === false)) {
+        autoSent = true;
       }
     } catch (_) {
-      emailDispatched = false;
+      autoSent = false;
     }
   }
 
-  renderAdmissionEmailNotice({
-    studentName,
-    studentEmail,
-    studentNumber,
-    courseName,
-    emailDispatched
-  });
+  if (noticeEl) {
+    renderAdmissionEmailNotice({
+      email: studentEmail,
+      name: studentName,
+      studentNumber: studentNum,
+      course: studentCourse,
+      country: studentCountry,
+      autoSent
+    });
+  }
 
   await loadApplications();
   await loadStudents();
@@ -4872,25 +5031,23 @@ async function rejectApplication(id) {
     alert(t('staff_access_denied'));
     return;
   }
+
   if (!confirm(t('confirm_reject'))) return;
 
   const { error } = await db.rpc(
-    'reject_student_application',
+    'reject_application',
     { p_application_id: id }
   );
 
   if (error) {
-    alert('Error: ' + error.message);
+    alert(error.message);
     return;
   }
 
   await loadApplications();
 }
 
-setLanguage(currentLang);
-openSection(null, false);
-
-window.addEventListener('DOMContentLoaded', async () => {
+async function restoreSessionIfAny() {
   const { data: { session } } = await db.auth.getSession();
   if (!session || !session.user) return;
 
@@ -4901,16 +5058,29 @@ window.addEventListener('DOMContentLoaded', async () => {
     .maybeSingle();
 
   const role = roleData && roleData.role ? roleData.role.trim().toLowerCase() : null;
-  if (['founder', 'admin', 'teacher'].includes(role)) {
+  if (role && ['founder', 'admin', 'teacher'].includes(role)) {
     await loadStaffDashboard(role === 'teacher' ? 'teacher' : 'admin');
     return;
   }
 
   const stuRec = await findStudentRecordByAuthUser(session.user, '*');
   if (stuRec) {
+    const st = (stuRec.status || '').trim().toLowerCase();
+    if (st === 'removed') {
+      await forceStudentBlocked('stu_removed_blocked');
+      return;
+    }
+    if (st === 'suspended') {
+      await forceStudentBlocked('stu_suspended_blocked');
+      return;
+    }
     await loadStudentDashboard();
   }
-});
+}
+
+setLanguage(currentLang);
+openSection(null, false);
+restoreSessionIfAny();
 </script>
 </body>
 </html>
