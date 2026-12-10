@@ -91,7 +91,7 @@ header h2{color:#D4AF37;margin:6px 0 2px 0;font-size:22px}
 .class-assign-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px;padding-top:10px;border-top:1px dashed #cbd5d0}
 .class-assign-bar select,.class-assign-bar input{padding:8px 10px;border:1px solid #073D32;border-radius:6px;background:#fff;font-weight:bold}
 .admission-email-box{background:#fffdf5;border:1px solid #D4AF37;border-radius:8px;padding:12px;margin-top:10px;text-align:start}
-.admission-email-preview{width:100%;min-height:130px;padding:10px;margin-top:8px;border:1px solid #cbd5d0;border-radius:6px;background:#fff;font-family:Arial,sans-serif;font-size:13px;line-height:1.5}
+.admission-email-preview{width:100%;min-height:170px;padding:10px;margin-top:8px;border:1px solid #cbd5d0;border-radius:6px;background:#fff;font-family:Arial,sans-serif;font-size:13px;line-height:1.5}
 .bulk-email-card{background:#f5f7f6;padding:16px;border-radius:10px;border:1px solid #D4AF37;margin-top:14px}
 .active-pill-summary{display:inline-block;background:#e6f4ea;color:#087443;border:1px solid #087443;padding:4px 10px;border-radius:14px;font-size:12px;font-weight:bold;margin:4px 0 10px}
 @media(max-width:600px){.hero h1{font-size:26px}}
@@ -541,6 +541,7 @@ header h2{color:#D4AF37;margin:6px 0 2px 0;font-size:22px}
 
             <button type="submit" class="action-btn" data-i18n="btn_hire_teacher">Ɗauki Mallami</button>
             <p id="hire-teacher-message"></p>
+            <div id="teacher-hire-email-box"></div>
           </form>
 
           <div style="background:#fff;padding:14px;border-radius:10px;border:1px solid #cbd5d0;margin-top:14px;">
@@ -830,9 +831,13 @@ const I18N = {
     create_account_instruction: "Ka sanar da ɗalibin cewa ya shiga makaranta, ya je sashin Ɗalibi (🎓 Ɗalibi) ya danna 'Buɗe Asusu' da wannan imel ɗin domin sa password da fara bin darussa.",
     auto_email_fallback: "Ga cikakken saƙon Email na ɗauka da umarnin buɗe Student Account da aka tanadar domin wannan ɗalibi:",
     send_email_now_btn: "📧 Buɗe Email App Domin Tura Saƙon Ɗauka",
+    open_gmail_btn: "✉️ Buɗe Gmail Domin Tura Saƙon",
     copy_email_btn: "📋 Kwafa Saƙon Email",
     copied_email_ok: "✅ An kwafa saƙon Email!",
     admission_email_subject: "An Ɗauke Ka a Mishkat Al-Thaqalayn Academy — Yadda Ake Buɗe Student Account",
+    teacher_hire_email_subject: "An Ɗauke Ka a Matsayin Mallami — Mishkat Al-Thaqalayn Academy",
+    teacher_hire_email_note: "An shirya saƙon imel na ɗaukar Mallami ɗauke da Course, Subject, yadda ake buɗe account, da yadda ake ɗaura darasi:",
+    teacher_hire_email_guide: "Sanar da Mallamin cewa ya shiga makaranta, ya je sashin 📚 Teacher / Mallami ya danna 'Buɗe Asusun Mallami' da wannan imel ɗin domin sa password, sannan ya shiga ya ɗaura darasi a Course da Subject ɗinsa.",
     stu_panel_title: "Shiga & Dashboard na Ɗalibi",
     stu_panel_sub: "Shiga ko ka buɗe sabon asusun ɗalibi.",
     btn_login: "Shiga (Login)",
@@ -1107,9 +1112,13 @@ const I18N = {
     create_account_instruction: "Inform the student to visit the portal, open the Student section (🎓 Student), and click 'Create Account' using this email to set their password and access lessons.",
     auto_email_fallback: "Prepared admission email and account-creation instructions for this student:",
     send_email_now_btn: "📧 Open Email App to Send Notice",
+    open_gmail_btn: "✉️ Open Gmail to Send Notice",
     copy_email_btn: "📋 Copy Email Message",
     copied_email_ok: "✅ Email message copied!",
     admission_email_subject: "Admission Approved — Mishkat Al-Thaqalayn Academy (Create Your Student Account)",
+    teacher_hire_email_subject: "Teacher Appointment — Mishkat Al-Thaqalayn Academy",
+    teacher_hire_email_note: "Teacher appointment email prepared with Course, Subject, account creation steps, and how to post lessons:",
+    teacher_hire_email_guide: "Instruct the teacher to visit the portal, open 📚 Teacher, click 'Create Teacher Account' using this email to set a password, and then post lessons for their assigned Course and Subject.",
     stu_panel_title: "Student Login & Dashboard",
     stu_panel_sub: "Login or create your student account.",
     btn_login: "Login",
@@ -1384,9 +1393,13 @@ const I18N = {
     create_account_instruction: "أبلغ الطالب بأن يدخل إلى المنصة، ويتوجه إلى قسم الطالب (🎓 الطالب) ويضغط على 'إنشاء حساب' بهذا البريد الإلكتروني لتعيين كلمة المرور والوصول إلى الدروس.",
     auto_email_fallback: "تم تجهيز رسالة القبول وتعليمات إنشاء حساب الطالب لهذا المتقدم:",
     send_email_now_btn: "📧 فتح تطبيق البريد لإرسال الرسالة",
+    open_gmail_btn: "✉️ فتح Gmail لإرسال الرسالة",
     copy_email_btn: "📋 نسخ نص الرسالة",
     copied_email_ok: "✅ تم نسخ نص الرسالة!",
     admission_email_subject: "تم قبولك في أكاديمية مشكاة الثقلين — كيفية إنشاء حساب الطالب",
+    teacher_hire_email_subject: "تم تعيينك أستاذاً في أكاديمية مشكاة الثقلين",
+    teacher_hire_email_note: "تم تجهيز رسالة تعيين الأستاذ متضمنة المقرر والمادة وطريقة إنشاء الحساب ونشر الدروس:",
+    teacher_hire_email_guide: "أبلغ الأستاذ بالدخول إلى المنصة والتوجه إلى قسم 📚 الأستاذ ثم الضغط على 'إنشاء حساب أستاذ' بهذا البريد الإلكتروني لتعيين كلمة المرور والبدء بنشر الدروس في المقرر والمادة المخصصين له.",
     stu_panel_title: "دخول ولوحة تحكم الطالب",
     stu_panel_sub: "سجّل الدخول أو أنشئ حساب الطالب الخاص بك.",
     btn_login: "تسجيل الدخول",
@@ -2930,6 +2943,7 @@ async function staffLogout() {
   document.getElementById('class-general-students').textContent = '';
   document.getElementById('class-assign-message').textContent = '';
   document.getElementById('teacher-class-assign-message').textContent = '';
+  document.getElementById('teacher-hire-email-box').innerHTML = '';
   document.getElementById('staff-announcement-form-wrap').style.display = 'none';
   document.getElementById('staff-bulk-email-wrap').style.display = 'none';
   document.getElementById('bulk-email-status').textContent = '';
@@ -3205,6 +3219,160 @@ async function loadStaffDashboard(preferredTab = 'admin') {
   }
 }
 
+function buildTeacherHireEmailBody(teacherName, teacherEmail, courseName, subjectName) {
+  const safeName = teacherName || 'Mallami';
+  const safeCourse = formatCourseDisplay(courseName || COURSE_GENERAL);
+  const safeSubject = subjectName || '-';
+
+  if (currentLang === 'en') {
+    return [
+      `Assalamu Alaikum Warahmatullah, ${safeName},`,
+      ``,
+      `Congratulations! You have been appointed as a Teacher at Mishkat Al-Thaqalayn Academy.`,
+      `• Full Name: ${safeName}`,
+      `• Assigned Email: ${teacherEmail}`,
+      `• Assigned Course / Class: ${safeCourse}`,
+      `• Assigned Subject: ${safeSubject}`,
+      ``,
+      `How to Create Your Account:`,
+      `1. Visit ${PORTAL_URL}`,
+      `2. Tap "📚 Teacher / Mallami" in the menu`,
+      `3. Enter your email (${teacherEmail}) and choose a password (at least 6 characters)`,
+      `4. Tap "Create Teacher Account", confirm your email if required, then log in.`,
+      ``,
+      `How to Post / Upload Lessons:`,
+      `1. Log in to your Teacher Dashboard`,
+      `2. Open the lesson creation form`,
+      `3. Enter the lesson title, select your assigned Course (${safeCourse}), add your Online Class link and schedule note, then click "Publish Lesson".`,
+      ``,
+      `Mishkat Al-Thaqalayn Academy`
+    ].join('\n');
+  }
+
+  if (currentLang === 'ar') {
+    return [
+      `السلام عليكم ورحمة الله وبركاته ${safeName}،`,
+      ``,
+      `مبروك! تم تعيينك أستاذاً في أكاديمية مشكاة الثقلين.`,
+      `• الاسم الكامل: ${safeName}`,
+      `• البريد الإلكتروني المعتمد: ${teacherEmail}`,
+      `• المقرر / الفصل المخصص: ${safeCourse}`,
+      `• المادة الدراسية: ${safeSubject}`,
+      ``,
+      `طريقة إنشاء حساب الأستاذ:`,
+      `1. ادخل إلى الرابط ${PORTAL_URL}`,
+      `2. اختر "📚 الأستاذ" من القائمة`,
+      `3. اكتب بريدك الإلكتروني (${teacherEmail}) واختر كلمة مرور (6 أحرف على الأقل)`,
+      `4. اضغط "إنشاء حساب أستاذ"، وأكّد بريدك إذا طُلب منك، ثم سجّل الدخول.`,
+      ``,
+      `طريقة نشر / رفع الدروس:`,
+      `1. سجّل الدخول إلى لوحة تحكم الأستاذ`,
+      `2. انتقل إلى نموذج إضافة درس جديد`,
+      `3. اكتب عنوان الدرس، واختر المقرر المخصص لك (${safeCourse})، وأضف رابط الفصل المباشر والملاحظة، ثم اضغط "نشر الدرس".`,
+      ``,
+      `أكاديمية مشكاة الثقلين`
+    ].join('\n');
+  }
+
+  return [
+    `Assalamu Alaikum Warahmatullah, ${safeName},`,
+    ``,
+    `Murna da ɗauka! An naɗa ka a matsayin Mallami a Mishkat Al-Thaqalayn Academy.`,
+    `• Cikakken Suna: ${safeName}`,
+    `• Imel ɗin Da Aka Ɗauke Ka Da Shi: ${teacherEmail}`,
+    `• Course / Class: ${safeCourse}`,
+    `• Subject / Darasi: ${safeSubject}`,
+    ``,
+    `Yadda Zaka Buɗe Account Ɗinka:`,
+    `1. Shiga shafin makaranta: ${PORTAL_URL}`,
+    `2. Danna "📚 Teacher / Mallami" a cikin Menu`,
+    `3. Rubuta adireshin imel ɗinka (${teacherEmail}) sannan ka sa kalmar sirri (password, akalla haruffa 6)`,
+    `4. Danna "Buɗe Asusun Mallami", ka tabbatar da imel ɗinka idan an buƙata, sannan ka shiga (Login).`,
+    ``,
+    `Yadda Zaka Ɗaura Darasi (Post / Upload Lessons):`,
+    `1. Shiga cikin Teacher Dashboard ɗinka`,
+    `2. Je sashin saka sabon darasi`,
+    `3. Rubuta taken darasi, zaɓi Course ɗinka (${safeCourse}), saka link ɗin Online Class da bayani/lokaci, sannan ka danna "Aika Darasi".`,
+    ``,
+    `Mishkat Al-Thaqalayn Academy`
+  ].join('\n');
+}
+
+function renderTeacherHireEmailBox({ name, email, course, subject }) {
+  const container = document.getElementById('teacher-hire-email-box');
+  if (!container) return;
+  container.innerHTML = '';
+
+  if (!email) return;
+
+  const emailSubject = t('teacher_hire_email_subject');
+  const emailBody = buildTeacherHireEmailBody(name, email, course, subject);
+
+  const box = document.createElement('div');
+  box.className = 'admission-email-box';
+
+  const noteP = document.createElement('p');
+  noteP.style.cssText = 'margin:0 0 4px 0;font-size:13px;font-weight:bold;color:#073D32;';
+  noteP.textContent = '✉️ ' + t('teacher_hire_email_note');
+
+  const guideP = document.createElement('p');
+  guideP.style.cssText = 'margin:0 0 8px 0;font-size:13px;color:#24352e;';
+  guideP.textContent = t('teacher_hire_email_guide');
+
+  const preview = document.createElement('textarea');
+  preview.className = 'admission-email-preview';
+  preview.readOnly = true;
+  preview.value = `To: ${email}\nSubject: ${emailSubject}\n\n${emailBody}`;
+
+  const gmailUrl =
+    'https://mail.google.com/mail/?view=cm&fs=1' +
+    '&to=' + encodeURIComponent(email) +
+    '&su=' + encodeURIComponent(emailSubject) +
+    '&body=' + encodeURIComponent(emailBody);
+
+  const mailtoUrl =
+    'mailto:' + encodeURIComponent(email) +
+    '?subject=' + encodeURIComponent(emailSubject) +
+    '&body=' + encodeURIComponent(emailBody);
+
+  const btnRow = document.createElement('div');
+  btnRow.style.cssText = 'display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:8px;';
+
+  const gmailLink = document.createElement('a');
+  gmailLink.href = gmailUrl;
+  gmailLink.target = '_blank';
+  gmailLink.rel = 'noopener noreferrer';
+  gmailLink.className = 'action-btn';
+  gmailLink.style.textDecoration = 'none';
+  gmailLink.textContent = t('open_gmail_btn');
+
+  const mailLink = document.createElement('a');
+  mailLink.href = mailtoUrl;
+  mailLink.className = 'gold-link';
+  mailLink.style.marginTop = '0';
+  mailLink.textContent = t('send_email_now_btn');
+
+  const copyBtn = document.createElement('button');
+  copyBtn.type = 'button';
+  copyBtn.className = 'student-action-btn';
+  copyBtn.style.marginInlineStart = '0';
+  copyBtn.textContent = t('copy_email_btn');
+  copyBtn.onclick = async () => {
+    try {
+      await navigator.clipboard.writeText(emailBody);
+    } catch (_) {
+      preview.select();
+      document.execCommand('copy');
+    }
+    copyBtn.textContent = t('copied_email_ok');
+    setTimeout(() => { copyBtn.textContent = t('copy_email_btn'); }, 2500);
+  };
+
+  btnRow.append(gmailLink, mailLink, copyBtn);
+  box.append(noteP, guideP, preview, btnRow);
+  container.appendChild(box);
+}
+
 document.getElementById('hireTeacherForm').addEventListener('submit', async (e) => {
   e.preventDefault();
   if (!canManageTeachers()) {
@@ -3213,6 +3381,9 @@ document.getElementById('hireTeacherForm').addEventListener('submit', async (e) 
   }
 
   const msg = document.getElementById('hire-teacher-message');
+  const emailBoxEl = document.getElementById('teacher-hire-email-box');
+  if (emailBoxEl) emailBoxEl.innerHTML = '';
+
   const fullName = document.getElementById('teacher-name').value.trim();
   const email = document.getElementById('teacher-email').value.trim().toLowerCase();
   const phone = document.getElementById('teacher-phone').value.trim() || null;
@@ -3268,7 +3439,8 @@ document.getElementById('hireTeacherForm').addEventListener('submit', async (e) 
     msg.textContent = 'Error: ' + error.message;
   } else {
     msg.style.color = '#087443';
-    msg.textContent = t('hired_teacher_ok');
+    msg.textContent = '✅ ' + t('hired_teacher_ok') + ` (${fullName} • ${formatCourseDisplay(course)} • ${subject})`;
+    renderTeacherHireEmailBox({ name: fullName, email, course, subject });
     e.target.reset();
     await loadTeachers();
   }
@@ -4341,18 +4513,16 @@ function renderAttendanceRecords() {
       (rec.student_name || '').toLowerCase().includes(query) ||
       String(rec.student_id || '').toLowerCase().includes(query) ||
       (rec.lesson_title || '').toLowerCase().includes(query) ||
-      (rec.course || '').toLowerCase().includes(query);
+      (rec.course || '').toLowerCase().includes(query) ||
+      (rec.student_email || '').toLowerCase().includes(query);
     return matchDate && matchQuery;
   });
 
   setAttendanceCountDisplay(filtered.length);
-
   list.innerHTML = '';
 
   if (!filtered.length) {
-    list.textContent = loadedAttendance.length
-      ? t('att_no_match')
-      : t('att_empty');
+    list.textContent = loadedAttendance.length ? t('att_no_match') : t('att_empty');
     return;
   }
 
@@ -4360,44 +4530,40 @@ function renderAttendanceRecords() {
     const card = document.createElement('div');
     card.className = 'attendance-card';
 
-    const headerRow = document.createElement('div');
-    headerRow.style.cssText = 'display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:6px;';
+    const top = document.createElement('div');
+    top.style.cssText = 'display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;';
 
     const nameEl = document.createElement('strong');
     nameEl.style.color = '#073D32';
-    nameEl.textContent = (rec.student_name || '-') + ' (' + (rec.student_id || '-') + ')';
+    nameEl.textContent = `${rec.student_name || t('unnamed_applicant')} (${rec.student_id || '-'})`;
 
-    const badge = document.createElement('span');
-    badge.className = 'attendance-pill';
-    badge.textContent = '✓ ' + (rec.status || 'present').toUpperCase();
+    const pill = document.createElement('span');
+    pill.className = 'attendance-pill';
+    pill.textContent = (rec.attendance_date || '').slice(0, 10) || formatDate(rec.created_at, false);
 
-    headerRow.append(nameEl, badge);
+    top.append(nameEl, pill);
 
     const meta = document.createElement('p');
-    meta.style.margin = '0 0 6px 0';
-    meta.style.fontSize = '14px';
+    meta.style.margin = '6px 0 0 0';
+    meta.style.fontSize = '13px';
     meta.textContent =
-      'Lesson: ' + (rec.lesson_title || '-') +
-      ' | Course: ' + (rec.course || '-') +
-      ' | Date: ' + ((rec.attendance_date || '').slice(0, 10) || '-') +
+      (rec.course ? 'Course: ' + rec.course : '') +
+      (rec.lesson_title ? ' | Lesson: ' + rec.lesson_title : '') +
       ' | Time: ' + formatDate(rec.created_at, true);
 
-    card.append(headerRow, meta);
+    card.append(top, meta);
 
     if (['founder', 'admin'].includes(currentStaffRole)) {
       const delBtn = document.createElement('button');
       delBtn.type = 'button';
-      delBtn.className = 'student-remove-btn';
-      delBtn.style.marginInlineStart = '0';
       delBtn.textContent = t('delete_btn');
+      delBtn.style.marginTop = '8px';
       delBtn.onclick = async () => {
         if (!confirm(t('confirm_delete_att'))) return;
-        const { error } = await db.from('attendance').delete().eq('id', rec.id);
-        if (error) {
-          document.getElementById('staff-message').textContent = 'Error: ' + error.message;
-          return;
+        const { error: delErr } = await db.from('attendance').delete().eq('id', rec.id);
+        if (!delErr) {
+          await loadAttendanceRecords();
         }
-        await loadAttendanceRecords();
       };
       card.appendChild(delBtn);
     }
@@ -4412,35 +4578,25 @@ async function changeStudentStatus(studentId, newStatus, studentName) {
     return;
   }
 
-  const confirmMsg = newStatus === 'suspended'
-    ? t('confirm_suspend_student')
-    : t('confirm_activate_student');
-
-  if (!confirm(confirmMsg + (studentName ? '\n' + studentName + ' (' + studentId + ')' : ''))) return;
+  const confirmKey = newStatus === 'suspended' ? 'confirm_suspend_student' : 'confirm_activate_student';
+  if (!confirm(t(confirmKey) + (studentName ? '\n' + studentName : ''))) return;
 
   const msg = document.getElementById('staff-message');
-  let { error } = await db.rpc('set_student_status', {
+  const { error } = await db.rpc('set_student_status', {
     p_student_id: studentId,
     p_status: newStatus
   });
 
-  if (error) {
-    const fallback = await db
-      .from('students')
-      .update({ status: newStatus })
-      .eq('student_id', studentId);
-    error = fallback.error;
+  if (msg) {
+    msg.style.color = error ? '#b91c1c' : '#087443';
+    msg.textContent = error
+      ? 'Error: ' + error.message
+      : t('student_status_updated') + newStatus;
   }
 
-  if (error) {
-    msg.style.color = '#b91c1c';
-    msg.textContent = 'Error: ' + error.message;
-    return;
+  if (!error) {
+    await loadStudents();
   }
-
-  msg.style.color = '#087443';
-  msg.textContent = t('student_status_updated') + newStatus;
-  await loadStudents();
 }
 
 async function removeStudent(studentId, studentName) {
@@ -4449,25 +4605,37 @@ async function removeStudent(studentId, studentName) {
     return;
   }
 
-  if (!confirm(t('confirm_remove_student') + (studentName ? '\n' + studentName + ' (' + studentId + ')' : ''))) return;
+  const promptText =
+    t('confirm_remove_student') +
+    (studentName ? '\n' + studentName : '');
+
+  if (!confirm(promptText)) return;
 
   const msg = document.getElementById('staff-message');
-  const { error: markErr } = await db
-    .from('students')
-    .update({ status: 'removed', removed_at: new Date().toISOString() })
-    .eq('student_id', studentId);
+  let { error } = await db.rpc('remove_student', {
+    p_student_id: studentId
+  });
 
-  if (markErr) {
-    const rpcRes = await db.rpc('remove_student', { p_student_id: studentId });
-    if (rpcRes.error) {
-      msg.style.color = '#b91c1c';
-      msg.textContent = 'Error: ' + markErr.message;
-      return;
-    }
+  if (error) {
+    const fallback = await db
+      .from('students')
+      .update({ status: 'removed', removed_at: new Date().toISOString() })
+      .eq('student_id', studentId);
+    error = fallback.error;
   }
 
-  msg.style.color = '#991b1b';
-  msg.textContent = '🚫 ' + t('student_removed');
+  if (error) {
+    if (msg) {
+      msg.style.color = '#b91c1c';
+      msg.textContent = 'Error: ' + error.message;
+    }
+    return;
+  }
+
+  if (msg) {
+    msg.style.color = '#991b1b';
+    msg.textContent = '🚫 ' + t('student_removed');
+  }
   await loadStudents();
 }
 
@@ -4477,10 +4645,16 @@ async function rehireStudent(studentId, studentName) {
     return;
   }
 
-  if (!confirm(t('confirm_rehire_student') + (studentName ? '\n' + studentName + ' (' + studentId + ')' : ''))) return;
+  const promptText =
+    t('confirm_rehire_student') +
+    (studentName ? '\n' + studentName : '');
+
+  if (!confirm(promptText)) return;
 
   const msg = document.getElementById('staff-message');
-  let { error } = await db.rpc('rehire_student', { p_student_id: studentId });
+  let { error } = await db.rpc('rehire_student', {
+    p_student_id: studentId
+  });
 
   if (error) {
     const fallback = await db
@@ -4491,34 +4665,36 @@ async function rehireStudent(studentId, studentName) {
   }
 
   if (error) {
-    msg.style.color = '#b91c1c';
-    msg.textContent = 'Error: ' + error.message;
+    if (msg) {
+      msg.style.color = '#b91c1c';
+      msg.textContent = 'Error: ' + error.message;
+    }
     return;
   }
 
-  msg.style.color = '#087443';
-  msg.textContent = '✅ ' + t('student_rehired');
+  if (msg) {
+    msg.style.color = '#087443';
+    msg.textContent = '✅ ' + t('student_rehired');
+  }
   await loadStudents();
 }
 
-function buildAdmissionEmailBody(studentName, studentEmail, studentId, courseName) {
-  const safeName = studentName || 'Ɗalibi';
-  const safeId = studentId || 'NEW';
-  const safeCourse = formatCourseDisplay(courseName || COURSE_GENERAL);
+function buildAdmissionEmailBody(studentName, studentEmail, studentNumber, courseName) {
+  const safeName = studentName || 'Student';
+  const idPart = studentNumber ? `\n• Student ID: ${studentNumber}` : '';
+  const coursePart = courseName ? `\n• Course / Class: ${formatCourseDisplay(courseName)}` : '';
 
   if (currentLang === 'en') {
     return [
-      `Assalamu Alaikum ${safeName},`,
+      `Assalamu Alaikum Warahmatullah, ${safeName},`,
       ``,
-      `Congratulations! Your admission to Mishkat Al-Thaqalayn Academy has been APPROVED.`,
-      `Student ID: ${safeId}`,
-      `Course / Class: ${safeCourse}`,
+      `Congratulations! Your admission to Mishkat Al-Thaqalayn Academy has been approved.${idPart}${coursePart}`,
       ``,
       `How to Create Your Student Account:`,
-      `1. Open ${PORTAL_URL}`,
+      `1. Visit ${PORTAL_URL}`,
       `2. Tap "🎓 Student" in the menu`,
-      `3. Enter your email (${studentEmail}) and choose a password (at least 6 characters)`,
-      `4. Tap "Create Account", confirm your email if prompted, then log in to view lessons and mark attendance.`,
+      `3. Enter your registered email (${studentEmail}) and choose a password (at least 6 characters)`,
+      `4. Tap "Create Account", confirm your email if prompted, then log in to view your lessons and mark attendance.`,
       ``,
       `Mishkat Al-Thaqalayn Academy`
     ].join('\n');
@@ -4528,99 +4704,118 @@ function buildAdmissionEmailBody(studentName, studentEmail, studentId, courseNam
     return [
       `السلام عليكم ورحمة الله وبركاته ${safeName}،`,
       ``,
-      `مبروك! تم قبول طلب التحاقك بأكاديمية مشكاة الثقلين.`,
-      `الرقم الطلابي: ${safeId}`,
-      `المقرر / الفصل: ${safeCourse}`,
+      `مبروك! تمت الموافقة على قبولك في أكاديمية مشكاة الثقلين.${idPart}${coursePart}`,
       ``,
       `طريقة إنشاء حساب الطالب:`,
       `1. ادخل إلى الرابط ${PORTAL_URL}`,
       `2. اختر "🎓 الطالب" من القائمة`,
-      `3. اكتب بريدك الإلكتروني (${studentEmail}) واختر كلمة مرور (6 أحرف على الأقل)`,
-      `4. اضغط "إنشاء حساب"، وأكّد بريدك إذا طُلب منك، ثم سجّل الدخول لمتابعة الدروس وتسجيل الحضور.`,
+      `3. أدخل بريدك الإلكتروني المسجل (${studentEmail}) واختر كلمة مرور (6 أحرف على الأقل)`,
+      `4. اضغط "إنشاء حساب"، وأكّد بريدك إذا طُلب منك، ثم سجّل الدخول للوصول إلى الدروس وتسجيل الحضور.`,
       ``,
       `أكاديمية مشكاة الثقلين`
     ].join('\n');
   }
 
   return [
-    `Assalamu Alaikum ${safeName},`,
+    `Assalamu Alaikum Warahmatullah, ${safeName},`,
     ``,
-    `Murna da ɗauka! An amince da rajistarka a Mishkat Al-Thaqalayn Academy.`,
-    `Lambar Ɗalibi (Student ID): ${safeId}`,
-    `Kwas / Class: ${safeCourse}`,
+    `Murna da ɗauka! An amince da shigarka/shigarki Mishkat Al-Thaqalayn Academy.${idPart}${coursePart}`,
     ``,
     `Yadda Zaka Buɗe Student Account Ɗinka:`,
     `1. Shiga shafin makaranta: ${PORTAL_URL}`,
     `2. Danna "🎓 Ɗalibi" a cikin Menu`,
-    `3. Rubuta adireshin imel ɗinka (${studentEmail}) sannan ka sa kalmar sirri (password, akalla haruffa 6)`,
-    `4. Danna "Buɗe Asusu", ka tabbatar da imel ɗinka idan an buƙata, sannan ka danna "Shiga (Login)" domin bin darussa da yi wa kanka attendance.`,
+    `3. Rubuta imel ɗinka (${studentEmail}) sannan ka sa kalmar sirri (password, akalla haruffa 6)`,
+    `4. Danna "Buɗe Asusu", tabbatar da imel ɗinka idan an buƙata, sannan ka shiga don bin darussa da yin attendance.`,
     ``,
     `Mishkat Al-Thaqalayn Academy`
   ].join('\n');
 }
 
-async function sendAutomatedAdmissionEmail({ email, full_name, student_id, course }) {
+function renderAdmissionEmailNotice({ studentName, studentEmail, studentNumber, courseName, emailDispatched }) {
+  const noticeEl = document.getElementById('application-notice');
+  if (!noticeEl) return;
+  noticeEl.innerHTML = '';
+
+  if (!studentEmail) {
+    noticeEl.style.color = '#087443';
+    noticeEl.textContent = '✅ ' + t('app_success');
+    return;
+  }
+
   const subject = t('admission_email_subject');
-  const body = buildAdmissionEmailBody(full_name, email, student_id, course);
+  const bodyText = buildAdmissionEmailBody(studentName, studentEmail, studentNumber, courseName);
 
-  if (!email) {
-    return { sent: false, reason: 'Missing student email', subject, body };
-  }
+  const lead = document.createElement('p');
+  lead.style.margin = '0 0 6px 0';
+  lead.style.color = '#087443';
+  lead.textContent = emailDispatched
+    ? ('✅ ' + t('auto_email_sent') + studentEmail)
+    : ('📧 ' + t('auto_email_fallback'));
 
-  try {
-    const { data, error } = await db.functions.invoke('send-admission-email', {
-      body: {
-        to: email,
-        student_name: full_name || '',
-        student_id: student_id || '',
-        course: course || COURSE_GENERAL,
-        portal_url: PORTAL_URL,
-        subject,
-        body
-      }
-    });
+  const guide = document.createElement('p');
+  guide.style.margin = '0 0 8px 0';
+  guide.style.color = '#24352e';
+  guide.style.fontWeight = 'normal';
+  guide.textContent = t('create_account_instruction');
 
-    if (error) {
-      return { sent: false, reason: error.message || 'Function invoke failed', subject, body };
+  const box = document.createElement('div');
+  box.className = 'admission-email-box';
+
+  const preview = document.createElement('textarea');
+  preview.className = 'admission-email-preview';
+  preview.readOnly = true;
+  preview.value = `To: ${studentEmail}\nSubject: ${subject}\n\n${bodyText}`;
+
+  const mailtoUrl =
+    'mailto:' + encodeURIComponent(studentEmail) +
+    '?subject=' + encodeURIComponent(subject) +
+    '&body=' + encodeURIComponent(bodyText);
+
+  const btnRow = document.createElement('div');
+  btnRow.style.cssText = 'display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:8px;';
+
+  const mailLink = document.createElement('a');
+  mailLink.href = mailtoUrl;
+  mailLink.className = 'gold-link';
+  mailLink.style.marginTop = '0';
+  mailLink.textContent = t('send_email_now_btn');
+
+  const copyBtn = document.createElement('button');
+  copyBtn.type = 'button';
+  copyBtn.className = 'student-action-btn';
+  copyBtn.style.marginInlineStart = '0';
+  copyBtn.textContent = t('copy_email_btn');
+  copyBtn.onclick = async () => {
+    try {
+      await navigator.clipboard.writeText(bodyText);
+    } catch (_) {
+      preview.select();
+      document.execCommand('copy');
     }
+    copyBtn.textContent = t('copied_email_ok');
+    setTimeout(() => { copyBtn.textContent = t('copy_email_btn'); }, 2500);
+  };
 
-    if (data && data.ok === false) {
-      return { sent: false, reason: data.error || 'Email send failed', subject, body };
-    }
-
-    return { sent: true, subject, body };
-  } catch (err) {
-    return { sent: false, reason: (err && err.message) || 'Network error', subject, body };
-  }
+  btnRow.append(mailLink, copyBtn);
+  box.append(preview, btnRow);
+  noticeEl.append(lead, guide, box);
 }
 
-async function approveApplication(id, btnEl) {
+async function approveApplication(id, buttonEl) {
   if (!['founder', 'admin'].includes(currentStaffRole)) {
     alert(t('staff_access_denied'));
     return;
   }
+  if (!confirm(t('confirm_approve'))) return;
+  if (buttonEl) buttonEl.disabled = true;
 
-  const noticeEl = document.getElementById('application-notice');
-  const staffMsgEl = document.getElementById('staff-message');
-  const originalText = btnEl ? btnEl.textContent : '';
-
-  if (btnEl) {
-    btnEl.disabled = true;
-    btnEl.textContent = t('submitting_app');
-  }
-  if (noticeEl) {
-    noticeEl.style.color = '#073D32';
-    noticeEl.textContent = t('submitting_app');
-  }
-  if (staffMsgEl) {
-    staffMsgEl.textContent = '';
-  }
-
+  let applicantInfo = null;
   const { data: appRow } = await db
     .from('student_applications')
-    .select('id, full_name, email, course, status')
+    .select('full_name, email, course')
     .eq('id', id)
     .maybeSingle();
+  if (appRow) applicantInfo = appRow;
 
   const { data, error } = await db.rpc(
     'approve_student_application',
@@ -4628,129 +4823,45 @@ async function approveApplication(id, btnEl) {
   );
 
   if (error) {
-    if (btnEl) {
-      btnEl.disabled = false;
-      btnEl.textContent = originalText;
-    }
-    if (noticeEl) {
-      noticeEl.style.color = '#b91c1c';
-      noticeEl.textContent = '⚠️ Error: ' + error.message;
-    }
-    if (staffMsgEl) {
-      staffMsgEl.style.color = '#b91c1c';
-      staffMsgEl.textContent = 'Error: ' + error.message;
-    }
+    if (buttonEl) buttonEl.disabled = false;
+    alert('Error: ' + error.message);
     return;
   }
 
-  let studentId = '';
-  let studentEmail = appRow && appRow.email ? appRow.email : '';
-  let studentName = appRow && appRow.full_name ? appRow.full_name : '';
-  let studentCourse = appRow && appRow.course ? appRow.course : COURSE_GENERAL;
+  const studentEmail = (applicantInfo && applicantInfo.email) || (data && data.email) || '';
+  const studentName = (applicantInfo && applicantInfo.full_name) || (data && data.full_name) || '';
+  const courseName = (applicantInfo && applicantInfo.course) || (data && data.course) || '';
+  const studentNumber = (data && (data.student_number || data.student_id)) || '';
 
-  if (Array.isArray(data) && data.length > 0) {
-    studentId = data[0].student_id || data[0].student_number || '';
-    studentEmail = data[0].email || studentEmail;
-    studentName = data[0].full_name || studentName;
-    studentCourse = data[0].course || studentCourse;
-  } else if (data && typeof data === 'object') {
-    studentId = data.student_id || data.student_number || '';
-    studentEmail = data.email || studentEmail;
-    studentName = data.full_name || studentName;
-    studentCourse = data.course || studentCourse;
-  }
-
+  let emailDispatched = false;
   if (studentEmail) {
-    const { data: stuRec } = await db
-      .from('students')
-      .select('student_id, student_number, full_name, email, course')
-      .ilike('email', studentEmail.trim().toLowerCase())
-      .maybeSingle();
-    if (stuRec) {
-      studentId = studentId || stuRec.student_number || stuRec.student_id || '';
-      studentName = studentName || stuRec.full_name || '';
-      studentCourse = studentCourse || stuRec.course || COURSE_GENERAL;
-    }
-  }
-
-  const emailResult = await sendAutomatedAdmissionEmail({
-    email: studentEmail,
-    full_name: studentName,
-    student_id: studentId,
-    course: studentCourse
-  });
-
-  if (noticeEl) {
-    noticeEl.style.color = '#087443';
-    noticeEl.innerHTML = '';
-
-    const statusLine = document.createElement('p');
-    statusLine.style.margin = '0 0 6px 0';
-    statusLine.textContent =
-      (studentId ? 'Approved! Student ID: ' + studentId : 'Approved!') +
-      (studentEmail ? ' • Email: ' + studentEmail : '');
-
-    const instrLine = document.createElement('p');
-    instrLine.style.cssText = 'margin:0 0 8px 0;color:#24352e;font-weight:normal;';
-    instrLine.textContent = t('create_account_instruction');
-
-    noticeEl.append(statusLine, instrLine);
-
-    if (studentEmail) {
-      const box = document.createElement('div');
-      box.className = 'admission-email-box';
-
-      const noteP = document.createElement('p');
-      noteP.style.cssText = 'margin:0 0 6px 0;font-size:13px;';
-      noteP.style.color = emailResult.sent ? '#087443' : '#7a5800';
-      noteP.textContent = emailResult.sent
-        ? ('✅ ' + t('auto_email_sent') + studentEmail)
-        : ('📧 ' + t('auto_email_fallback'));
-
-      const preview = document.createElement('textarea');
-      preview.className = 'admission-email-preview';
-      preview.readOnly = true;
-      preview.value = `To: ${studentEmail}\nSubject: ${emailResult.subject}\n\n${emailResult.body}`;
-
-      const mailtoUrl =
-        'mailto:' + encodeURIComponent(studentEmail) +
-        '?subject=' + encodeURIComponent(emailResult.subject) +
-        '&body=' + encodeURIComponent(emailResult.body);
-
-      const btnRow = document.createElement('div');
-      btnRow.style.cssText = 'display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:8px;';
-
-      const mailLink = document.createElement('a');
-      mailLink.href = mailtoUrl;
-      mailLink.className = 'gold-link';
-      mailLink.style.marginTop = '0';
-      mailLink.textContent = t('send_email_now_btn');
-
-      const copyBtn = document.createElement('button');
-      copyBtn.type = 'button';
-      copyBtn.className = 'student-action-btn';
-      copyBtn.style.marginInlineStart = '0';
-      copyBtn.textContent = t('copy_email_btn');
-      copyBtn.onclick = async () => {
-        try {
-          await navigator.clipboard.writeText(emailResult.body);
-        } catch (_) {
-          preview.select();
-          document.execCommand('copy');
+    try {
+      const { data: fnData, error: fnErr } = await db.functions.invoke('send-admission-email', {
+        body: {
+          to: studentEmail,
+          student_name: studentName,
+          student_number: studentNumber,
+          course: courseName,
+          subject: t('admission_email_subject'),
+          body: buildAdmissionEmailBody(studentName, studentEmail, studentNumber, courseName),
+          portal_url: PORTAL_URL
         }
-        copyBtn.textContent = t('copied_email_ok');
-        setTimeout(() => { copyBtn.textContent = t('copy_email_btn'); }, 2500);
-      };
-
-      btnRow.append(mailLink, copyBtn);
-      box.append(noteP, preview, btnRow);
-      noticeEl.appendChild(box);
+      });
+      if (!fnErr && fnData && fnData.ok !== false) {
+        emailDispatched = true;
+      }
+    } catch (_) {
+      emailDispatched = false;
     }
   }
 
-  if (knownPendingApplicationIds) {
-    knownPendingApplicationIds = knownPendingApplicationIds.filter(itemId => itemId !== id);
-  }
+  renderAdmissionEmailNotice({
+    studentName,
+    studentEmail,
+    studentNumber,
+    courseName,
+    emailDispatched
+  });
 
   await loadApplications();
   await loadStudents();
@@ -4763,44 +4874,43 @@ async function rejectApplication(id) {
   }
   if (!confirm(t('confirm_reject'))) return;
 
-  const { error } = await db
-    .from('student_applications')
-    .update({ status: 'rejected' })
-    .eq('id', id);
+  const { error } = await db.rpc(
+    'reject_student_application',
+    { p_application_id: id }
+  );
 
   if (error) {
-    document.getElementById('staff-message').textContent = 'Error: ' + error.message;
+    alert('Error: ' + error.message);
     return;
-  }
-
-  if (knownPendingApplicationIds) {
-    knownPendingApplicationIds = knownPendingApplicationIds.filter(itemId => itemId !== id);
   }
 
   await loadApplications();
 }
 
-(async () => {
-  openSection(null, false);
-  setLanguage(currentLang);
-  const { data: { session } } = await db.auth.getSession();
-  if (session && session.user) {
-    const { data: roleRow } = await db
-      .from('user_roles')
-      .select('role')
-      .eq('user_id', session.user.id)
-      .maybeSingle();
+setLanguage(currentLang);
+openSection(null, false);
 
-    const r = roleRow && roleRow.role ? roleRow.role.trim().toLowerCase() : null;
-    if (r === 'teacher') {
-      await loadStaffDashboard('teacher');
-    } else if (r === 'founder' || r === 'admin') {
-      await loadStaffDashboard('admin');
-    } else {
-      await loadStudentDashboard();
-    }
+window.addEventListener('DOMContentLoaded', async () => {
+  const { data: { session } } = await db.auth.getSession();
+  if (!session || !session.user) return;
+
+  const { data: roleData } = await db
+    .from('user_roles')
+    .select('role')
+    .eq('user_id', session.user.id)
+    .maybeSingle();
+
+  const role = roleData && roleData.role ? roleData.role.trim().toLowerCase() : null;
+  if (['founder', 'admin', 'teacher'].includes(role)) {
+    await loadStaffDashboard(role === 'teacher' ? 'teacher' : 'admin');
+    return;
   }
-})();
+
+  const stuRec = await findStudentRecordByAuthUser(session.user, '*');
+  if (stuRec) {
+    await loadStudentDashboard();
+  }
+});
 </script>
 </body>
 </html>
